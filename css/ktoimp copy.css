@@ -1,0 +1,44 @@
+
+/*
+td,
+text,
+input {
+    border: 2px solid rgb(15, 33, 199);
+    /* width: 180px; * /
+    border: 2px solid rgb(221, 27, 27);
+}
+
+.th1 {
+    border: 1px solid rgb(177, 90, 8);
+    background-color: rgb(201, 118, 118);
+    font-weight: bold;
+    color: rgb(66, 47, 7)
+}
+
+th,
+input {
+    border: 3px solid rgb(102, 219, 34);
+    /* width: 180px; * /
+    font-weight: bold;
+
+    color: rgb(66, 47, 7)
+}
+
+*/
+
+
+    table,
+    input,
+    th,
+    td {
+     
+        border-collapse: collapse;
+        padding: 5px;
+        color:darkblue
+    }
+
+e>   
+
+
+
+

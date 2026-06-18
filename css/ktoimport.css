@@ -1,0 +1,55 @@
+    table,
+    input,
+    th,
+    td {
+        border: 1px;
+        border-collapse: collapse;
+         padding-left: 5px;
+        color: rgb(41, 38, 211);
+        
+    }
+
+    .th1 {
+        color: rgb(202, 9, 9);
+        font-weight: bold;
+
+    }
+
+    .nykto {
+        border: 1px solid rgb(177, 90, 8);
+    }
+
+    /* th {
+
+        margin-right: 10px;
+        margin-left: 10px;
+        padding: 10px 10px;
+    }
+
+    td {
+
+        margin-right: 10px;
+        margin-left: 10px;
+        padding: 10px 10px;
+    }
+
+    .td1 {
+        text-align: right;
+        border: none;
+    } */
+
+    button {
+        background-color: #2925a5ff;
+        color: rgb(41, 38, 211);
+        color: white;
+        padding: 7px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+  button:hover {
+        background-color: #1f0a54ff;
+        color: #b4eb0fff;
+        font-weight: bold;
+    }

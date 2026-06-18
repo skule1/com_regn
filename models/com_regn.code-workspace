@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../../administrator/components/com_regn"
+		}
+	],
+	"settings": {
+		"liveServer.settings.port": 5501
+	}
+}

@@ -1,0 +1,29 @@
+Konto;Kontonavn;Kontotype
+1000;Kasse;Eiendel
+1200;Bankinnskudd;Eiendel
+1500;Kundefordringer;Eiendel
+1700;Forskuddsbetalte kostnader;Eiendel
+2000;Aksjekapital;Egenkapital
+2050;Annen egenkapital;Egenkapital
+2080;Udekket tap;Egenkapital
+2100;Leverandørgjeld;Gjeld
+2400;Skyldig offentlige avgifter;Gjeld
+2500;Betalbar skatt;Gjeld
+2700;Utgående merverdiavgift;Gjeld
+2710;Inngående merverdiavgift;Eiendel
+3000;Salgsinntekt avgiftspliktig;Inntekt
+3100;Salgsinntekt avgiftsfri;Inntekt
+3900;Andre driftsinntekter;Inntekt
+4000;Varekjøp;Kostnad
+5000;Lønn;Kostnad
+5400;Arbeidsgiveravgift;Kostnad
+6000;Avskrivninger;Kostnad
+6300;Leie lokaler;Kostnad
+6500;IT-kostnader;Kostnad
+6700;Revisjon og regnskap;Kostnad
+6800;Kontorkostnader;Kostnad
+6900;Andre driftskostnader;Kostnad
+8000;Renteinntekter;Finans
+8100;Rentekostnader;Finans
+8300;Valutagevinst;Finans
+8400;Valutatap;Finans

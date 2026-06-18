@@ -1,0 +1,103 @@
+.tabcontent {
+  display: none;
+  padding: 6px 12px;
+  border: 0px solid #ccc;
+  border-top: none;
+}
+
+.tab {
+  overflow: hidden;
+  border: 1px solid bisque;
+  background-color: bisque;
+
+}
+
+.tab button:hover {
+  background-color: #c07171;
+}
+
+.tab button.active {
+  background-color: bisque;
+}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: right;
+
+  color: black;
+  width: 100px;
+  padding-right: 10px;
+}
+
+input,text {
+  border: none;
+  outline: none;
+}
+
+
+sel {
+  width: 100px;
+  border: 1px solid #a85f5f;
+
+}
+
+td {
+  border: none;
+  outline: none;
+  /* removes focus outline */
+}
+
+
+.tab button {
+  background-color: inherit;
+  float: left;
+  outline: 10px;
+  cursor: pointer;
+  padding: 14px 16px;
+  transition: 0.3s;
+  /* border-radius: 30px 0px 0px 0px;
+  /*  clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);*/
+  /*  border: 1px solid #a85f5f;*/
+}
+
+
+
+.tablinks1 {
+  background-color: rgb(131, 88, 36);
+  border-radius: 30px 0px 0px 0px;
+  clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+  border: 1px solid #a85f5f;
+}
+
+
+
+
+
+
+
+
+.table1,
+
+button {
+  /* width: 100px;
+    padding: 12px 20px;*/
+  border: 0px solid;
+  border-radius: 4px;
+  box-sizing: border-box;
+  /* margin-top: 26px;
+   /* margin-bottom: 16px;*/
+  resize: vertical;
+  background-color: bisque;
+}
+
+.txt1 {
+  width: 100px padding: 12px 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  resize: vertical;
+  background-color: bisque;
+}

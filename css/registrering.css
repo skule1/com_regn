@@ -1,0 +1,48 @@
+
+body {
+    background-color: rgb(39, 56, 56);
+}
+form{
+    margin-left: 20px;
+    background-color: white;
+}
+    h1A {
+        color: red;
+    }
+
+    p {
+        color: blue;
+    }
+
+    input {
+        height: 48;
+    }
+
+    tr {}
+
+    td {
+        margin-right: 10px;
+
+    }
+
+    /* table, th, td {
+  border: 1px solid black;
+
+}*/
+    .fff {
+        background-color: blanchedalmond;
+        color: black;
+        border: 1px solid black;
+    }
+
+    .debet {
+        vertical-align: text-top;
+
+    }
+
+    .table1 {
+        vertical-align: text-top;
+        border: 5px;
+
+    }
+

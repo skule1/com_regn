@@ -1,0 +1,61 @@
+h1 {
+    color: red;
+}
+
+p {
+    color: blue;
+}
+
+input[type="text"] {
+    height: 20px;
+    border-width: 1px;
+    background-color: white;
+
+
+}
+
+.tre {
+    text-align: right;
+    border-width: 0px;
+    width: 50px;
+    padding: 0px 10px 0px 0px;
+}
+
+
+td {
+    margin-right: 10px;
+    border-width: 0px;
+
+}
+
+/* table, th, td {
+  border: 1px solid black;
+
+}*/
+.fff {
+    background-color: blanchedalmond;
+    color: black;
+    border: 1px solid black;
+    height: 30px;
+    margin: 1px 1px 1px 1px;
+}
+
+/*
+   input {
+        background-color: blanchedalmond;
+        color: black;
+        border: 2px solid black;
+        height: 30px;
+    }
+*/
+.debet {
+    vertical-align: text-top;
+
+}
+
+.table1 {
+    vertical-align: text-top;
+    border: 5px;
+
+}
+

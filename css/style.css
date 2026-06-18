@@ -1,0 +1,118 @@
+/* 
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #b64141;
+} */
+
+/* body.site {
+  background-color: #f5f5f5;
+} */
+
+.com_regn {
+    background-color: #eedbdb;
+}
+
+label {
+    font-weight: bold;
+    /* background-color: rgb(97, 84, 109); */
+}
+
+h1 {
+    color: red;
+}
+
+.txt1 {
+    color: black
+    border-width: px;
+    width: 20px;
+    background-color: transparent;
+}
+
+button:active {
+  background-color: #ccc;
+    border-color: transparent
+}
+
+p {
+    color: blue;
+}
+
+.lbl {
+    font-weight: bold;
+    background-color: rgb(243, 233, 233);
+}
+
+input[type="text"] {
+    height: 20px;
+    border-width: 0px;
+    /* background-color: white; */
+      color: rgb(79, 21, 185);
+}
+
+form {
+    background-color: rgb(243, 233, 233);
+}
+
+.t1 {
+    text-align: right;
+    border-width: 0px;
+    width: 60px;
+    padding: 0px 10px 0px 0px;
+}
+
+.tre {
+    text-align: right;
+    border-width: 0px;
+    width: 50px;
+    padding: 0px 10px 0px 0px;
+}
+
+
+/* td {
+    margin-right: 10px;
+    border-width: 0px;
+    color: blue;
+} */
+
+/* table, th, td {
+  border: 1px solid black;
+
+}*/
+.fff {
+    background-color: blanchedalmond;
+    color: black;
+    border: 1px solid black;
+    height: 30px;
+    margin: 1px 1px 1px 1px;
+}
+
+/*
+   input {
+        background-color: blanchedalmond;
+        color: black;
+        border: 2px solid black;
+        height: 30px;
+    }
+*/
+.debet {
+    vertical-align: text-top;
+
+}
+
+.table1 {
+    vertical-align: text-top;
+    border: 5px;
+
+}
+
+    td {
+
+                  color: rgb(79, 21, 185);
+    }
+
+    th2 {
+        border: 1px solid black;
+        width: 180px;
+        font-weight: bold;
+    }

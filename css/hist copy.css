@@ -1,0 +1,88 @@
+body {
+    background-color: rgb(100, 100, 170);
+}
+
+input[type="text"] {
+
+    border-width: 0px;
+    text-align: right;
+    width: 100px;
+    /* font-size: 12px;
+        /* text size 
+        font-family: Arial, sans-serif;*/
+
+}
+
+input4[type="text"] {
+    width: 250px;
+    /* set input width */
+    height: 40px;
+    /* set input height */
+    padding: 8px 12px;
+    /* inner spacing */
+    font-size: 16px;
+    /* text size */
+    font-family: Arial, sans-serif;
+    /* font style */
+    border: 2px solid #ccc;
+    /* border color & size */
+    border-radius: 8px;
+    /* rounded corners */
+    outline: none;
+    /* remove default outline */
+    box-sizing: border-box;
+    /* include padding in size */
+    transition: border-color 0.3s, box-shadow 0.3s;
+    /* smooth effects */
+}
+
+.input1 {
+    height: 25px;
+    border-width: 1px;
+    text-align: right;
+    width: 150px;
+}
+
+th {
+    text-align: right;
+}
+
+label {
+    font-size: 18px;
+    margin: 15px 15px 15px 15px;
+    padding: 5px 5px 5px 5px;
+}
+
+select {
+    height: 25px;
+    text-align: center;
+    width: 100px;
+    /* padding: 0px 0px 0px 0px;
+            margin: 2px 2px 2px 2px; */
+    height: 30px;
+    text-align: center;
+
+}
+
+td {
+    text-align: right;
+    /* padding: 5px;
+        /*  width: 200px;*/
+    border-width: 0px;
+}
+
+
+button {
+    background-color: #e8dcdcff;
+    /* Green */
+    border: 1px;
+    border-radius: 8px;
+    color: black;
+    border-color: black;
+    padding: 2px 2px;
+    margin: 2px 2px;
+    text-align: center;
+    font-size: 18px;
+    border-radius: 4px;
+    cursor: pointer;
+}

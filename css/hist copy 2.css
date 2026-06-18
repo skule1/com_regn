@@ -1,0 +1,81 @@
+     body {
+         background-color: lightblue;
+     }
+
+     form {
+         background-color: #f9f9f9;
+         border: 1px solid #380707;
+         width: 100%;
+         padding: 20px;
+         /* This makes the corners rounded */
+         border-radius: 15px;
+
+     }
+
+     input[type="text"] {
+
+         border-width: 0px;
+         text-align: right;
+         width: 100px;
+         /* font-size: 12px;
+        /* text size 
+        font-family: Arial, sans-serif;*/
+         background-color: white;
+         border-color: black;
+
+     }
+
+
+
+
+     .r {
+
+         background-color: #f9f9f9;
+         border: 1px solid #380707;
+         padding: 20px;
+         /* This makes the corners rounded */
+         border-radius: 15px;
+         max-width: 100%;
+     }
+
+     .dd {
+         background-color: #324757;
+         border-collapse: collapse;
+
+     }
+
+     td {
+
+         color: blue;
+     }
+
+     th {
+         color: brown;
+         margin-right: 10px;
+         margin-left: 10px;
+         padding: 10px 10px;
+         background-color: rgb(231, 217, 199);
+     }
+
+     .rr {
+         background-color: rgb(83, 68, 47);
+         color: brown;
+
+     }
+
+     .regn-sidebar select {
+         background-color: #e8f5e9;
+         /* Light green */
+         color: #2e7d32;
+     }
+
+     select {
+         background-color: #642e2e;
+         cursor: pointer;
+     }
+
+     /* Optional: Change color when the user clicks/focuses */
+     select:focus {
+         background-color: #967a7a;
+         border-color: #007bff;
+     }

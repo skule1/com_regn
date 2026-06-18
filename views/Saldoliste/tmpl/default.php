@@ -1,0 +1,284 @@
+<?php
+
+/**
+ * @package     Joomla.Administrator
+ * @subpackage  com_helloworld
+ *
+ * @copyright   Copyright (C) 2005 - 2019 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+
+// No direct access to this file
+defined('_JEXEC') or die('Restricted access');
+include 'fc.php';
+
+
+?>
+
+
+<style>
+  tabler {
+    background-color: #f2f2f2;
+    border: 0px solid black;
+  }
+
+  thr {
+    background-color: #fa9797ff;
+    /* border: 1px solid black;*/
+  }
+
+  ::-webkit-textfield-decoration-container {
+    padding-right: 10px;
+
+
+  }
+</style>
+
+
+
+}
+<script src="http://code.jquery.com/jquery-3.1.1.min.js"></script>
+<script type="text/javascript">
+  function f_valg() {
+    console.log("f_valg");
+    document.getElementById("myForm").submit();
+  }
+</script>
+
+<h1>
+  <?php echo $this->msg; ?>
+</h1>
+
+<?php
+
+$wa = JFactory::getApplication()
+    ->getDocument()
+    ->getWebAssetManager();
+$wa->useScript('jquery');
+$wa->registerAndUseStyle(
+    'com_regn.style',
+    'components/com_regn/css/hist.css'
+);
+$wa->registerAndUseScript(
+    'com_regn.script',
+    'components/com_regn/js/hist.js',
+    [],
+    ['defer' => true]
+);
+$user = JFactory::getUser();
+$name = $user->name;
+if ($name)
+  echo '<h5>Klient: ' . $user->name . '<br></h5>';
+
+//include 'style.css';
+
+$model = $this->getModel('saldoliste');
+$database = $model->get_database();
+$regnskapsar = $model->firma()->regnskapsar;
+$regnskapsarliste = $model->regnskapsarliste();
+$firma = $model->firma();
+$mode = 'saldo';
+$fnkmode = "alle";
+
+if (isset($_GET['arstall'])) {
+
+  $regnskapsar = $_GET['arstall'];
+  // echo 'årstall: '.$regsnkapsar,'<br>';
+  // //   $periodenavn = $_GET['periodenavn'];
+  // $firma->regnskapsar = $regnskapsar;
+  //   $firma->periode = $periodenavn; 
+  // $model->oppdater_firma($firma);
+  $mode = $_GET["mode"];
+  //echo 'mode: ' . $mode . '<br>';
+  $fnkmode = $_GET["fnk"];
+  //echo 'fnkmode:  ' . $fnkmode . '<br>';
+}
+
+
+// if (isset($GET["mode"]))
+//   $mode = $_Get["mode"];
+// echo 'mode: ' . $mode . '<br>';
+
+if ((($_SERVER["REQUEST_METHOD"]) == "GET")) {
+  if (isset($_GET['arstall']))
+    $regnskapsar = $_GET["arstall"];
+}
+
+
+$nf = new \NumberFormatter('nb_NO', \NumberFormatter::CURRENCY);
+$nf->setTextAttribute(\NumberFormatter::CURRENCY_CODE, 'NOK');
+$nf->setSymbol(NumberFormatter::CURRENCY_SYMBOL, '');
+$nf->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 0);
+// echo $nf->format(1);
+
+//echo 'årstall: '.$arstall.'<br>';
+?>
+<form method="GET" id="myForm" action="<?php echo $_SERVER['PHP_SELF']; ?>">
+  Regnskapsår:
+  <!--select name="valgt_ar"-->
+  <select id="ar" Name="arstall" Size="Number_of_options" onchange="(f_valg())" value="<?php echo $arstall ?>"
+    onchange="f_valg()">
+    <?php
+    foreach ($regnskapsarliste as $ar) {
+      // $ar = $ar['regnskapsar'];
+      if ($ar == $regnskapsar)
+        echo '<option value=' . $ar . ' selected>' . $ar . '</option>';
+      else
+        echo '<option value=' . $ar . '>' . $ar . '</option>';
+    }
+    echo '</select>';
+    ?>
+
+
+    <label for="fnk">Funksjon: </label>
+    <select id="fnk" name="fnk" onchange="modevalg()">
+      <option value="alle" <?php if ($fnkmode == "alle")
+                              echo ' selected' ?>>Alle</option>
+      <option value="balanse" <?php if ($fnkmode == "balanse")
+                                echo ' selected' ?>>Balanse</option>
+      <option value="resultat" <?php if ($fnkmode == "resultat")
+                                  echo ' selected' ?>>Resultat</option>
+    </select>
+
+
+
+
+    <label for="mode">Mode: </label>
+    <select id="mode" name="mode" onchange="modevalg()">
+      <?php
+      if ($mode == "endring")
+
+        echo ' <option value="endring" selected>Endringer</option>'
+          . '<option value="saldo">Saldo</option>';
+      else
+        echo '<option value="endring">Endringer</option>'
+          . '<option value="saldo" selected>Saldo</option>';
+
+      echo '</select>';
+
+
+      //echo 'årstall1: '.$arstall.'<br>';
+      if ($regnskapsar != "Alle")
+        $saldoliste = $model->saldoliste($regnskapsar);
+      //echo 'årstall2: '.$arstall.'<br>';
+
+
+      echo '<br><br><form><table  border="1" >';
+
+
+      $options = array();
+      //echo '<table id="e" border="0" cellspacing="1" cellpadding="1">';
+      if ($saldoliste) {
+      ?>
+        <tr>
+          <!--th width="50" scope="col">ar</th-->
+          <th width="50" style="text-align:right" scope="col">kto <div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:left" scope="col">Navn<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Saldo<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Jan<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Feb<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Mar<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Apr<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Mai<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Jun<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Jul<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Aug<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Sep<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Okt<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Nov<div class="resizer"></div>
+          </th>
+          <th width="100" style="text-align:right" scope="col">Des<div class="resizer"></div>
+          </th>
+          <th width="120" style="text-align:right" scope="col">Konf</th>
+        </tr>
+      <?php
+        $options = array();
+        $nylinje = false;
+        $forrigekto = '';
+        //echo '<table id="e" border="0" cellspacing="1" cellpadding="1">';
+
+
+        /* Leser saldoliste og skriver ut rader i tabell 
+        Dersom perioden ikke finnes, skrives en tom celle  */
+
+
+        foreach ($saldoliste as $saldo) {
+          // if (
+          //   (($fnkmode == "balanse") && ($saldo->resbal == "B"))
+          //   || (($fnkmode == "resultat") && ($saldo->resbal == "R"))
+          //   || (($fnkmode == "alle"))
+          // ) {
+          //   if ($saldo->kto != $forrigekto) {
+          //     $forrigekto = $saldo->kto;
+          //     $persum = 0;
+          //     $nylinje = true;
+          //     $i = 0;
+          //   }
+          //   //     if ($regnskapsar == $saldo->ar) 
+
+          //   if ($nylinje) {
+          //     echo '</tr><tr><td style="width: 100px;  text-align: right;">' . $saldo->kto . '</td><td style="width: 300px; padding-left:10px;  text-align:left;">' . substr($saldo->navn, 0, 20) . ' <div class="resizer"></div></td>';
+          //     $nylinje = false;
+          //   }
+          //   while ($i <= $saldo->periode) {
+          //     if ($i == $saldo->periode) {
+          //       if ($mode == "saldo") {
+          //         $persum += $saldo->belop;
+          //         echo '<td  align ="right" style=" padding-right: 10px;">' . number_format($persum, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td>';
+          //       } else
+          //         echo '<td  align ="right" style=" padding-right: 10px;">' . number_format($saldo->belop, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td>';
+          //     } else
+          //       echo '<td></td>';
+          //     $i++;
+          //   }
+          // }
+
+
+
+          if ($saldo->kto != $forrigekto) {
+            $forrigekto = $saldo->kto;
+            $persum = 0;
+            $nylinje = true;
+            $i = 0;
+            echo '</tr><tr><td style="width: 100px; text-align: right;">' . $saldo->kto . '</td><td style="width: 300px; padding-left:10px;  text-align:left;">' . substr($saldo->navn, 0, 20) . ' <div class="resizer"></div></td>';
+          }
+          while ($i <= 12) {
+            if (($i == $saldo->periode)){ // && ($saldo->belop!=0)) {
+              if ($saldo->periode == 0)
+                echo '<td  align ="right" >' . number_format($saldo->saldo, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td><td></td'
+              else
+                echo '<td  align ="right" >' . number_format($saldo->belop, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td><td></td';
+              $i++;
+              break;
+            } else if ($i < $saldo->periode)
+              echo '<td></td>';
+            $i++;
+          }
+        }
+      }
+
+
+
+
+
+      echo '</table></form>';
+      ?>
+      <script>
+        function modevalg() {
+          // console.log("modevalg");
+          // document.getElementById("myForm").submit();
+        }
+      </script>
