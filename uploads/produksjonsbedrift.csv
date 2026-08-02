@@ -1,0 +1,62 @@
+Konto;Kontonavn;Kontotype
+1000;Immaterielle eiendeler;Balanse
+1100;Bygninger;Balanse
+1200;Maskiner og anlegg;Balanse
+1230;Produksjonsutstyr;Balanse
+1280;Kontormaskiner;Balanse
+1290;Akkumulerte avskrivninger;Balanse
+1400;Råvarer;Balanse
+1460;Varer i arbeid;Balanse
+1470;Ferdigvarer;Balanse
+1500;Kundefordringer;Balanse
+1570;Andre kortsiktige fordringer;Balanse
+1900;Kontanter;Balanse
+1920;Bankkonto;Balanse
+2000;Aksjekapital;Balanse
+2050;Annen egenkapital;Balanse
+2100;Langsiktig gjeld;Balanse
+2240;Pantelån;Balanse
+2400;Leverandørgjeld;Balanse
+2600;Skyldig forskuddstrekk;Balanse
+2700;Skyldig merverdiavgift;Balanse
+2740;Oppgjørskonto MVA;Balanse
+2770;Skyldig arbeidsgiveravgift;Balanse
+2940;Påløpte feriepenger;Balanse
+3000;Salgsinntekt avgiftspliktig;Resultat
+3010;Salg eksport;Resultat
+3100;Salgsinntekt produkter;Resultat
+3200;Salg tjenester;Resultat
+3400;Offentlige tilskudd;Resultat
+4000;Innkjøp råvarer;Resultat
+4010;Innkjøp halvfabrikata;Resultat
+4300;Innkjøp emballasje;Resultat
+4500;Fremmed produksjon;Resultat
+5000;Lønn til ansatte;Resultat
+5090;Påløpte lønninger;Resultat
+5400;Arbeidsgiveravgift;Resultat
+5800;Refusjon sykepenger;-Resultat
+5900;Gaver til ansatte;Resultat
+6000;Avskrivning maskiner;Resultat
+6100;Frakt og transport;Resultat
+6200;Elektrisitet produksjon;Resultat
+6300;Leie lokaler;Resultat
+6340;Lys og varme;Resultat
+6400;Maskinvedlikehold;Resultat
+6500;Verktøy;Resultat
+6550;Produksjonsrekvisita;Resultat
+6700;Regnskap og revisjon;Resultat
+6800;Kontorrekvisita;Resultat
+6900;Telefon og internett;Resultat
+7000;Drivstoff;Resultat
+7040;Forsikring kjøretøy;Resultat
+7100;Bilgodtgjørelse;Resultat
+7300;Salgskostnader;Resultat
+7400;Kontingenter;Resultat
+7500;Forsikringspremier;Resultat
+7600;Lisenser og programvare;Resultat
+7700;Styre- og møteutgifter;Resultat
+7790;Andre driftskostnader;Resultat
+8000;Renteinntekter;Resultat
+8150;Rentekostnader;Resultat
+8300;Betalbar skatt;Resultat
+8960;Overføringer til egenkapital;Resultat

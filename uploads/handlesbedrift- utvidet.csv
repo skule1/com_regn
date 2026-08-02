@@ -1,0 +1,137 @@
+Konto;Kontonavn;Kontotype
+1000;Forskning og utvikling;Balanse
+1010;Konsesjoner;Balanse
+1020;Patenter;Balanse
+1030;Lisenser;Balanse
+1080;Goodwill;Balanse
+
+1100;Tomter;Balanse
+1110;Bygninger;Balanse
+1120;Tekniske installasjoner;Balanse
+1200;Maskiner;Balanse
+1230;Verktøy;Balanse
+1240;Inventar;Balanse
+1250;Kontormaskiner;Balanse
+1280;Datautstyr;Balanse
+
+1300;Aksjer i datterselskap;Balanse
+1350;Aksjer;Balanse
+1360;Obligasjoner;Balanse
+
+1400;Råvarer;Balanse
+1460;Varelager;Balanse
+1470;Varer under transport;Balanse
+1480;Forskudd til leverandører;Balanse
+
+1500;Kundefordringer;Balanse
+1510;Innenlandske kundefordringer;Balanse
+1520;Utenlandske kundefordringer;Balanse
+1530;Opptjente ikke fakturerte inntekter;Balanse
+1570;Andre kortsiktige fordringer;Balanse
+
+1630;Inngående MVA høy sats;Balanse
+1640;Oppgjørskonto MVA;Balanse
+
+1700;Forskuddsbetalte kostnader;Balanse
+1740;Forskuddsbetalt husleie;Balanse
+
+1900;Kontanter;Balanse
+1910;Kasse;Balanse
+1920;Bankinnskudd;Balanse
+1930;Driftskonto bank;Balanse
+1950;Skattetrekkskonto;Balanse
+
+2000;Aksjekapital;Balanse
+2020;Overkursfond;Balanse
+2050;Annen egenkapital;Balanse
+2080;Årsresultat;Balanse
+
+2200;Konvertible lån;Balanse
+2240;Pantelån;Balanse
+2250;Banklån;Balanse
+
+2400;Leverandørgjeld;Balanse
+2410;Innenlandsk leverandørgjeld;Balanse
+2420;Utenlandsk leverandørgjeld;Balanse
+
+2500;Betalbar skatt;Balanse
+2600;Skyldig forskuddstrekk;Balanse
+2740;Skyldig arbeidsgiveravgift;Balanse
+2770;Skyldig utgående MVA;Balanse
+
+2900;Forskudd fra kunder;Balanse
+2940;Påløpte kostnader;Balanse
+2960;Påløpt lønn;Balanse
+
+3000;Salgsinntekt varer høy MVA;Resultat
+3001;Salgsinntekt varer middels MVA;Resultat
+3005;Salgsinntekt eksport;Resultat
+3100;Salgsinntekt avgiftsfri;Resultat
+3200;Provisjonsinntekter;Resultat
+3400;Offentlige tilskudd;Resultat
+3900;Andre driftsinntekter;Resultat
+
+4000;Varekjøp;Resultat
+4010;Frakt på innkjøp;Resultat
+4050;Toll og spedisjon;Resultat
+4300;Innkjøp EU;Resultat
+4400;Innkjøp utenfor EU;Resultat
+4500;Fremmedytelser;Resultat
+
+5000;Fast lønn;Resultat
+5010;Timelønn;Resultat
+5090;Påløpte feriepenger;Resultat
+5200;Fri telefon;Resultat
+5250;Gruppelivsforsikring;Resultat
+5400;Arbeidsgiveravgift;Resultat
+5800;Refusjon sykepenger;Resultat
+
+6000;Avskrivning bygninger;Resultat
+6010;Avskrivning maskiner;Resultat
+6050;Avskrivning datautstyr;Resultat
+
+6300;Husleie;Resultat
+6340;Lys og varme;Resultat
+6390;Renhold;Resultat
+6400;Leasing;Resultat
+6500;Verktøy;Resultat
+6540;Inventar;Resultat
+6550;Datautstyr;Resultat
+6552;Programvare;Resultat
+6700;Revisjonshonorar;Resultat
+6790;Regnskapshonorar;Resultat
+6800;Kontorrekvisita;Resultat
+6840;Faglitteratur;Resultat
+6860;Møter og kurs;Resultat
+6900;Telefon;Resultat
+6940;Porto;Resultat
+
+7000;Drivstoff;Resultat
+7020;Vedlikehold bil;Resultat
+7040;Forsikring bil;Resultat
+7080;Bompenger;Resultat
+7100;Bilgodtgjørelse;Resultat
+7140;Reisekostnader;Resultat
+7160;Diettkostnader;Resultat
+
+7300;Annonser;Resultat
+7320;Nettreklame;Resultat
+7350;Messer og utstillinger;Resultat
+7400;Kontingenter;Resultat
+7500;Forsikringspremier;Resultat
+7600;Lisenser og avgifter;Resultat
+7700;Styre- og generalforsamlingskostnader;Resultat
+7740;Øredifferanser;Resultat
+7770;Bank- og kortgebyrer;Resultat
+7790;Andre driftskostnader;Resultat
+
+8000;Renteinntekter;Finans
+8050;Valutagevinst;Finans
+8100;Verdiregulering finans;Finans
+8150;Rentekostnader;Finans
+8160;Valutatap;Finans
+8170;Bankgebyrer finans;Finans
+8300;Betalbar skatt;Finans
+8400;Skattekostnad;Finans
+8800;Årsresultat;Finans
+8960;Overført til egenkapital;Finans

@@ -17,11 +17,12 @@ global $model;
 
 class RegnModelKlienter extends ListModel
 {
+    // use Joomla\CMS\Factory;
 
     function lag_kontoplan($poster)
     {
         $database = $this->get_database();
-
+        $regnskapsar=RegnModelKlienter::regnskapsar();
         // sjekke om kontoplanen eksisterer. kopierer fra bk dersom det ikke er tilfelle
         $db = Factory::getDBO();
         $datab = $str = rtrim($database, ".");
@@ -92,7 +93,7 @@ class RegnModelKlienter extends ListModel
             $db->execute();
         }
 
-
+        $sum = 0;
         foreach ($poster as $post) {
             if ($post->chk == 1) {
                 $k = (int) substr($post->kto, 0, 4);
@@ -102,12 +103,60 @@ class RegnModelKlienter extends ListModel
                 Navn="' . $post->Kontonavn . '",
                 Ktonr="' .  preg_replace('/\D+/', '',  $post->Konto) . '",                   
                 ResBal="' . $B . '",
-                saldo="' . preg_replace('/\D+/', '',  $post->saldo) . '",
+                saldo="' . preg_replace('/(?<!^)\D+/', '',  $post->saldo) . '",     
                 kontoklasse="' . end($post) . '";';
                 $db->setQuery((string) $sql);
                 $db->execute();
+                $sum += $post->saldo;
             }
         }
+
+
+        // legg til egenkap kto 9000
+        $query = $db->getQuery(true);
+        $sql = 'insert into ' . $database . 'qo7sn_regn_kontoplan set 
+                Navn="Egenkapital",
+                Ktonr="' .  preg_replace('/\D+/', '', 9000) . '",                   
+                ResBal="' . $B . '",
+                saldo="' . preg_replace('/(?<!^)\D+/', '', -$sum) . '",     
+                kontoklasse="Egenkapital";';
+        $db->setQuery((string) $sql);
+        $db->execute();
+
+
+        /// Oppdater saldoliste og historikk med saldobeløp
+
+
+
+        $query = $db->getQuery(true);
+        $sql = 'select * from  ' . $database . 'qo7sn_regn_kontoplan;';
+        $db->setQuery((string) $sql);
+        try {
+            $kontoer = $db->loadObjectList();
+        } catch (Exception $e) {
+            echo 'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
+        }
+
+        $ref = '1';
+
+        foreach ($kontoer as $konto) {
+            $sql = 'insert into  ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil,saldo,resbal) values '
+                . '(' . $regnskapsar . ',0,' . $konto->Ktonr . ',0,0,' . $konto->saldo . ',"B");';
+            $db->setQuery((string) $sql);
+            $res = $db->execute();
+
+            if ($konto->saldo > 0)
+                $sql = 'insert into  ' . $database . 'qo7sn_regn_hist (ref,bilagsart,Bilag,Dato,debet,kredit,belop,Tekst) values '
+                    . '(' . $ref++ . ',0,0,"' . $regnskapsar . '-01-01",' . $konto->Ktonr . ',0,' . $konto->saldo . ',"Saldo");';
+            else
+                $sql = 'insert into  ' . $database . 'qo7sn_regn_hist (ref,bilagsart,Bilag,Dato,debet,kredit,belop,Tekst) values '
+                    . '(' . $ref++ . ',0,0,"' . $regnskapsar . '-01-01",0,' . $konto->Ktonr . ',' . $konto->saldo . ',"Saldo");';
+            $db->setQuery((string) $sql);
+            $res = $db->execute();
+        }
+
+
+
         $sql = 'select * from ' . $database . 'qo7sn_regn_kontoplan order by Ktonr;';
         $db->setQuery((string) $sql);
         try {
@@ -154,7 +203,7 @@ class RegnModelKlienter extends ListModel
 
 
         if ($ant_hist > 0 || $ant_saldo > 0 || $ant_trans > 0)
-        // if ($ant_hist > 0 && $ant_saldo > 0 && $ant_trans > 0)
+            // if ($ant_hist > 0 && $ant_saldo > 0 && $ant_trans > 0)
             return "eksisterer " . $ant_hist . ' , ' . $ant_saldo . ' , ' . $ant_trans;
         else
             return "ikke_eksisterer ";
@@ -191,9 +240,8 @@ class RegnModelKlienter extends ListModel
 
     function regnskapsar()
     {
-
-        $user = JFactory::getUser();
-        $username = $user->username;
+        // $user = JFactory::getUser();
+        // $username = $user->username;
         $database = $this->get_database();
         // finn buntnr som er brukt i hostorikken  for balansaldo for regnskapsåret
 
@@ -333,7 +381,7 @@ class RegnModelKlienter extends ListModel
         $query = 'CREATE TABLE ' . $database . 'qo7sn_regn_kto AS SELECT * FROM ' . $database . 'qo7sn_regn_kontoplan;';
         $db->setQuery((string) $query);
         $res = $db->execute();
-    
+
 
         $query = $db->getQuery(true);
         $query = 'DROP TABLE IF EXISTS  ' . $database . 'qo7sn_regn_kto_bk;';
@@ -358,7 +406,8 @@ class RegnModelKlienter extends ListModel
 
     function oppdater_saldo($ar)  // oppdaterer trans med ny saldoliste  fra kontomal foor valgt år. Sletter saldoliste i hist og trans
     {
-        $user = JFactory::getUser();
+        $user = Factory::getUser(); // henter fra joomla bruker tabellen
+
         $model = new RegnModelKlienter;
         $database = $model->get_database();
         $buntnr = 0;
@@ -831,10 +880,12 @@ class RegnModelKlienter extends ListModel
         }
     }
 
-    function hent_felt($a){
+    function hent_felt($a)
+    {
+        $database = $this->get_database();
         $db = Factory::getDbo();
         $sql = $db->getQuery(true);
-        $sql = 'select '.$a.' from qo7sn_regn_klienter;';
+        $sql = 'select ' . $a . ' from qo7sn_regn_klienter;';
         $db->setQuery((string) $sql);
         try {
             $ret = $db->loadAssocList();
@@ -1732,7 +1783,7 @@ class RegnModelKlienter extends ListModel
     function kontomal($kto)
     {
         $db = Factory::getDbo();
-        $database =$this->get_database();
+        $database = $this->get_database();
         $sql = $db->getQuery(true);
         //  $sql = 'select * from ' . $database . 'qo7sn_regn_kto where ResBal="B" order by Ktonr;';
         $sql = 'select saldo from ' . $database . 'qo7sn_regn_ktomal where kto=' . $kto . ';';
@@ -1771,7 +1822,7 @@ class RegnModelKlienter extends ListModel
             echo 'Error fetching row: ' . $e->getMessage() . '<br>';
         }
 
-            $bel = $this->kontomal(1000);
+        $bel = $this->kontomal(1000);
 
         foreach ($kontoer as $konto) {
             for ($per = 0; $per < 13; $per++) {
@@ -1780,8 +1831,8 @@ class RegnModelKlienter extends ListModel
                     $sql = ' INSERT INTO ' . $database . 'qo7sn_regn_saldo (kto, ar, periode,belop) SELECT ' . $konto["Ktonr"] . ', ' . $ar . ', ' . $per . ' ,' . $this->kontomal($konto["Ktonr"])
                         . ' WHERE NOT EXISTS (SELECT 1 FROM ' . $database . 'qo7sn_regn_saldo WHERE kto = ' . $konto["Ktonr"] . ' and ar=' . $ar . ' and periode=' . $per . ');';
                 else
-                $sql = ' INSERT INTO ' . $database . 'qo7sn_regn_saldo (kto, ar, periode) SELECT ' . $konto["Ktonr"] . ', ' . $ar . ', ' . $per
-                    . ' WHERE NOT EXISTS (SELECT 1 FROM ' . $database . 'qo7sn_regn_saldo WHERE kto = ' . $konto["Ktonr"] . ' and ar=' . $ar . ' and periode=' . $per . ');';
+                    $sql = ' INSERT INTO ' . $database . 'qo7sn_regn_saldo (kto, ar, periode) SELECT ' . $konto["Ktonr"] . ', ' . $ar . ', ' . $per
+                        . ' WHERE NOT EXISTS (SELECT 1 FROM ' . $database . 'qo7sn_regn_saldo WHERE kto = ' . $konto["Ktonr"] . ' and ar=' . $ar . ' and periode=' . $per . ');';
                 $db->setQuery((string) $sql);
                 $ret = $db->execute(true);
             }
@@ -1866,7 +1917,7 @@ class RegnModelKlienter extends ListModel
         } else {
             $sql = $db->getQuery(true);
             //    $sql = 'update qo7sn_regn_klienter a inner join  set firma="' . $user->name . '", epost="' . $user->email . '", telefon= "' . $database . 'qo7sn_regn_firma.telefon ;';
-            $sql = 'update qo7sn_regn_klienter a INNER JOIN  ' . $database . 'qo7sn_regn_firma b set a.firma="' . $user->name . '", a.epost="' . $user->email . '", a.telefon= b.telefon,folder_name= "' . $db1 . '" where folder_name like "%' . $db1 . '%";';
+            $sql = 'update qo7sn_regn_klienter a INNER JOIN  ' . $db1 . '.qo7sn_regn_firma b set a.firma="' . $user->name . '", a.epost="' . $user->email . '", a.telefon= b.telefon,folder_name= "' . $user->authProvider . '" where folder_name like "%' . $db1 . '%";';
             $db->setQuery((string) $sql);
             try {
                 $ret = $db->execute();
@@ -2009,7 +2060,7 @@ class RegnModelKlienter extends ListModel
 
         $database = $this->get_database();
         if (!$funk)
-            $funk = "Alle"; 
+            $funk = "Alle";
         // sjekke om kontoplanen eksisterer. Returner null dersom det ikke er tilfelle
         $db = Factory::getDBO();
         $datab = $str = rtrim($database, ".");
@@ -2253,7 +2304,8 @@ class RegnModelKlienter extends ListModel
     public function opprett_impkto($llines, $base)
     {
         $firstItem = trim(array_shift($llines));
-
+        if (ctype_digit(substr($firstItem, 0, 3)))
+            $firstItem = "Konto;Kontonavn;Kontotype";
         if (str_contains($firstItem, ";"))
             $words = explode(";", $firstItem);
         else if (str_contains($firstItem, ":"))
@@ -2299,19 +2351,22 @@ class RegnModelKlienter extends ListModel
         $sql .= 'insert into ' . $database . 'qo7sn_regn_' . $base . '   (chk,kto,saldo,' . $newString . ') VALUES ';
 
         foreach ($llines as $line) {
-            $line = trim($line);
-            if (str_contains($firstItem, ";"))
-                $val = explode(";", $line);
-            else if (str_contains($line, ":"))
-                $val = explode(":", $line);
-            else if (str_contains($line, ","))
-                $val = explode(",", $line);
+            if (ctype_digit(substr($line, 0, 3)))
+                  {
+                $line = trim($line);
+                if (str_contains($firstItem, ";"))
+                    $val = explode(";", $line);
+                else if (str_contains($line, ":"))
+                    $val = explode(":", $line);
+                else if (str_contains($line, ","))
+                    $val = explode(",", $line);
 
-            $sql .= '(0,"' . substr($val[0], 0, 4) . '","0",';
-            for ($i = 0; $i < count($val); $i++)
-                $sql .= '"' . $val[$i] . '",';
-            $sql = substr($sql, 0, -1);
-            $sql .=  '),';
+                $sql .= '(0,"' . substr($val[0], 0, 4) . '","0",';
+                for ($i = 0; $i < count($val); $i++)
+                    $sql .= '"' . $val[$i] . '",';
+                $sql = substr($sql, 0, -1);
+                $sql .=  '),';
+            }
         }
         $sql = substr($sql, 0, -1);
         $sql .= ";";
@@ -2373,8 +2428,8 @@ class RegnModelKlienter extends ListModel
         $datab = $str = rtrim($database, ".");
         $query = $db->getQuery(true);
         // $query = ' SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = "' . $datab . '"  AND table_name = "qo7sn_regn_ktomal"';
-            $query = ' SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = "' . $datab . '"  AND table_name = "qo7sn_regn_ktomal"';
-            // $query = ' SELECT COUNT(*) FROM information_schema.tables WHERE table_name = "qo7sn_regn_ktomal"';
+        $query = ' SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = "' . $datab . '"  AND table_name = "qo7sn_regn_ktomal"';
+        // $query = ' SELECT COUNT(*) FROM information_schema.tables WHERE table_name = "qo7sn_regn_ktomal"';
         $db->setQuery((string) $query);
         $ret = $db->loadResult();
 

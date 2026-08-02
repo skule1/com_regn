@@ -1,0 +1,75 @@
+1501;Kundefordringer utland;Eiendel
+1502;Kundefordringer innenlandsk mva-fritt;Eiendel
+1570;Andre kortsiktige fordringer;Eiendel
+1580;Avsetning tap på fordringer;Eiendel
+1701;Forskuddsbetalte forsikringer;Eiendel
+1702;Forskuddsbetalte lisenser;Eiendel
+1703;Forskuddsbetalt husleie;Eiendel
+1740;Forskuddsbetalte kostnader;Eiendel
+1780;Påløpte inntekter;Eiendel
+1921;Driftskonto;Eiendel
+1922;Skattetrekkskonto;Eiendel
+1923;Sparekonto;Eiendel
+1924;Valutakonto EUR;Eiendel
+1925;Valutakonto USD;Eiendel
+1930;Bankinnskudd utland;Eiendel
+2051;Annen egenkapital;Egenkapital
+2052;Disponert resultat;Egenkapital
+2053;Udisponert resultat;Egenkapital
+2251;Lån fra aksjonær;Gjeld
+2252;Lån til aksjonær;Eiendel
+2401;Leverandørgjeld utland;Gjeld
+2501;Betalbar skatt;Gjeld
+2601;Forskuddstrekk ansatte;Gjeld
+2602;Skyldig arbeidsgiveravgift;Gjeld
+2701;Utgående mva høy sats;Gjeld
+2702;Utgående mva middels sats;Gjeld
+2711;Inngående mva høy sats;Eiendel
+2712;Inngående mva middels sats;Eiendel
+2740;Oppgjørskonto merverdiavgift;Gjeld
+2770;Skyldig arbeidsgiveravgift;Gjeld
+2780;Påløpt arbeidsgiveravgift;Gjeld
+2941;Påløpte feriepenger;Gjeld
+2942;Påløpt arbeidsgiveravgift feriepenger;Gjeld
+2960;Påløpte kostnader;Gjeld
+2990;Annen kortsiktig gjeld;Gjeld
+3001;Salg varer Norge 25% mva;Inntekt
+3002;Salg varer utland;Inntekt
+3101;Salg tjenester Norge 25% mva;Inntekt
+3102;Salg tjenester utland;Inntekt
+3401;Offentlige tilskudd;Inntekt
+3601;Leieinntekter;Inntekt
+3901;Andre driftsinntekter;Inntekt
+4001;Varekjøp Norge;Kostnad
+4002;Varekjøp utland;Kostnad
+4501;Fremmedytelser;Kostnad
+5001;Fast lønn;Kostnad
+5002;Timelønn;Kostnad
+5090;Feriepenger;Kostnad
+5401;Arbeidsgiveravgift;Kostnad
+5901;Gaver til ansatte;Kostnad
+6001;Avskrivning maskiner;Kostnad
+6002;Avskrivning inventar;Kostnad
+6301;Leie lokaler;Kostnad
+6341;Strøm;Kostnad
+6541;IT-utstyr;Kostnad
+6551;Programvare;Kostnad
+6701;Regnskapshonorar;Kostnad
+6702;Revisjonshonorar;Kostnad
+6791;Konsulenttjenester;Kostnad
+6801;Kontorrekvisita;Kostnad
+6901;Telefon;Kostnad
+6902;Internett;Kostnad
+7101;Bilgodtgjørelse;Kostnad
+7141;Reisekostnader;Kostnad
+7321;Reklamekostnader;Kostnad
+7421;Gaver og representasjon;Kostnad
+7501;Forsikringspremier;Kostnad
+7771;Bankgebyrer;Kostnad
+7791;Betalingsformidlingsgebyrer;Kostnad
+8051;Renteinntekter bank;Finansinntekt
+8151;Rentekostnader bank;Finanskostnad
+8161;Valutatap;Finanskostnad
+8061;Valutagevinst;Finansinntekt
+8801;Skattekostnad;Resultat
+8961;Overføring annen egenkapital;Resultat

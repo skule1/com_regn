@@ -1,6 +1,6 @@
 # Regnskapskomponent
 
-63,5,2025VVVVVV
+63,5,2025
 
 Registrering, Konto, rapportmal, rapport med klientfunksjon lagt inn
 

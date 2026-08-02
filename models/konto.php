@@ -205,16 +205,16 @@ class RegnModelKonto extends ListModel
         } else {
 
 
-            if ($regnskapsar == 0) {
+            if ($regnskapsar == 'Alle år') {
                 if ($periode == 0)
-                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ')  order by Dato  limit ' . $antall;
+                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ')  order by Dato  limit ' . $antall . ';';
                 else
-                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ')  and month(Dato)=' . $periode . ' order by Dato limit ' . $antall;
+                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ')  and month(Dato)=' . $periode . ' order by Dato limit ' . $antall . ';';
             } else {
                 if ($periode == 0)
-                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and year(Dato)=' . $regnskapsar . ' order by Dato  limit ' . $antall;
+                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and year(Dato)=' . $regnskapsar . ' order by Dato  limit ' . $antall . ';';
                 else
-                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and year(Dato)=' . $regnskapsar . ' and month(Dato)=' . $periode . ' order by Dato limit ' . $antall;
+                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and year(Dato)=' . $regnskapsar . ' and month(Dato)=' . $periode . ' order by Dato limit ' . $antall . ';';
             }
         }
         $db->setQuery((string) $query);
@@ -255,21 +255,22 @@ class RegnModelKonto extends ListModel
             } else  if ($kategori == "belop")
                 $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and belop=' . $search . ' order by Dato limit ' . $antall . ';';
         } else {
-            if ($regnskapsar == 0) {
+            if ($regnskapsar == 'Alle år') {
                 if ($periode == 0)
                     $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ')  order by Dato  limit ' . $antall;
                 else
-                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ')  and month(Dato)=' . $periode . ' order by Dato limit ' .     $antall;
+                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ')  and month(Dato)=' . $periode . ' order by Dato limit ' .     $antall . ';';
             } else {
                 if ($periode == 0)
-                    $query = 'select * from ' . $database . '#__regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and year(Dato)=' . $regnskapsar . ' order by Dato  limit ' . $antall;
+                    $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and year(Dato)=' . $regnskapsar . ' order by Dato  limit ' . $antall . ';';
                 else
                     //           $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and year(Dato)=' . $regnskapsar . ' and month(Dato)=' . $periode . ' order by Dato limit ' . $antall;
                     $query = 'select count(*) as cnt from ' . $database . 'qo7sn_regn_hist where (debet=' . $ktonr . ' or kredit=' . $ktonr . ') and (Tekst like "%' . $search1 . '%"  or kontoinfo like "%' . $search1 . '%") ;';
-                $query1 = 'select count(belop) as debet from ' . $database . 'qo7sn_regn_hist where  debet=' . $ktonr . ' and (Tekst like "%' . $search1 . '%"  or kontoinfo like "%' . $search1 . '%") ;';
-                $query2 = 'select count(belop) as kredit from ' . $database . 'qo7sn_regn_hist where  kredit=' . $ktonr . ' and (Tekst like "%' . $search1 . '%"  or kontoinfo like "%' . $search1 . '%") ;';
             }
         }
+        $query1 = 'select count(belop) as debet from ' . $database . 'qo7sn_regn_hist where  debet=' . $ktonr . ' and (Tekst like "%' . $search1 . '%"  or kontoinfo like "%' . $search1 . '%") ;';
+        $query2 = 'select count(belop) as kredit from ' . $database . 'qo7sn_regn_hist where  kredit=' . $ktonr . ' and (Tekst like "%' . $search1 . '%"  or kontoinfo like "%' . $search1 . '%") ;';
+
         //         // echo '<br>'.$query.'<br>';
         //         // die();
 
@@ -335,7 +336,7 @@ class RegnModelKonto extends ListModel
         $database = $this->get_database();
         $db = JFactory::getDBO();
         $query = $db->getQuery(true);
-        $query = 'select * from ' . $database . 'qo7sn_regn_perioder ;';
+        $query = 'select * from ' . $database . 'qo7sn_regn_perioder  order by nr;';
         $db->setQuery((string) $query);
         try {
             $res = $db->loadObjectList();

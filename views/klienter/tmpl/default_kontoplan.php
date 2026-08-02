@@ -107,19 +107,20 @@ $wa->registerAndUseScript(
 // if (isset($_GET["funksjon"]))
 //     $funksjon = $_GET["funksjon"];
 
-
+$gruppe = "Alle";
 $model = $this->getModel('klienter');
-$filnavn = $model->hent_filnavn();
-if (str_contains($filnavn, "html")) {
-    echo $filnavn;
-    //   $this->loadTemplate();
-} else {
-    $saldoer = $model->hent_saldoer();  // sjekke om registre er tomme før saldo hentes
-    //if (substr($saldoer, 0, 12) == "ikke_eksisterer") {
-    if (trim($saldoer) != "ikke_eksisterer") {
-        echo '<dialog open><p>Kontoplanen eksisterer allerede. Slett den før du importerer en ny.</p><button onclick="this.parentElement.close()">Lukk</button></dialog>';
-        return;
-    }
+// $filnavn = $model->hent_filnavn();
+// if (str_contains($filnavn, "html")) {
+//     echo $filnavn;
+//     //   $this->loadTemplate();
+// } else 
+{
+    // $saldoer = $model->hent_saldoer();  // sjekke om registre er tomme før saldo hentes
+    // //if (substr($saldoer, 0, 12) == "ikke_eksisterer") {
+    // if (trim($saldoer) != "ikke_eksisterer") {
+    //     echo '<dialog open><p>Kontoplanen eksisterer allerede. Slett den før du importerer en ny.</p><button onclick="this.parentElement.close()">Lukk</button></dialog>';
+    //     return;
+    // }
     // else {
     //     echo '<dialog open><p>Kontoplanen eksisterer ikke. Du kan importere en ny kontoplan.</p><button onclick="this.parentElement.close()">Lukk</button></dialog>';
     // }   
@@ -127,7 +128,8 @@ if (str_contains($filnavn, "html")) {
     // $lines = file("data2.csv");  // henter hele csv-filen som en array
     // $model->opprett_impkto($lines, 'ktomal'); // oppretter tabell for importerte konti
 
-
+    $p = [100, 200, 150, 150, 150, 150];
+    $words = "";
     $klasse = 'Valgte';
     $poster = $model->hent_poster('ktomal', 'Alle', 'Valgte');
     if (!$poster)
@@ -139,7 +141,7 @@ if (str_contains($filnavn, "html")) {
         // $forstitem = trim($firstItem);
         $words = explode(";", $fields);
 
-        $p = [100, 200, 150, 150, 150, 150];
+
         $i = 0;
         $saldo = 0;
         $resultat = ['Inntekter', 'Kostnader', 'Finans'];
@@ -185,8 +187,9 @@ if (str_contains($filnavn, "html")) {
 
                 <?php
                 // // foreach ($words as $word)
-                for ($i = 3; $i < count($words); $i++)
-                    echo '<th style="width:'  . $p[$i] . 'px">' . $words[$i] . '</th>' ?>
+                if ($words)
+                    for ($i = 3; $i < count($words); $i++)
+                        echo '<th style="width:'  . $p[$i] . 'px">' . $words[$i] . '</th>' ?>
 
                 <th>Saldo</th>
             </tr>

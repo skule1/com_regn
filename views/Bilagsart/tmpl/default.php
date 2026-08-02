@@ -41,6 +41,25 @@
 <?php
 defined('_JEXEC') or die('Restricted access');
 include 'fc.php';
+
+use Joomla\CMS\Factory;
+
+$wa = Factory::getApplication()
+    ->getDocument()
+    ->getWebAssetManager();
+$wa->useScript('jquery');
+$wa->registerAndUseStyle(
+    'com_regn.style',
+    'components/com_regn/css/bilagsart.css'
+);
+
+$wa->registerAndUseScript(
+    'com_regn.script',
+    'components/com_regn/js/bilagsart.js',
+    [],
+    ['defer' => true]
+);
+
 ?>
 
 
@@ -53,7 +72,8 @@ if ($username)
     echo '<h5>Klient: ' . $user->name . '<br></h5>';
 ?>
 <?php
-use Joomla\CMS\Factory;
+
+
 
 $doc = Factory::getDocument();
 //$doc->addScript('components/com_regn/views/bilagsart/tmpl/script2.js');
@@ -61,6 +81,7 @@ $model = $this->getModel('bilagsart');
 
 // Fetch the record
 $bilagsarter = $model->bilagsarter();
+$kontoliste = $model->kontoliste();
 
 
 
@@ -98,15 +119,41 @@ echo '<form action="" method="get"><table><tr>
 
 
 
-//echo $mes[1]->dato;
+// echo $mes[1]->dato;
 foreach ($bilagsarter as $bilagsart) {
     echo
-        '<tr><td><input size="5" onchange="endre(' . $bilagsart->id . ')" value="' . $bilagsart->id . '" id="' . $bilagsart->id . '_id" style=" text-align:right;border-width:0px;"></td>
-        <td><input  type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_beskrivelse" size="30" value="' . $bilagsart->beskrivelse . '"  style="text-align:left;border-width:0px;"></td>
-        <td><input type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_dato" value="' . $bilagsart->dato . '" size="10" style="text-align:right;border-width:0px;"></td>
-        <td><input type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_debet"value="' . $bilagsart->debet . '" size="15" style="text-align:right;border-width:0px;"></td>
-        <td><input type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_kredit"value="' . $bilagsart->kredit . '" size="15" style="text-align:right;border-width:0px;"></td>
-        <td><input type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_belop"value="' . $bilagsart->belop . '" size="15" style="text-align:right;border-width:0px;"></td>
+    '<tr><td><input size="5" onchange="endre(' . $bilagsart->id . ')" value="' . $bilagsart->id . '" id="' . $bilagsart->id . '_id" style=" text-align:right;border-width:0px;"></td>
+     <td><input  type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_beskrivelse" size="30" value="' . $bilagsart->beskrivelse . '"  style="text-align:left;border-width:0px;"></td>';
+//    if (!$bilagsart->dato) { echo ' <td><input type="text" value="O" "id="' . $bilagsart->id . '_lab" onclick="visdato(id=' . $bilagsart->id . ')" size="12" style="text-align:right;border-width:0px;"></td>
+//    <td><input type="date" placeholder="" hidden onchange="endredato(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_dato1" value="' . $bilagsart->dato . '" size="10" style="text-align:right;border-width:0px;"></td>';
+//  }
+// else
+//     echo ' <td><input type="date" placeholder="" onchange="endredato(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_dato2" value="' . $bilagsart->dato . '" size="10" style="text-align:right;border-width:0px;"></td>';
+   echo ' <td><input type="date" placeholder=""  onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_dato" value="' . $bilagsart->dato . '" size="10" style="text-align:right;border-width:0px;"></td>';
+
+
+
+    echo '<td><select name="debet" id="' . $bilagsart->id . '_debet"  onchange="endre(' . $bilagsart->id . ')">';
+    echo '<option value=""></option>';
+    foreach ($kontoliste as $konto) {
+        echo '<option  value="' . $konto->Ktonr . '"';
+        if ($konto->Ktonr == $bilagsart->debet) echo ' selected ';
+        echo  '>' . $konto->Ktonr . ':' . $konto->Navn . '</option>';
+    }
+    echo '        </select></td>';
+    echo '<td><select name="kredit" id="' . $bilagsart->id . '_kredit" onchange="endre(' . $bilagsart->id . ')">';
+    echo '<option value=""></option>';
+
+    foreach ($kontoliste as $konto) {
+        echo '<option  value="' . $konto->Ktonr . '"';
+        if ($konto->Ktonr == $bilagsart->kredit) echo ' selected ';
+        echo  '>' . $konto->Ktonr . ':' . $konto->Navn . '</option>';
+    }
+    echo '        </select></td>';
+    // echo '<td><input type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_debet"value="' . $bilagsart->debet . '" size="15" style="text-align:right;border-width:0px;"></td>
+    //     <td><input type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_kredit"value="' . $bilagsart->kredit . '" size="15" style="text-align:right;border-width:0px;"></td>';
+
+    echo '   <td><input type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_belop"value="' . $bilagsart->belop . '" size="15" style="text-align:right;border-width:0px;"></td>
         <td><input type="text" onchange="endre(' . $bilagsart->id . ')" id="' . $bilagsart->id . '_tekst"value="' . $bilagsart->tekst . '" size="25" style="text-align:left;border-width:0px;"></td>
         <td><input type="button" onclick="slett(' . $bilagsart->id . ')" value="X" size="5" style="text-align:left;border-width:0px;"></td></tr>';
 }
@@ -128,8 +175,17 @@ echo '<tr><td><input type="text" name="id"  onkeypress="neste(1)" id="id" size="
 echo '</table></form>';
 ?>
 
-<script src="http://code.jquery.com/jquery-3.1.1.min.js"></script>
+<script src="http://code.jquery.com/jquery-3.1.1.min.js"></script>ss
 <script type="text/javascript">
+
+function visdato(id) {
+    console.log('visdato', id,id+"_lab");
+        document.getElementById(id+"_lab").value = "FFFF";
+        document.getElementById(id+"_lab").hidden = true;
+        document.getElementById(id+"_dato1").hidden = true;
+        document.getElementById(id+"_dato2").hidden = false;
+        document.getElementById(id+"_dato2").focus();
+    }       
 
 
     function neste(v) {
@@ -146,42 +202,74 @@ echo '</table></form>';
             if (v == 1)
                 document.getElementById("beskrivelse").focus();
             else if (v == 2)
-                document.getElementById("dato").focus();
-            else if (v == 3)
-                document.getElementById("debet").focus();
-            else if (v == 4)
-                document.getElementById("kredit").focus();
-            else if (v == 5)
-                document.getElementById("belop").focus();
-            else if (v == 6)
-                document.getElementById("tekst").focus();
-            else if (v == 7)
-                document.getElementById("oppdater").focus();
-            else if (v == 8) {
+            document.getElementById("dato").focus();
+        else if (v == 3)
+            document.getElementById("debet").focus();
+        else if (v == 4)
+            document.getElementById("kredit").focus();
+        else if (v == 5)
+            document.getElementById("belop").focus();
+        else if (v == 6)
+            document.getElementById("tekst").focus();
+        else if (v == 7)
+            document.getElementById("oppdater").focus();
+        else if (v == 8) {
 
-                jQuery.ajax({
-                    method: "POST",
-                    //url: "index.php?option=com_regn&task=registrering.hentart",
-                    url: "index.php?option=com_regn&task=bilagsart.neste",
-                    data: ({
-                        id: id,
-                        beskrivelse: beskrivelse,
-                        dato: dato,
-                        debet: debet,
-                        kredit: kredit,
-                        belop: belop,
-                        tekst: tekst
-                    }),
-                    cache: false,
-                    success: function (tekst) {
-                        console.log(tekst);
-                        //         location.reload();
-                    }
-                })
-            }
+            jQuery.ajax({
+                method: "POST",
+                //url: "index.php?option=com_regn&task=registrering.hentart",
+                url: "index.php?option=com_regn&task=bilagsart.neste",
+                data: ({
+                    id: id,
+                    beskrivelse: beskrivelse,
+                    dato: dato,
+                    debet: debet,
+                    kredit: kredit,
+                    belop: belop,
+                    tekst: tekst
+                }),
+                cache: false,
+                success: function(tekst) {
+                    console.log(tekst);
+                    //         location.reload();
+                }
+            })
+        }
 
     }
 
+    function ch6() {
+
+        console.log("ch");
+    }
+
+    function endredato(i) {
+        const dato = document.getElementById(i + "_dato").value;
+        console.log('endredato', i, event.key, i + "_dato", dato);
+
+        if (dato == '') {
+            document.getElementById(i + "_dato").value = '';
+            console.log('dato er tom', i, dato);
+            return;
+        }
+        // console.log('endredato', i, dato);
+        // jQuery.ajax({
+        //     method: "POST",
+        //     url: "index.php?option=com_regn&task=bilagsart.endredato",
+        //     data: ({
+        //         id: i,
+        //         dato: dato
+        //     }),
+        //     cache: false,
+        //     error: function(error) {
+        //         reject(error);
+        //     },
+        //     success: function(tekst) {
+        //         console.log("retur: ", tekst);
+        //         //          location.reload();
+        //     }
+        // })
+    }
 
     function oppdat() {
 
@@ -199,10 +287,10 @@ echo '</table></form>';
             //     valg: valg1
             // }),
             cache: false,
-            error: function (error) {
+            error: function(error) {
                 reject(error);
             },
-            success: function (tekst) {
+            success: function(tekst) {
 
             }
         })
@@ -218,10 +306,10 @@ echo '</table></form>';
                 id: i
             }),
             cache: false,
-            error: function (error) {
+            error: function(error) {
                 reject(error);
             },
-            success: function (tekst) {
+            success: function(tekst) {
                 console.log(tekst);
                 //        location.reload();
             }
@@ -230,7 +318,7 @@ echo '</table></form>';
 
 
 
-    function endre(i) {
+    function endreyy(i) {
         //  alert('slett  '+i+'?');
         console.log('endre', i);
         // const id = document.getElementById("i").value;
@@ -262,10 +350,10 @@ echo '</table></form>';
                 tekst: tekst
             }),
             cache: false,
-            error: function (error) {
+            error: function(error) {
                 reject(error);
             },
-            success: function (tekst) {
+            success: function(tekst) {
                 console.log("retur: ", tekst);
                 //          location.reload();
             }

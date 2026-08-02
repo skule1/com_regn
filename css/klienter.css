@@ -13,35 +13,12 @@ td {
     padding: 10px 10px;
 }
 
-<<<<<<< HEAD
-.txt {
- /*   background-color: #2925a5ff;*/
-    text-align: right;
-    border-width: 1px;
-
-
-}
-=======
->>>>>>> feed50f6e519265b5c8b98a9ce655f64ee18918a
 .td1 {
     text-align: right;
     border-width: 1px;
     text-align: left;
 }
 
-<<<<<<< HEAD
-.btn1{
-    background-color: #2925a5ff;
-    color: white;
-    padding: 7px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-
-=======
->>>>>>> feed50f6e519265b5c8b98a9ce655f64ee18918a
 button {
     background-color: #2925a5ff;
     color: white;

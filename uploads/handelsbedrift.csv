@@ -1,0 +1,64 @@
+1000;Immaterielle eiendeler;Balanse
+1100;Bygninger;Balanse
+1200;Maskiner og inventar;Balanse
+1230;Kontormaskiner;Balanse
+1280;Datautstyr;Balanse
+1460;Varelager;Balanse
+1500;Kundefordringer;Balanse
+1570;Andre kortsiktige fordringer;Balanse
+1900;Kontanter;Balanse
+1920;Bankinnskudd;Balanse
+1950;Bankkonto skatt;Balanse
+2000;Aksjekapital;Balanse
+2050;Annen egenkapital;Balanse
+2080;Årsresultat;Balanse
+2240;Pantelån;Balanse
+2400;Leverandørgjeld;Balanse
+2600;Skyldig forskuddstrekk;Balanse
+2740;Skyldig arbeidsgiveravgift;Balanse
+2770;Skyldig merverdiavgift;Balanse
+2940;Påløpte kostnader;Balanse
+3000;Salgsinntekt avgiftspliktig;Resultat
+3001;Salgsinntekt høy sats MVA;Resultat
+3002;Salgsinntekt middels sats MVA;Resultat
+3100;Salgsinntekt avgiftsfri;Resultat
+3200;Provisjonsinntekter;Resultat
+3900;Andre driftsinntekter;Resultat
+4000;Varekjøp;Resultat
+4010;Frakt på varekjøp;Resultat
+4300;Innkjøp varer EU;Resultat
+4400;Innkjøp varer utenfor EU;Resultat
+5000;Lønn til ansatte;Resultat
+5090;Påløpte feriepenger;Resultat
+5400;Arbeidsgiveravgift;Resultat
+5800;Refusjon sykepenger;-Resultat
+6000;Avskrivning inventar;Resultat
+6300;Husleie lokaler;Resultat
+6340;Lys og varme;Resultat
+6400;Leasing maskiner;Resultat
+6500;Verktøy;Resultat
+6540;Inventar;Resultat
+6550;Datautstyr;Resultat
+6700;Revisjonshonorar;Resultat
+6790;Regnskapshonorar;Resultat
+6800;Kontorrekvisita;Resultat
+6840;Aviser og faglitteratur;Resultat
+6900;Telefon og internett;Resultat
+6940;Porto;Resultat
+7000;Drivstoff;Resultat
+7040;Forsikring kjøretøy;Resultat
+7100;Bilgodtgjørelse;Resultat
+7140;Reisekostnader;Resultat
+7300;Markedsføring;Resultat
+7320;Nettreklame;Resultat
+7400;Kontingenter;Resultat
+7500;Forsikringspremier;Resultat
+7700;Styre- og generalforsamlingskostnader;Resultat
+7740;Øredifferanser;Resultat
+7790;Andre driftskostnader;Resultat
+8000;Renteinntekter;Finans
+8050;Annen finansinntekt;Finans
+8150;Rentekostnader;Finans
+8170;Bankgebyrer;Finans
+8400;Skattekostnad;Finans
+8960;Overføring til egenkapital;Finans

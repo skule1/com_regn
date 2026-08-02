@@ -1,4 +1,4 @@
-
+//alert("hist");
 const b1 = document.getElementById("b1").value;
 const b2 = document.getElementById("b2").value;
 const b3 = document.getElementById("b3").value;
@@ -26,6 +26,49 @@ if (histantall < histcount) {
     document.getElementById("b4").style.display = "none";;
 
 }
+
+
+async function changepost(ref) {
+    let debet = document.getElementById(ref + "debet").value;
+    let kredit = document.getElementById(ref + "kredit").value;
+    let date = document.getElementById(ref + "date").value;
+    let belop = document.getElementById(ref + "belop").value;
+    let bilagsart = document.getElementById(ref + "bilagsart").value;
+    console.log("changepost ", ref, debet, kredit, date, bilagsart);
+
+    await $.ajax({
+        type: "POST",
+        url: "index.php?option=com_regn&task=hist.histoppdat",
+        data: ({
+            ref: ref,
+            debet: debet,
+            kredit: kredit,
+            date: date,
+            belop: belop,
+            bilagsart: bilagsart
+        }),
+        cache: false,
+        success: function (tekst) {
+            //                  console.log('updatefield tekst: ' + tekst);
+            //   location.reload();
+        }
+    })
+    document.getElementById("myForm").submit();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function valg(kto) {
     var checkbox = document.getElementById("kto_" + kto);
@@ -136,6 +179,10 @@ async function f_sort() {
     const sort = document.getElementById('sort').value;
     const desc = document.getElementById('desc').value;
     const count = document.getElementById('count').value;
+    const filter = document.getElementById('filter').value;
+    // const bount = document.getElementById('bount1').value;
+    const dato = document.getElementById('dato').value;
+    // const saldo = document.getElementById('saldo').value;
 
     console.log("f_sort ", sort);
     await $.ajax({
@@ -146,7 +193,11 @@ async function f_sort() {
             id_valg_ar: id_valg_ar,
             id_periode: id_periode,
             desc: desc,
-            count: count
+            // count: count,
+            filter: filter,
+            // bount: bount,
+            dato: dato
+            // saldo: saldo
         }),
         cache: false,
         success: function (tekst) {

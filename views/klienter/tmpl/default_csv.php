@@ -30,18 +30,22 @@ $wa->registerAndUseScript(
 
 
 //echo 'firma';
-$model = $this->getModel('abc');
+$model = $this->getModel('klienter');
 $filnavn = $model->hent_filnavn();
 $r = 0;
-//echo 'filnavn: ' . $filnavn;
-//if ($filnavn) {
-if (!$filnavn) {
+if ((str_contains($filnavn, "html"))) {
+echo $filnavn;
+return;
+}
+else
+// if (!$filnavn) 
+{
     $filnavn = $model->hent_filnavn();
     if (str_contains($filnavn, "html")) {
         echo $filnavn;
         return;
     }
-    $lines = file($filnavn);
+   // $lines = file($filnavn);
     $lines = file(filename: $filnavn);
     $poster = $model->opprett_impkto($lines, 'ktomal');
     //$filnavn=$model->hent_filnavn();
@@ -66,6 +70,7 @@ if (!$filnavn) {
         // $model->opprett_impkto($lines, 'ktomal'); // oppretter tabell for importerte konti
 
     }
-} else
+ else
     // echo $this->loadTemplate('default');
     $this->loadTemplate();
+}

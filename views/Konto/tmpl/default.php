@@ -28,27 +28,12 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
 */
 
 
-?>
+
+use Joomla\CMS\Factory;
 
 
-<h1>
-  <?php echo $this->msg; ?>
-</h1>
 
-<?php
-defined('_JEXEC') or die;
-
-
-//use Joomla\CMS\Factory;
-//  Factory::getApplication();
-
-use Joomla\CMS\Factory as JFactory;
-use Joomla\CMS\WebAsset\WebAssetManager;
-use Joomla\CMS\Router\Route;
-
-// Oppsett  for style og javascripts:
-
-$wa = JFactory::getApplication()
+$wa = Factory::getApplication()
   ->getDocument()
   ->getWebAssetManager();
 $wa->useScript('jquery');
@@ -56,6 +41,7 @@ $wa->registerAndUseStyle(
   'com_regn.style',
   'components/com_regn/css/konto.css'
 );
+
 $wa->registerAndUseScript(
   'com_regn.script',
   'components/com_regn/js/konto.js',
@@ -65,277 +51,123 @@ $wa->registerAndUseScript(
 
 
 
+?>
 
 
-use Joomla\CMS\Factory;
-use Joomla\CMS\Plugin\CMSPlugin;
+<h1>
+  <?php echo $this->msg; ?>
+</h1>
 
 
-
-
-if (isset($_GET['layout'])) {
-  $ktonr = $_GET['ktonr'];
-  $regnskapsar = $_GET['regnskapsar'];
-  $periode = $_GET['periode'];
-  $antall = $_GET['antall'];
-
-    //   echo $this->loadTemplate('bevegelser');
-    // return;
-}
-
-
-
-
-
-
-
-// if (session_status() === PHP_SESSION_ACTIVE) {
-//   echo "Session is started<br>";
-//   echo "ktonr: " . $_SESSION['ktonr'] . "<br>";
-// } else {
-//   echo "Session is not started<br>";
-// }
-
-
-
-if (session_status() === PHP_SESSION_NONE) {
-  session_start();
-}
-
-foreach ($_SESSION as $key => $value)
-  if ($key != 'joomla') {
-    echo $key . " = ";
-    print_r($value);
-    echo "<br>";
+<style>
+  /* body {
+    font-family: Arial, sans-serif;
   }
 
+  .tab {
+    overflow: hidden;
+    border: 1px solid #ccc;
+    background-color: #f1f1f1;
+  }
 
+  .tab button {
+    background-color: inherit;
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
 
-$session = Factory::getSession();
-$session->set('startpnt', '-1');
+  .tab button:hover {
+    background-color: #ddd;
+  }
 
-$user = Factory::getUser(); // henter fra joomla bruker tabellen
-$name = $user->name;
-$username = $user->username;
+  .tab button.active {
+    background-color: #ccc;
+  }
 
-
-
-
-
-
-
-
-
-
-
-$user = Factory::getUser(); // henter fra joomla bruker tabellen
-$name = $user->name;
-$username = $user->username;
-
-if ($username)
-  echo '<h5>Klient: ' . $user->name . '<br></h5>';
-
-$value = $session->get('klient');
-$model = $this->getModel('konto');
-$kontoer = $model->kontoer();
-$firma = $model->firma();
-$regnskapsars = $model->regnskapsars();
-$perioder = $model->perioder();
-$periode = $firma->periode;
-
-$regnskapsar = $firma->regnskapsar;
-$konfig = json_decode($firma->konfig);
-//$antall = 20;
-
-// if (isset($_SESSION['ktonr']))
-//   $ktonr = $_SESSION['ktonr'];
-
-// if (isset($_SESSION['regnskapsar']))
-//   $regnskapsar = $_SESSION['regnskapsar'];
-
-// if (isset($_SESSION['periode']))
-//   $periode = $_SESSION['periode'];
-
-// if (isset($_SESSION['antall']))
-//   $antall = $_SESSION['antall'];
-
-if (isset($_GET['csv'])) {
-  $ktonr = $_GET['csv'];
-       echo $this->loadTemplate('csv');
-    return;
-}
-
-
-if (isset($_GET['ny_konto'])) {
-  $ktonr = $_GET['ny_konto'];
-      echo $this->loadTemplate('ny_konto');
-    return;
-}
-
-
-if (isset($_GET['angre'])) {
-  $ktonr = $_GET['angre'];
-       echo $this->loadTemplate('angre');
-    return;
-}
-
-if (isset($_GET['ktonr'])) {
-  $ktonr = $_GET['ktonr'];
-      echo $this->loadTemplate('bevegelser');
-    return;
-}
-
-
-// if (isset($_GET['regnskapsar'])) {
-//   $regnskapsar = $_GET['regnskapsar'];
-//   $_SESSION['regnskapsar'] = $regnskapsar;
-// }
-// if (isset($_GET['periode'])) {
-//   $periode = $_GET['periode'];
-//   $_SESSION['periode'] = $periode;
-// }
-// if (isset($_GET['antall'])) {
-//   $antall = $_GET['antall'];
-//   $_SESSION['antall'] = $antall;
-// }
-
-
-
-?>
-<form action="" method="get">
-  <table class="table1">
-    <tr>
-      <td>
-
-        <select class="select" name="kto" id="kto" onchange="select2()">
-          <?php foreach ($kontoer as $konto) { ?>
-            <option
-              <?php {
-                if (!property_exists($konfig,"konto"))
-                  $konfig->konto = $konto->Ktonr;
-                if ($konto->Ktonr == $konfig->konto)
-                  echo 'selected';
-              } ?>
-              value="<?php echo $konto->Ktonr; ?>"><?php echo $konto->Ktonr . ' ' . $konto->Navn; ?></option>
-          <?php } ?>
-        </select>
-      </td>
-      <td>
-        &nbsp;&nbsp;Regnskapsar:
-        <select name="arselect" id="ar" onchange="select2()">
-          <?php foreach ($regnskapsars as $ar) { ?>
-            <option <?php
-                    if ($ar == $konfig->ar)
-                      echo 'selected';  ?>
-              value="<?php echo $ar; ?>"><?php echo $ar; ?></option>
-          <?php } ?>
-      </td>
-      <td>
-        &nbsp;&nbsp; Periode:
-        <select name="perselect" id="periode" onchange="select2()">
-          <?php foreach ($perioder as $per) { ?>
-            <option <?php
-                    if ($per->Periodenavn == $konfig->periode)
-                      echo 'selected';  ?>
-              value="<?php echo $per->Periodenavn; ?>"><?php echo $per->Periodenavn; ?></option>
-          <?php } ?>
-      </td>
-
-      <td>
-        &nbsp;&nbsp; Antall:
-        <!-- <input type="number" style="width: 60px;" id="antall" name="antall" value="< ?php echo $konfig->ant_post; ?>" onchange="antallselect()"> -->
-        <input type="number" style="width: 60px;" id="antall" name="antall" value="<?php echo $konfig->ant_post;  ?>" onchange="select2()">
-      </td>
-
-      <td>&nbsp;&nbsp;
-        <input type="button" value="|<">&nbsp;
-        <input type="button" value="<<">&nbsp;
-        <!-- <input type="button" value="<">&nbsp;
-      <input type="button" value=">">&nbsp; -->
-        <input type="button" value=">>">&nbsp;
-        <input type="button" value=">|">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.
-      </td>
-      <td>
-        <button type="submit" name="angre"><u>Angre</button></u></button>
-     </td><td>
-        <button type="submit" name="csv" ><u>Lagre csv backup</u></button></button></td><td>
-    </td><td>
-        <button type="submit" name="ny_konto" ><u>Ny konto</u></button></td><td>
-    </tr>
-  </table>
-</form>
-<br>
+  .tabcontent {
+    display: none;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-top: none;
+  } */
+</style>
 
 <script>
+  function openTab(evt, tabName) {
+    var i, tabcontent, tablinks;
 
-
-function ktoselect2B() {
-
-  const ktonr = document.getElementById("kto").value;
-  console.log('ktoselect2 ', ktonr);
-  const url = new URL(window.location);
-  url.searchParams.set("ktonr", document.getElementById("kto").value);
-  //url.searchParams.set("sort", "name");
-
-  window.history.replaceState({}, "", url);
-  window.location.reload();
-}
-
-
-
-
-
-
-
-
-
-
-
-
-  function ktoselect2B() {  
-    const kto = document.getElementById('kto').value;
-    const ar = document.getElementById('ar').value;
-    const periode = document.getElementById('periode').value;
-    const antall = document.getElementById('antall').value;
-    console.log("ktoselect2", kto, ar, periode, antall);
-    window.location = `http://localhost/index.php/konto?view=Konto&layout=bevegelser&ktonr=${kto}&regnskapsar=${ar}&periode=${periode}&antall=${antall}`;
-    console.log("onchange",kto, ar, periode, antall);
-
-
-
-const url = new URL(window.location.href);
-
-    // 2. Set the 'layout' parameter (e.g., 'default', 'edit', 'summary')
-    // If layoutName is 'default', it's often cleaner to just remove the parameter
-    if ('bevegelser' === 'default') {
-        url.searchParams.delete('layout');
-    } else {
-        url.searchParams.set('layout', 'bevegelser');
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+      tabcontent[i].style.display = "none";
     }
 
-    // 3. Remove 'task' to ensure we don't accidentally re-run a controller method
-    url.searchParams.delete('task');
+    tablinks = document.getElementsByClassName("tablink");
+    for (i = 0; i < tablinks.length; i++) {
+      tablinks[i].classList.remove("active");
+    }
 
-    // 4. Redirect the browser
-    window.location.href = url.toString();
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.classList.add("active");
+  }
 
-
-
-
-function select2() {
-  const kto = document.getElementById('kto').value;
-  const ar = document.getElementById('ar').value;
-  const periode = document.getElementById('periode').value;
-  const antall = document.getElementById('antall').value;
-  console.log("onchange",kto, ar, periode, antall);
-  window.location = `http://localhost/index.php/konto?view=Konto&layout=bevegelser&ktonr=${kto}&regnskapsar=${ar}&periode=${periode}&antall=${antall}`;
-}
-
-
-
-
-
-
-
-  }   
+  window.onload = function() {
+    document.getElementById("defaultTab").click();
+  };
 </script>
+<form method="post" action="submit.php">
+
+  <div class="tab">
+    <button type="button" class="tablink" id="defaultTab"
+      onclick="openTab(event,'personal')">
+      Bevegelser
+    </button>
+
+    <button type="button" class="tablink"
+      onclick="openTab(event,'kontoliste')">
+      kontoliste
+    </button>
+
+    <button type="button" class="tablink"
+      onclick="openTab(event,'preferences')">
+      Budsjett
+    </button>
+
+    <button type="button" class="tablink"
+      onclick="openTab(event,'preferences')">
+      Eksport
+    </button>
+
+ <button class="tablink" onclick="openTab(event, 'bevegelser')">Bevegelser</button>
+  <button class="tablink" onclick="openTab(event, 'sok')">Søk</button>
+  <button class="tablink" onclick="openTab(event, 'Kontoliste')">Rapportlinjer</button>
+  <button class="tablink" onclick="openTab(event, 'Kontoinfo')">Kontoinfo</button>
+  <button class="tablink" onclick="openTab(event, 'Saldoliste')">Saldoliste</button>
+  <button class="tablink" onclick="openTab(event, 'Sporring')">Kunder</button>
+  <button class="tablink" onclick="openTab(event, 'Rapporter')">Leverandører</button>
+
+
+
+
+
+
+
+
+
+  </div>
+
+
+
+</form>
+
+
+<div id="personal" class="tabcontent">
+<?php	echo $this->loadTemplate('bevegelser'); ?>
+</div>
+
+<div id="kontoliste" class="tabcontent">
+<?php	echo $this->loadTemplate('kontoliste'); ?>
+</div>

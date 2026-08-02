@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="nb"> <head>
-    <meta charset="UTF-8">
-    <title>Min Registrering</title>
+<html lang="nb">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Min Registrering</title>
 </head>
 
 <?php
@@ -57,7 +59,15 @@ $username = $user->username;
 // 	$klient = $model->opprett_klient_klient($user);
 // //	$user->authProvider = null;
 // // sjekke om firmaregistert finnes i databasen
+if (isset($_GET['kontoplan'])) {
+	echo $this->loadTemplate('kontoplan');
+	return;
+}
 
+if (isset($_GET['ny'])) {
+	echo $this->loadTemplate('ny');
+	return;
+}
 
 if (isset($_GET['ny'])) {
 	echo 'ny<br>';
@@ -66,14 +76,18 @@ if (isset($_GET['ny'])) {
 		$user->authProvider = substr($user->authProvider, 1);
 	$model->oppdater_user($user);  // oppdaterer user i joomla og firma i klienten
 
-// $model = $this->getModel('klienter');
-$regnskapsar =   $model->ar(); 
-$model->oppdater_saldo($regnskapsar);
-$model->kopier_kto();
-
-
+	// $model = $this->getModel('klienter');
+	$regnskapsar =   $model->ar();
+	$model->oppdater_saldo($regnskapsar);
+	$model->kopier_kto();
 }
+/*
+Xregyyyy - ny klient som ikke har gjennomført registrering, ingen firmainformasjon, ingen mal, ingen database
+$regyyyy - klient som har gjennomført registrering, har firmainform	, men mangler kontoplan
+regyyyy - klient som har gjennomført registrering og initialisering, har mal og database	
 
+
+*/
 
 
 // if ($name)
@@ -92,7 +106,7 @@ if ($username) {
 		else if ($user->authProvider[0] == "$") // klientinfo oppdatert, fortsetter til kto
 			echo $this->loadTemplate('kto');
 	} else {   // henter regnskapsmal
-		$database = $model->opprett_klient($username);  // opprett databasemappe for klient
+		$database = $model->opprett_klient($username);  // opprett ny databasemappe for klient, men ingen oppdatering av user og klienter
 		$database = "X" . $database;  // indikerer at det er en ny klient som må initialiseres	
 		$user->authProvider = $database;
 		$model->oppdater_user($user);  // oppdaterer user i joomla og firma i klienten

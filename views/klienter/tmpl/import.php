@@ -1,4 +1,4 @@
 <?php
-$importfolder='c:/sql/klientmaler/';
-// $importfolder='./klientmaler/';
+ $importfolder='c:/sql/klientmaler/';
+ //$importfolder='./klientmaler/';
 ?>

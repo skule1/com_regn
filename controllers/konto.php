@@ -21,7 +21,7 @@ class RegnControllerKonto extends BaseController
         //  $model->oppdater_user($user);
         return $database;
     }
-
+    
     function f_debet_oppdat_bev()
     {
         global $hash, $conn;

@@ -1,0 +1,89 @@
+Konto;Kontonavn;Kontotype
+1000;Forskning og utvikling;Eiendel
+1010;Konsesjoner;Eiendel
+1020;Patenter;Eiendel
+1050;Programvare;Eiendel
+1100;Tomter;Eiendel
+1110;Bygninger;Eiendel
+1200;Maskiner og anlegg;Eiendel
+1230;Biler og transportmidler;Eiendel
+1280;Kontormaskiner;Eiendel
+1290;Inventar;Eiendel
+1350;Aksjer i datterselskap;Eiendel
+1360;Lån til selskaper i samme konsern;Eiendel
+1400;Råvarer;Eiendel
+1460;Innkjøpte varer for videresalg;Eiendel
+1500;Kundefordringer;Eiendel
+1570;Andre kortsiktige fordringer;Eiendel
+1600;Utgående merverdiavgift;Eiendel
+1610;Inngående merverdiavgift;Eiendel
+1700;Forskuddsbetalte kostnader;Eiendel
+1800;Aksjer og andeler;Eiendel
+1900;Kontanter;Eiendel
+1920;Bankinnskudd;Eiendel
+1950;Bankinnskudd skattetrekk;Eiendel
+2000;Aksjekapital;Egenkapital
+2020;Overkursfond;Egenkapital
+2050;Annen egenkapital;Egenkapital
+2080;Udekket tap;Egenkapital
+2240;Pantelån;Gjeld
+2250;Lån fra aksjonærer;Gjeld
+2300;Konvertible lån;Gjeld
+2400;Leverandørgjeld;Gjeld
+2500;Betalbar skatt;Gjeld
+2600;Forskuddstrekk;Gjeld
+2700;Utgående mva høy sats;Gjeld
+2710;Inngående mva høy sats;Gjeld
+2740;Oppgjørskonto mva;Gjeld
+2770;Skyldig arbeidsgiveravgift;Gjeld
+2940;Skyldige feriepenger;Gjeld
+2960;Påløpte kostnader;Gjeld
+2990;Annen kortsiktig gjeld;Gjeld
+3000;Salgsinntekt varer avgiftspliktig;Inntekt
+3010;Salgsinntekt varer eksport;Inntekt
+3100;Salgsinntekt tjenester avgiftspliktig;Inntekt
+3200;Salgsinntekt tjenester avgiftsfri;Inntekt
+3400;Offentlige tilskudd;Inntekt
+3600;Leieinntekter;Inntekt
+3900;Andre driftsinntekter;Inntekt
+4000;Varekjøp;Kostnad
+4010;Frakt ved varekjøp;Kostnad
+4300;Innkjøp varer for videresalg;Kostnad
+4500;Fremmedytelser;Kostnad
+5000;Lønn til ansatte;Kostnad
+5090;Påløpte feriepenger;Kostnad
+5200;Fri telefon;Kostnad
+5400;Arbeidsgiveravgift;Kostnad
+5800;Refusjon sykepenger;Kostnad
+5900;Gaver til ansatte;Kostnad
+6000;Avskrivning bygninger;Kostnad
+6010;Avskrivning maskiner;Kostnad
+6300;Leie lokaler;Kostnad
+6340;Lys og varme;Kostnad
+6400;Leie maskiner;Kostnad
+6540;Inventar;Kostnad
+6550;Datautstyr;Kostnad
+6700;Regnskap og revisjon;Kostnad
+6790;Annen fremmed tjeneste;Kostnad
+6800;Kontorrekvisita;Kostnad
+6840;Aviser og faglitteratur;Kostnad
+6900;Telefon;Kostnad
+6940;Porto;Kostnad
+7100;Bilgodtgjørelse;Kostnad
+7140;Reisekostnader;Kostnad
+7300;Salgskostnader;Kostnad
+7320;Reklamekostnader;Kostnad
+7400;Kontingenter;Kostnad
+7500;Forsikringer;Kostnad
+7600;Lisenser og programvare;Kostnad
+7700;Styre- og bedriftsforsamling;Kostnad
+7770;Bank- og kortgebyrer;Kostnad
+7790;Andre kostnader;Kostnad
+8000;Renteinntekter;Finansinntekt
+8050;Annen finansinntekt;Finansinntekt
+8150;Rentekostnader;Finanskostnad
+8160;Valutatap;Finanskostnad
+8060;Valutagevinst;Finansinntekt
+8300;Betalbar skatt;Skatt
+8800;Årsresultat;Resultat
+8960;Overføringer annen egenkapital;Resultat

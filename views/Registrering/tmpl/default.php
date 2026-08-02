@@ -1,9 +1,51 @@
 <h1>
     <?php echo $this->msg; ?>
 </h1>
+<style>
+.dropdown {
+    position: relative;
+    display: inline-block;
+    width: 250px;
+}
+
+.dropdown-button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: white;
+    text-align: left;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: white;
+    min-width: 100%;
+    border: 1px solid #ccc;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+.dropdown-content label {
+    display: block;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.dropdown-content label:hover {
+    background: #f1f1f1;
+}
+
+.show {
+    display: block;
+}
+</style>
 
 <script src="http://code.jquery.com/jquery-3.1.1.min.js"></script>
 <script type="text/javascript">
+    const id_art = 1;
     const id_dato = 2;
     const id_debet = 3;
     const id_kredit = 4;
@@ -44,9 +86,53 @@
             }
         })
     }
+
+
+    
+
+function toggleDropdown() {
+
+
+const vv=document.getElementById("dropdownList").value;
+console.log("toggleDropdown",vv);
+document.getElementById("dropdownList").value="rrrr";
+ //   document.getElementById("dropdownList").classList.toggle("show");
+}
+
+document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', updateSelected);
+});
+
+function updateSelected() {
+    console.log("updateSelected");
+    const selected = [];
+    document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
+        .forEach(cb => selected.push(cb.value));
+
+    document.getElementById("selectedItems").textContent =
+        selected.join(", ");
+
+    document.querySelector(".dropdown-button").textContent =
+        selected.length ? selected.join(", ") : "Select items";
+}
+
+// Close dropdown when clicking outside
+// window.onclick = function(event) {
+//     console.log("Close dropdown");
+//     // if (!event.target.matches('.dropdown-button')) {
+//     //     document.querySelectorAll(".dropdown-content").forEach(dd => {
+//     //         dd.classList.remove("show");
+//     //     });
+//     // }
+// }
+
 </script>
 
 <?php
+
+// Hard refresh:
+// Ctrl+F5
+// Ctrl+Shift+R
 
 use Joomla\CMS\Factory;
 
@@ -145,16 +231,17 @@ $model = $this->getModel('registrering');
 if ($name)
     echo '<h5>Klient: ' . $user->name . '<br></h5>';
 // Fetch the record
-$sistepost = $model->sistepost();
-$regnskapsarliste = $model->regnskapsarliste();
-$kontoer = $model->kontoer();
-$kontoer = json_decode(json_encode($model->kontoer()), true);
-$regnskapsarliste = json_decode(json_encode($model->regnskapsarliste()), true);
 $firma = $model->firma();
 if ($firma->regnskapsar == 'Alle') {
     $firma->regnskapsar = date("Y");
     $model->oppdater_regnskapsar($firma->regnskapsar);
 }
+$sistepost = $model->sistepost();
+$regnskapsarliste = $model->regnskapsarliste();
+$kontoer = $model->kontoer();
+$kontoer = json_decode(json_encode($model->kontoer()), true);
+$regnskapsarliste = json_decode(json_encode($model->regnskapsarliste()), true);
+
 $regnskapsar = $firma->regnskapsar;
 $oppstartvar = $model->startvariable($regnskapsar);
 $bilag = $oppstartvar['bilagnr'];
@@ -182,7 +269,6 @@ if (isset($_GET['valgt_ar'])) {
 } else if (isset($regnskapsar)) {
     $valgt = $regnskapsar;
 }
-
 
 ?>
 
@@ -220,6 +306,82 @@ if (isset($_GET['valgt_ar'])) {
 
     } else
         echo $regnskapsar; ?>
+
+
+
+
+
+<style>
+.dropdown {
+    position: relative;
+    display: inline-block;
+    width: 250px;
+}
+
+.dropdown-button {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: white;
+    text-align: left;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    width: 100%;
+    border: 1px solid #ccc;
+    background: white;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.dropdown-content label {
+    display: block;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.dropdown-content label:hover {
+    background: #f0f0f0;
+}
+</style>
+
+
+
+
+<div class="dropdown">
+    <div class="dropdown-button" onclick="toggleDropdown()">
+        Select options ▼
+    </div>
+
+    <div class="dropdown-content" id="myDropdown">
+        <label><input type="checkbox" value="Apple"> Updatere poster</label>
+        <label><input type="checkbox" value="Banana"> Valuta</label>
+        <label><input type="checkbox" value="Orange"> Prosjekt</label>
+        <label><input type="checkbox" value="Pear"> Avdeling</label>
+        <label><input type="checkbox" value="Mango"> Konsern</label>
+    </div>
+</div>
+
+<script>
+function toggleDropdown() {
+    const menu = document.getElementById("myDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// Close when clicking outside
+window.onclick = function(event) {
+    if (!event.target.closest(".dropdown")) {
+        document.getElementById("myDropdown").style.display = "none";
+    }
+};
+</script>
+
+
+<!-- 
     Modus: <select id="modus" Name="modus" Size="Number_of_options" onchange="f_modus()" value="<?php echo $modus ?>">
         <option value="standard" <?php if ($modus == 'standard')
                                         echo ' selected>Standard';
@@ -229,7 +391,7 @@ if (isset($_GET['valgt_ar'])) {
                                     echo ' selected>Valuta';
                                 else
                                     echo '>Valuta' ?> </option>
-    </select>
+    </select> -->
 
     <?php
     //  $regnskapar =  $_COOKIE['regnskapsar'];
@@ -411,7 +573,7 @@ if (isset($_GET['valgt_ar'])) {
             </td>
             <!--td><input type="text" id=1 style=" width:30px;" onkeydown="fart()"   > </td-->
 
-            <td><input class="fff" type="text" id=1 style=" width:30px;" onclick="list_art(1)" onkeydown="list_art(0)">
+            <td><input class="fff" type="text" id=1 style=" width:30px;"  onkeydown="list_art(1)" onclick="list_art(2)">
             </td>
             <!--td><input type="text" id=1 style=" width:30px;" onkeydown="finn_kto()"   > </td-->
             <td><input class="fff" type="text" placeholder="DD.MM.YYYY" name="Dato" id=2 style="width:115px;"
@@ -443,9 +605,8 @@ if (isset($_GET['valgt_ar'])) {
                     onkeydown="UpdateRecord(<?php echo ++$ref ?>,<?php echo ++$bilag ?>,<?php echo $buntnr ?>,<?php echo '\'' . $modus . '\'' ?>,'test')">
             </td>
             <td><input type="hidden" id="buntnr" name="buntnr" value="<?php echo $buntnr ?>" /></td>
- 
-            <td><button type="button"  value="Slett post"  onclick="slett()" id="btn_slett"
-                        style=" width:120px;">Slett post</button>  </td> 
+
+            <td><button type="button" value="Slett post" onclick="slett()" id="btn_slett">X</button> </td>
             </tr>
             <tr>
                 <td colspan="9" align="middle">
@@ -700,6 +861,39 @@ echo '<br><br>'.$hh;;
         //     document.getElementById(1).focus();
         //     list_art1(0);
         // }
+
+        
+
+function toggleDropdown() {
+    console.log("toggleDropdown");
+    document.getElementById("dropdownList").classList.toggle("show");
+}
+
+document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', updateSelected);
+});
+
+function updateSelected() {
+    const selected = [];
+    document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
+        .forEach(cb => selected.push(cb.value));
+
+    document.getElementById("selectedItems").textContent =
+        selected.join(", ");
+
+    document.querySelector(".dropdown-button").textContent =
+        selected.length ? selected.join(", ") : "Select items";
+}
+
+// Close dropdown when clicking outside
+window.onclick = function(event) {
+    if (!event.target.matches('.dropdown-button')) {
+        document.querySelectorAll(".dropdown-content").forEach(dd => {
+            dd.classList.remove("show");
+        });
+    }
+}
+
     </script>
 
     <script>

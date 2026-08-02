@@ -128,28 +128,28 @@ class RegnModelBilagsart extends ListModel
 
         $database = $this->get_database();
 
-    $db = Factory::getDbo();
-    $sql = $db->getQuery(true);
-    $sql = 'insert into '.$database.'qo7sn_regn_bilagsarter set  id="' . $bilagsart->id . '"';
-    if ($bilagsart->beskrivelse != '')
-        $sql = $sql . ', beskrivelse="' . $bilagsart->beskrivelse . '"';
-    if ($bilagsart->dato != '')
-        $sql = $sql . ', dato="' . $bilagsart->dato . '"';
-    if ($bilagsart->debet != '')
-        $sql = $sql . ', debet="' . $bilagsart->debet . '"';
-    if ($bilagsart->kredit != '')
-        $sql = $sql . ', kredit="' . $bilagsart->kredit . '"';
-    if ($bilagsart->belop != '')
-        $sql = $sql . ', belop="' . $bilagsart->belop . '"';
-    if ($bilagsart->tekst != '')
-        $sql = $sql . ', tekst="' . $bilagsart->tekst  . '"';
-    $sql = $sql . ';';
-    $db->setQuery($sql);
-    try {
-        $res = $db->execute();
-    } catch (Exception $e) {
-        return 'Error inserting row: ' . $e->getMessage();
-    }
+        $db = Factory::getDbo();
+        $sql = $db->getQuery(true);
+        $sql = 'insert into ' . $database . 'qo7sn_regn_bilagsarter set  id="' . $bilagsart->id . '"';
+        if ($bilagsart->beskrivelse != '')
+            $sql = $sql . ', beskrivelse="' . $bilagsart->beskrivelse . '"';
+        if ($bilagsart->dato != '')
+            $sql = $sql . ', dato="' . $bilagsart->dato . '"';
+        if ($bilagsart->debet != '')
+            $sql = $sql . ', debet="' . $bilagsart->debet . '"';
+        if ($bilagsart->kredit != '')
+            $sql = $sql . ', kredit="' . $bilagsart->kredit . '"';
+        if ($bilagsart->belop != '')
+            $sql = $sql . ', belop="' . $bilagsart->belop . '"';
+        if ($bilagsart->tekst != '')
+            $sql = $sql . ', tekst="' . $bilagsart->tekst  . '"';
+        $sql = $sql . ';';
+        $db->setQuery($sql);
+        try {
+            $res = $db->execute();
+        } catch (Exception $e) {
+            return 'Error inserting row: ' . $e->getMessage();
+        }
     }
 
     //     $database = $this->get_database();

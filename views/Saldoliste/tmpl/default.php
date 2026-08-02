@@ -52,18 +52,18 @@ include 'fc.php';
 <?php
 
 $wa = JFactory::getApplication()
-    ->getDocument()
-    ->getWebAssetManager();
+  ->getDocument()
+  ->getWebAssetManager();
 $wa->useScript('jquery');
 $wa->registerAndUseStyle(
-    'com_regn.style',
-    'components/com_regn/css/hist.css'
+  'com_regn.style',
+  'components/com_regn/css/hist.css'
 );
 $wa->registerAndUseScript(
-    'com_regn.script',
-    'components/com_regn/js/hist.js',
-    [],
-    ['defer' => true]
+  'com_regn.script',
+  'components/com_regn/js/hist.js',
+  [],
+  ['defer' => true]
 );
 $user = JFactory::getUser();
 $name = $user->name;
@@ -158,10 +158,11 @@ $nf->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 0);
 
 
       //echo 'årstall1: '.$arstall.'<br>';
-      if ($regnskapsar != "Alle")
-        $saldoliste = $model->saldoliste($regnskapsar);
+      // if ($regnskapsar != "Alle")
+      $saldoliste = $model->saldoliste($regnskapsar);
       //echo 'årstall2: '.$arstall.'<br>';
 
+      echo '<input type="checkbox" name="nullverdi" id="nullverdi">Vise konto med nullverdier</input>';
 
       echo '<br><br><form><table  border="1" >';
 
@@ -256,7 +257,7 @@ $nf->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 0);
             echo '</tr><tr><td style="width: 100px; text-align: right;">' . $saldo->kto . '</td><td style="width: 300px; padding-left:10px;  text-align:left;">' . substr($saldo->navn, 0, 20) . ' <div class="resizer"></div></td>';
           }
           while ($i <= 12) {
-            if (($i == $saldo->periode)){ // && ($saldo->belop!=0)) {
+            if (($i == $saldo->periode)) { // && ($saldo->belop!=0)) {
               if ($saldo->periode == 0)
                 echo '<td  align ="right" >' . number_format($saldo->saldo, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td><td></td'
               else

@@ -1,6 +1,6 @@
 
 
-//alert('konto.js er lastet inn');
+// alert('konto.js er lastet inn');
 
 function altemp(template) {
   console.log('altemp ' + template);
@@ -135,8 +135,9 @@ function select2() {
   const ar = document.getElementById('ar').value;
   const periode = document.getElementById('periode').value;
   const antall = document.getElementById('antall').value;
-  console.log("onchange", kto, ar, periode, antall);
-  window.location = `http://localhost/index.php/konto?view=Konto&layout=bevegelser&ktonr=${kto}&regnskapsar=${ar}&periode=${periode}&antall=${antall}`;
+  console.log("select2", kto, ar, periode, antall);
+  // window.location = `http://localhost/index.php/konto?view=Konto&layout=bevegelser&ktonr=${kto}&regnskapsar=${ar}&periode=${periode}&antall=${antall}`;
+ window.location = `http://localhost/index.php/konto?ktonr=${kto}&regnskapsar=${ar}&periode=${periode}&antall=${antall}`;  
 }
 
 

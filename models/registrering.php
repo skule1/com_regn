@@ -166,6 +166,11 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         if (!$message1) {
             $firma = $this->firma();
             $ar = $firma->regnskapsar;
+            if ($ar == 'Alle') {
+                $firma->regnskapsar = date("Y");
+                $this->oppdater_regnskapsar($firma->regnskapsar);
+                $ar= $firma->regnskapsar;
+            }
             $query = $db->getQuery(true);
             $query = 'select Dato from ' . $database . 'qo7sn_regn_hist where YEAR(Dato)=' . $ar . ' order by Ref desc limit 1;';
             $db->setQuery((string) $query);
@@ -482,5 +487,32 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
     {
 
         echo 'f_oppdater<br>';
+    }
+
+    public function perioder($mode)
+    {
+        $database = $this->get_database();
+
+        $db = $this->getDbo();
+        $query = $db->getQuery(true);
+        if ($mode == '0')
+            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder  order by nr ';
+        else if ($mode == '1')
+            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder  order by Periodenavn ';
+        else
+            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder  and Periodenavn="' . $mode . '";';
+        $db->setQuery((string) $query);
+        $messages = $db->loadObjectList();
+        return $messages;
+    }
+    function periode($periodenavn)
+    {
+        $database = $this->get_database();
+        $db = $this->getDbo();
+        $query = $db->getQuery(true);
+        $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder where Periodenavn="' . $periodenavn . '";';
+        $db->setQuery((string) $query);
+        $messages = $db->loadAssoc();
+        return $messages;
     }
 }

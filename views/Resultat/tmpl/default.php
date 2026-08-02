@@ -475,7 +475,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
             if ($saldoliste != null)
                 if (count($saldoliste) > 0) {
             ?>
-                <table width="110px">
+                <table width="600px">
                     <tr height="20px"> </tr>
                     <tr>
 
@@ -516,7 +516,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
                         <!-- <th style="text-align:right" scope="col" width="100">
             År
         </th> -->
-                        <th style="text-align:left; padding-left: 20px;" scope="col" width="120">
+                        <th style="text-align:left; padding-left: 20px;" scope="col" width="500">
                             Kontoer
                         </th>
                         <!--th style="text-align:right"scope="col" width="100" >
@@ -740,18 +740,19 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
                         while ($j < count($saldoliste)) {
                             if ($saldoliste[$j]->raplinje == $mal->nr) {
                                 $saldo = $saldoliste[$j];
+                                $fjorarbelop = $saldo->fjorar;
+                                $fjorarhittil = $saldo->fjorar_hittil;
+                                // $fjorar_saldo = array_filter(
+                                //     $fjorsaldoliste,
+                                //     fn($fj) => $fj->raplinje === $mal->nr && $fj->kontoer === $saldo->kontoer
+                                // );
 
-                                $fjorar_saldo = array_filter(
-                                    $fjorsaldoliste,
-                                    fn($fj) => $fj->raplinje === $mal->nr && $fj->kontoer === $saldo->kontoer
-                                );
+                                // $fjorar_saldo = array_values($fjorar_saldo);
 
-                                $fjorar_saldo = array_values($fjorar_saldo);
-
-                                if ($fjorar_saldo != null && count($fjorar_saldo) > 0) {
-                                    $fjorarbelop = $fjorar_saldo[0]->belop;
-                                    $fjorarhittil = $fjorar_saldo[0]->hittil;
-                                }
+                                // if ($fjorar_saldo != null && count($fjorar_saldo) > 0) {
+                                //     $fjorarbelop = $fjorar_saldo[0]->belop;
+                                //     $fjorarhittil = $fjorar_saldo[0]->hittil;
+                                // }
 
                                 if ($mal->nr < $saldo->raplinje)
                                     break;

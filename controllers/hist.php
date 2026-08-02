@@ -4,6 +4,13 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Response\JsonResponse;
+// use Joomla\CMS\Log\Log;
+
+            // $logOptions = ['text_file' => 'com_regn_installer.log.php' // Name of the file  ];
+
+            // 2. Register the logger. 
+            // We assign a "category" tag ('installer-errors') to filter our messages later.
+            // Log::addLogger($logOptions, Log::ALL, ['installer-errors']);
 
 //class AbcController extends BaseController
 class RegnControllerHist extends BaseController
@@ -42,6 +49,56 @@ class RegnControllerHist extends BaseController
         }
     }
 
+    function histoppdat()
+    {
+        $database = $this->get_database();
+        $db = Factory::getDbo();
+        $input = Factory::getApplication()->input;
+        $debet = $input->getString('debet', '');
+        $kredit = $input->getString('kredit', '');
+        $belop = $input->getString('belop', '');
+        $date = $input->getString('date', '');
+        $bilagsart = $input->getString('bilagsart', '');
+        $ref = $input->getString('ref', '');
+
+
+        $query = $db->getQuery(true);
+        $query = 'select * from  ' . $database . 'qo7sn_regn_hist where ref=' . $ref;
+        $db->setQuery((string) $query);
+        try {
+            $fh = $db->loadObject(); // Returns 
+        } catch (Exception $e) {
+            echo 'Error inserting row: ' . $e->getMessage();
+        }
+
+        $query = $db->getQuery(true);
+        $query = 'update  ' . $database . 'qo7sn_regn_hist set '
+            . 'debet="' . $debet . '", kredit="' . $kredit . '", belop="' . $belop . '",bilagsart="' . $bilagsart . '", Dato="' . $date . '"'
+            . 'where ref=' . $ref;
+        $db->setQuery((string) $query);
+        try {
+            $http_response_header = $db->execute(); // Returns 
+        } catch (Exception $e) {
+            echo 'Error inserting row: ' . $e->getMessage();
+        }
+
+            // 1. Define the configuration for your log file
+
+   
+// Logging a standard piece of information
+// Log::add('Historikk endret: ref:'.$ref.' forrige post: ('.$fh->bilagsart.',"'.$fh->date.','.$fh->debet.','.$fh->$kredit.') endret til  ('.$bilagsart.',"'.$date.','.$debet.','.$kredit.')' Log::INFO, 'installer-errors');
+
+
+
+
+
+
+
+// // Logging an error or warning
+// $failedExtension = 'com_broken_plugin';
+// Log::add("Failed to process the installer package for: " . $failedExtension, Log::ERROR, 'installer-errors');
+    }
+
     function sort()
     {
         $database = $this->get_database();
@@ -52,6 +109,10 @@ class RegnControllerHist extends BaseController
         $id_periode = $input->getString('id_periode', '');
         $desc = $input->getString('desc', '');
         $count = $input->getString('count', '');
+        $filter = $input->getString('filter', '');
+        // $bount = $input->getString('bount', '');
+        $dato = $input->getString('dato', '');
+        // $saldo = $input->getString('saldo', '');
 
 
 
@@ -77,7 +138,7 @@ class RegnControllerHist extends BaseController
 
 
         $query = $db->getQuery(true);
-        $query = 'update ' . $database . 'qo7sn_regn_firma set periode="' . $id_periode  . '",regnskapsar="'. $id_valg_ar.'", konfig=\'' . $konfig1 . '\';';
+        $query = 'update ' . $database . 'qo7sn_regn_firma set periode="' . $id_periode  . '",regnskapsar="' . $id_valg_ar . '", konfig=\'' . $konfig1 . '\';';
         $db->setQuery((string) $query);
         try {
             return $db->Execute(); // Returns 

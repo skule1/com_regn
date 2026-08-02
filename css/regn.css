@@ -1,0 +1,84 @@
+th {
+    color: brown;
+    margin-right: 10px;
+    margin-left: 10px;
+    padding: 10px 10px;
+    background-color: rgb(231, 217, 199);
+}
+
+td {
+    border-width: 3px;
+    margin-right: 10px;
+    margin-left: 10px;
+    padding: 10px 10px;
+}
+
+.td1 {
+    text-align: right;
+    border-width: 1px;
+    text-align: left;
+}
+
+button {
+    background-color: #2925a5ff;
+    color: white;
+    padding: 7px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(150, 131, 197);
+    color: #b4eb0fff;
+    font-weight: bold;
+}
+    /* Using a soft blue for better readability */
+.input-blue {
+    background-color: #e3f2fd; 
+    border: 1px solid #2196f3;
+    color: #0d47a1; /* Dark blue text for contrast */
+    padding: 8px;
+    border-radius: 4px;
+}
+
+/* Optional: Darken slightly when the user clicks inside */
+.input-blue:focus {
+    background-color: #bbdefb;
+    outline: none;
+    border-color: #1976d2;
+}
+ body {
+    font-family: Arial, sans-serif;
+  }
+
+  .tab {
+    overflow: hidden;
+    border: 1px solid #ccc;
+    background-color: #f1f1f1;
+  }
+
+  .tab button {
+    background-color: inherit;
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .tab button:hover {
+    background-color: #ddd;
+  }
+
+  .tab button.active {
+    background-color: #ccc;
+  }
+
+  .tabcontent {
+    display: none;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-top: none;
+  }

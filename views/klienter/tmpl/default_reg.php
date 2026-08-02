@@ -44,6 +44,26 @@
 echo 'reg<br>';
 global $model;
 $model = $this->getModel('klienter');
+
+
+$wa = JFactory::getApplication()
+    ->getDocument()
+    ->getWebAssetManager();
+$wa->useScript('jquery');
+$wa->registerAndUseStyle(
+    'com_regn.style',
+    'components/com_regn/css/klienter.css'
+);
+$wa->registerAndUseScript(
+    'com_regn.script',
+    'components/com_regn/js/klienter.js',
+    [],
+    ['defer' => true]
+);
+
+
+
+
 if (isset($_POST["oppd"])) {
     behandle_mal(); // oppdaterer klientbase med klientinfo, oppdater master/admin om det samme
     // $model->oppdater_user($user);
@@ -93,6 +113,7 @@ function start()
                 <tr style="height: 20px;"> </tr>
                 <tr></tr>
                 <td colspan="2"><input type="submit" class="btn" name="oppd" value="Opprett ny mal">&nbsp;&nbsp; </td>
+                <!-- <td colspan="2"><button onclick="showPopup()" class="btn btn-blue">Opprett ny mal</button></td> -->
                 </tr>
             </table>
         </form>
@@ -107,11 +128,13 @@ function behandle_mal()  //henter regnskapsmal og legger dt til klienten
     $username = $user->username;
 
     $fil = $_POST["malfil"];
+
+
     if ($user->authProvider[0] == "X")
         $database = substr($user->authProvider, 1);
     else
         $database = $user->authProvider;
-
+    if ($database[0]  != "r")   $database = substr($database, 1);
     $model->hent_mal($database, $fil); // henter regnskapsmal og legger dt til klienten
     if ($user->authProvider[0] == "X")
         $user->authProvider[0] = "$";  // skifter status
@@ -130,3 +153,4 @@ function balanse()
 
     echo "balanse<br>";
 }
+?>

@@ -15,12 +15,101 @@ function slett() {
     window.location.reload(true);
 }
 
-async function hent_art(art) {
-    if (cons) console.log("hent artA" + art);
+async function hent_ktoer() {
+    // async function hent_art(art) {
+    console.log("hent_artSS", art);
+    // return 'ooooooooooooooooooooooooooo';
+    await $.ajax({
+        type: "POST",
+        url: "index.php?option=com_regn&task=registrering.kontoer",
+        cache: true,
+        success: function (tekst) {
+            // let gg = JSON.parse(tekst);
 
+            gg = '<table>';
+            //         // foreach ($konti as $konto)
+            //         //     $gg .=  '<tr><td>' . $konto->Ktonr . '</td><td>' . $konto->Ktonavn . '</td></tr>';
+            //         // $gg .= '</table>';
+
+
+
+
+
+
+
+            //         return gg;
+        }
+    })
+}
+
+
+async function hent_art(art) {
+    if (cons) console.log("hent_art", art);
+    let result = '';
+    // let art = art1;
+    // let kontoer1 = hent_ktoer();
+    //    let kontoer = hent_ktoer();
+    // console.log("hent_artA:", kontoer1,);
     // if (art == '')
     //     if (cons) console.log('ingen');
     //     else {
+    try {  // henter kontoliste
+        result = await $.ajax({
+            type: "POST",
+            url: "index.php?option=com_regn&task=registrering.kontoer",
+        });
+    } catch (err) {
+        console.error(err);
+    }
+    // const kontiobj = json.parse(konti);
+
+    // try {  // henter kontoliste
+    //     result = await $.ajax({
+    //         type: "POST",
+    //         data: ({
+    //             art: art
+    //         }),
+    //         url: "index.php?option=com_regn&task=registrering.hentart",
+    //     });
+    // } catch (err) {
+    //     console.error(err);
+    // }
+
+    // console.log(result);
+
+
+    let gg =
+        '<table  style=" margin-left: 20px;" border="0" cellspacing="0" cellpadding="0"><tr><th style="text-align:right; width:150px; padding: 0px 10px 0px 0px;" >Debet</th><th style="text-align:left; width:100px; ">Navn</th></tr><tr>';
+
+    if (result) {
+        const obj2 = JSON.parse(result);
+        if (cons) console.log(obj2);
+        if (obj2.length > 1) {
+            for (let i = 0; i < obj2.length; i++) {
+                gg = gg +
+                    '<tr> <td >  <input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
+                    'id="' + i + 'oo" value="' + obj2[i].Ktonr + '"  onclick="hent_kto(' + obj2[i].Ktonr + ',' + i + ')"></td>' +
+                    ' <td > <input type="text"  style="text-align:left; border-width:0px; width:100px; padding: 0px 10px 0px 0px;" ' +
+                    'id="' + i + 'kk" value="' + obj2[i].Navn + '" onclick="hent_kto(' + obj2[i].Ktonr + ')" ></td></tr>';
+
+            };
+            gg = gg + '</table>';
+            //        document.getElementById("db").innerHTML = gg;
+            //      if (cons) console.log(gg);
+            // document.getElementById("db").innerHTML = gg;
+        } else {
+            if (obj2.length > 0) {
+                document.getElementById(3).value = obj2[0].Ktonr;
+                hent_kto(obj2[0].Ktonr);
+            }
+        }
+    }
+
+
+
+
+
+
     await $.ajax({
         type: "POST",
         url: "index.php?option=com_regn&task=registrering.hentart",
@@ -29,29 +118,44 @@ async function hent_art(art) {
         }),
         cache: true,
         success: function (tekst) {
-            if (cons) console.log('hentart: ', tekst);
+            //          if (cons) console.log('hentart: ', tekst);
             obj2 = JSON.parse(tekst);
+            let kontoer = gg;
+            //  if (cons) console.log(kontoer);
             if (cons) console.log('obj2: ', obj2);
+
             document.getElementById(1).value = obj2.id;
             //   document.getElementById(2).value = sjekk_dato(obj2.dato);
             if (obj2.dato)
                 document.getElementById(2).value = snu_dato(obj2.dato);
-            if (obj2.debet) document.getElementById(3).value = obj2.debet;
+            document.getElementById(3).value = obj2.debet;
             document.getElementById(4).value = obj2.kredit;
             document.getElementById(5).value = obj2.belop;
             document.getElementById(6).value = obj2.tekst;
-            if (obj2.debet) hent_kto(obj2.debet);
-            if (obj2.kredit) hent_kkto(obj2.kredit);
-            if ((obj2.dato == null) || (obj2.dato == '0000-00-00')) document.getElementById(id_dato).focus();
-            else if (obj2.debet == null) document.getElementById(id_debet).focus();
-            else if (obj2.kredit == null) document.getElementById("4").focus();
-            else if (obj2.belop == null) document.getElementById("5").focus();
-            else document.getElementById("6").focus();
+            document.getElementById(id_dato).focus();
+            if (obj2.debet)
+                hent_kto(obj2.debet);
+            else
+                document.getElementById("db").innerHTML = '<table width="300px"></table>';//kontoer;
+            if (obj2.kredit)
+                hent_kkto(obj2.kredit);
+            // else
+            //     document.getElementById("kr").innerHTML = kontoer
+            // if ((obj2.dato == null) || (obj2.dato == '0000-00-00'))
+            // document.getElementById(id_dato).focus();
+            // else if (obj2.debet == null)
+            //     document.getElementById(id_debet).focus();
+            // else if (obj2.kredit == null)
+            //     document.getElementById("4").focus();
+            // else if (obj2.belop == null)
+            //     document.getElementById("5").focus();
+            // else
+            //     document.getElementById("6").focus();
 
         }
     })
-    // }
-    if (cons) console.log("hent art  2 " + art);
+    // // }
+    // if (cons) console.log("hent art  2 " + art);
 
 }
 
@@ -128,7 +232,11 @@ async function finn_kto(i) { // list konti
     //     }
     // }
 
-
+    if (i == 0) {
+        document.getElementById(id_debet).value = '';
+        document.getElementById(id_debet).focus();
+        // return;
+    }
     let eventkey = event.key;
     if (cons) console.log("finn_kto ", eventkey, '|', i);
 
@@ -136,23 +244,26 @@ async function finn_kto(i) { // list konti
         if (cons) console.log("siste post");
         // if (sistepost != null)
         //     document.getElementById(id_debet).value = sistepost.debet;
-        finn_kkto(0);
+        //   finn_kkto(0);
         if (document.getElementById(id_debet).value == '') {
             document.getElementById(id_debet).value = sistepost.debet;
             hent_kto(document.getElementById(id_debet).value);
         }
-        hent_kto(document.getElementById(id_kredit).focus());
+        if (document.getElementById(id_kredit).value == '')
+            hent_kto(document.getElementById(id_kredit).focus());
+        else
+            document.getElementById(id_belop).focus();
         return;
     };
 
-    let gg = '<table  style=" margin-left: 20px;" border="0" cellspacing="0" cellpadding="0"><tr><th style="text-align:right; width:100px; padding: 0px 10px 0px 0px;" >Debet</th><th style="text-align:left; width:150px; ">Navn</th></tr><tr>';
+    // let gg = '<table  style=" margin-left: 20px;" border="0" cellspacing="0" cellpadding="0"><tr><th style="text-align:right; width:100px; padding: 0px 10px 0px 0px;" >Debet</th><th style="text-align:left; width:150px; ">Navn</th></tr><tr>';
 
     if (cons) console.log("finn_kto ", i);
-    let kto = '';
-    if (i == 0) {
-        //    let kto = '';
-        document.getElementById(id_debet).value = '';
-    }
+    // let kto = '';
+    // if (i == 0) {
+    //     //    let kto = '';
+    //     document.getElementById(id_debet).value = '';
+    // }
 
     kto = document.getElementById(id_debet).value;
     if (eventkey != "Enter")
@@ -213,12 +324,30 @@ function finn_kto5() {
 
 
 async function datokonv4(regnskapsar) {
-
-    if (cons) console.log("datokonv4a", "finn_kto333");
     let debet = document.getElementById(id_debet).value;
     let kredit = document.getElementById(id_kredit).value;
     let belop = document.getElementById(id_belop).value;
     let dato = document.getElementById(id_dato).value;
+    console.log("datokonv4", event.key);
+    if (event.key == 'Delete') {
+
+        console.log("Delete");
+        document.getElementById(id_dato).value = '';
+        if (debet)
+            hent_kto(debet);
+        if (kredit)
+            hent_kkto(kredit);
+
+
+
+
+
+
+
+    };
+
+    if (cons) console.log("datokonv4a", "finn_kto333");
+
     const today1 = new Date();
     // const today1 = new Date().toLocaleDateString('no-NO')
     let today = today1.toISOString().split('T')[0];
@@ -230,16 +359,32 @@ async function datokonv4(regnskapsar) {
         if (event.key == 'Delete') {
             document.getElementById(id_dato).value = "";
         }
-        else
-            buf = document.getElementById(id_dato).value + event.key;
-        //    document.getElementById(id_dato).value = buf;
-        document.getElementById(id_dato).focus();
+        else {
+
+        }
+        //     buf = document.getElementById(id_dato).value + event.key;
+        // //    document.getElementById(id_dato).value = buf;
+        // document.getElementById(id_dato).focus();
         return;
     }
-    else {
+    else {  // behandling når enter er trykket
         if ((document.getElementById(id_dato).value.length == 10)
             && (event.key == "Enter")) {
-            document.getElementById(id_debet).focus();
+            if (debet != '')
+                hent_kto(debet);
+            else if (kredit != '')
+                hent_kkto(0);
+            // if (debet == '')
+            //     finn_kto(0);
+            // else if (kredit == '')
+            //     finn_kkto(0);
+            // else
+            if (!debet)
+                document.getElementById(id_debet).focus();
+            else if (!kredit)
+                document.getElementById(id_kredit).focus();
+            else
+                document.getElementById(id_belop).focus();
             return;
         }
         else if ((document.getElementById(id_dato).value == "")
@@ -250,8 +395,24 @@ async function datokonv4(regnskapsar) {
                 tdato = split_dato(today);
             dato = tdato.dag + '.' + tdato.mnd + '.' + tdato.ar;
             document.getElementById(id_dato).value = dato;
-            finn_kto(0);
-            document.getElementById(id_debet).focus();
+
+            // if (debet != '')
+            //     hent_kto(0);
+            // if (kredit != '')
+            //     hent_kkto(0);
+
+            if (debet)
+                hent_kto(0);
+            if (kredit)
+                hent_kkto(0);
+
+            if (!debet)
+                document.getElementById(id_debet).focus();
+            else if (!kredit)
+                document.getElementById(id_kredit).focus();
+            else
+                document.getElementById(id_belop).focus();
+
             return;
         }
         dato = dato.replaceAll(',', '.');
@@ -353,9 +514,11 @@ async function datokonv4(regnskapsar) {
                 else
                     dato = dato + tdato.ar.substring(dato.length - 6);
             }
-
-
             document.getElementById(id_dato).value = dato;
+            hent_kto(debet);
+            hent_kkto(kredit);
+
+
             if (debet == '') {
                 await finn_kto(0);
                 document.getElementById(id_debet).focus();
@@ -364,7 +527,8 @@ async function datokonv4(regnskapsar) {
                 document.getElementById(id_kredit).focus();
             } else if (belop == '')
                 document.getElementById(id_belop).focus();
-            else document.getElementById(id_tekst).focus();
+            else
+                document.getElementById(id_tekst).focus();
         }
     }
 }
@@ -509,7 +673,8 @@ async function datokonv4B(regnskapsar) {
             document.getElementById(id_kredit).focus();
         } else if (belop == '')
             document.getElementById(id_belop).focus();
-        else document.getElementById(id_tekst).focus();
+        else
+            document.getElementById(id_tekst).focus();
     }
 
 }
@@ -710,12 +875,22 @@ function snu_dato(dato) {
 
 async function list_art(i) {
     //       alert("list_art " + i);
+
+
     var b = document.getElementById('1').value;
     var art = document.getElementById(1).value;
     var ref = document.getElementById("ref").value;
-    if (cons) console.log("list_art", event.key);
-    if (event.key == 'Enter') {
-        document.getElementById(id_dato).focus();
+
+    console.log("list_art", i, event.key);
+    if (i == 2) {
+        document.getElementById(1).value = '';
+        window.location.reload(true);
+        //     return;
+    }
+    if (cons) console.log("list_art", i, event.key);
+    if (event.key != 'Enter') {
+        //  document.getElementById(1).value = sistepost.art;
+        document.getElementById(1).focus();
         return;
     }
 
@@ -723,16 +898,16 @@ async function list_art(i) {
 
     if ((b == '') && (event.key == 'Enter')) {
         // if (cons) console.log('starter rutine...');
-        const f = await hent_forrige(ref - 1);
+        const f = sistepost;//await hent_forrige(ref - 1);
         // if (cons) console.log('f');
         // if (cons) console.log(f);
         //   if (cons) console.log('f[0].Bilagsart', f[0].Bilagsart);
         //  const b = await hent_art(f[0].Bilagsart);
-        // document.getElementById(1).value = f[0].Bilagsart;
-        // document.getElementById(2).value = f[0].Dato;
-        // document.getElementById(3).value = f[0].debet;
-        // document.getElementById(4).value = f[0].kredit;
-        // document.getElementById(5).value = f[0].belop;
+        document.getElementById(1).value = f.Bilagsart;
+        document.getElementById(2).value = '';//f.Dato;
+        document.getElementById(3).value = f.debet;
+        document.getElementById(4).value = f.kredit;
+        document.getElementById(5).value = '';//f.belop;
         if (document.getElementById(2).value == '')
             document.getElementById(2).focus();
         else if (document.getElementById(3).valu == '')
@@ -1088,20 +1263,48 @@ function split_dato(dato) {
 
 async function finn_kkto(arg) { //kontoinfo valgt kredit-kto
     // if (event)
-    if ((event.key == 'Enter') && (arg == 1)) {
-        if (cons) console.log("siste post");
-        if (sistepost != null)
-            document.getElementById(id_kredit).value = sistepost.kredit;
-        await hent_kkto(document.getElementById(id_kredit).value);
+    var kto = document.getElementById(id_kredit).value;
+    if (arg == 0) {
+        document.getElementById(id_kredit).value = '';
+        document.getElementById(id_kredit).focus();
+        // return;
+    }
+    if (event.key == 'Enter') {
+        if (!kto) {
+            if (sistepost != null)
+                document.getElementById(id_kredit).value = sistepost.kredit;
+            await hent_kkto(document.getElementById(id_kredit).value);
+        }
+        document.getElementById(id_belop).focus();
         return;
-    };
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
     if (cons) console.log('start finn_kkto', arg);
     if (arg == 0)
         document.getElementById(id_kredit).value = '';;
-    var kto = document.getElementById(id_kredit).value;
+    // var kto = document.getElementById(id_kredit).value;
     //   var dato = split_dato(document.getElementById(2).value);
     var dato = document.getElementById(2).value;
     let nokpenger = new Intl.NumberFormat('no-NB', {
@@ -1167,25 +1370,33 @@ async function hent_kto(arg) {
     console.log('start hent_kto', arg);
 
     let kto = document.getElementById(id_debet).value;
+    if (arg)
+        kto = arg;
     var dato = document.getElementById(2).value;
     tdato = split_dato(dato) //           dato.substring(3, 5) + '.' + dato.substring(0, 2) + '.' + dato.substring(6.9);
 
     if (cons) console.log('dato: ', dato);
-    kto = arg;
+    // kto = arg;
     // try {
     //     const response = 
     await $.ajax({
         type: "POST",
         url: "index.php?option=com_regn&task=registrering.ktoinfo",
         data: ({
-            kto: kto,
+            kto1: kto,
             dato: dato
         }),
         cache: false,
         success: function (tekst) {
             if (cons) console.log('hent_kto retur: |', tekst, '!');
+            let kk = '';
 
             obj2 = JSON.parse(tekst);
+            if (obj2["Ktonr"])
+                kk = '11';
+            else if (obj2["kto"])
+                kk = '22';
+
 
             if (cons) console.log('hent_kto: ', obj2);
             if (typeof obj2 === 'object' && obj2 !== null) {
@@ -1201,46 +1412,82 @@ async function hent_kto(arg) {
                 //     style: 'currency',
                 //     currency: 'NOK'
                 // }).format(disp);
-                const budsjett = new Intl.NumberFormat('nb-NO', {
-                    style: 'currency',
-                    currency: 'NOK'
-                }).format(obj2.budsjett);
-                const hittil = new Intl.NumberFormat('nb-NO', {
-                    style: 'currency',
-                    currency: 'NOK'
-                }).format(obj2.hittil)
+                const budsjett = new Intl.NumberFormat('nb-NO', { style: 'currency', currency: 'NOK' }).format(obj2.budsjett);
+                const hittil = new Intl.NumberFormat('nb-NO', { style: 'currency', currency: 'NOK' }).format(obj2.hittil);
 
-                if (Object.keys(obj2).length > 20)
-                    gg += '<tr> <td ><input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
-                        'id="oo" value="' + obj2.Ktonr + '"  onclick="hent_kto(' + obj2.Ktonr + ')"></td>' +
-                        ' <td > <input type="text"  style="text-align:left; border-width:0px; width:100px; padding: 0px 10px 0px 0px;" ' +
-                        'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr>' +
-                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Brukt periode: </td>' +
-                        '<td  style="text-align:right;" >' + nokpenger.format(obj2.belop) +
-                        '</td></tr>' +
-                        //`(new Intl.NumberFormat('no-NB').format(obj3.belop))+  '</td></tr>' + //+ obj3.belop.toLocaleString('no-NB', { style: 'currency', currency: 'NOK',})+ '</td></tr>' +
-                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Budsjett periode: </td>' +
-                        '<td style="text-align:right;">' + nokpenger.format(obj2.budsjett) +
-                        '</td></tr>' +
-                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Hittil Budsjett: </td>' +
-                        '<td style="text-align:right;">' + nokpenger.format(obj2.budsjett_hittil) +
-                        '</td></tr>' +
-                        '<tr><td style="text-align:right; border-width:00px; padding: 0px 10px 0px 0px;">Hittil brukt: </td>' +
-                        '<td style="text-align:right;">' + nokpenger.format(obj2.hittil) +
-                        '</td></tr>' +
-                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Disponibelt: </td>' +
-                        '<td style="text-align:right;">' + nokpenger.format((obj2.budsjett_hittil) - (obj2.hittil)) + '</td></tr></table>';
-                else
-                    gg += ' <tr> <td >  <input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
-                        'id="oo" value="' + obj2.Ktonr + '"  onclick="hent_kto(' + obj2.Ktonr + ')"></td>' +
-                        ' <td > <input type="text"  style="text-align:left; border-width:0px; width:100px; padding: 0px 10px 0px 0px;" ' +
-                        'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr><tr><td></td></td></tr>';
-                //                     'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr><tr><td></td><td>Ingen økonomi-info</td></tr>';
+                if (kk == 22) {
+                    if (obj2.resbal == 'R')  // resultat
 
-                gg += '</table>';
+                        gg += '<tr> <td ><input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
+                            'id="oo" value="' + obj2.kto + '"  onclick="hent_kto(' + obj2.kto + ')"></td>' +
+                            ' <td > <input type="text"  style="text-align:left; border-width:0px; width:100px; padding: 0px 10px 0px 0px;" ' +
+                            'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.kto + ')" ></td></tr>' +
+                            '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Periode </td>' +
+                            '<td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">' + obj2.periode + '</td></tr>' +
+                            '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Brukt periode: </td>' +
+                            '<td  style="text-align:right;" >' + nokpenger.format(obj2.belop) +
+                            '</td></tr>' +
+                            //`(new Intl.NumberFormat('no-NB').format(obj3.belop))+  '</td></tr>' + //+ obj3.belop.toLocaleString('no-NB', { style: 'currency', currency: 'NOK',})+ '</td></tr>' +
+                            '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Budsjett periode: </td>' +
+                            '<td style="text-align:right;">' + nokpenger.format(obj2.budsjett) +
+                            '</td></tr>' +
+                            '<tr><td style="text-align:right; border-width:00px; padding: 0px 10px 0px 0px;">Hittil brukt: </td>' +
+                            '<td style="text-align:right;">' + nokpenger.format(obj2.hittil) +
+
+
+
+                            '</td></tr>' +
+                            '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Hittil Budsjett: </td>' +
+                            '<td style="text-align:right;">' + nokpenger.format(obj2.budsjett_hittil) +
+
+                            '</td></tr>' +
+                            '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Disponibelt: </td>' +
+                            '<td style="text-align:right;">' + nokpenger.format((obj2.budsjett_hittil) - (obj2.hittil)) + '</td></tr></table>';
+                    else
+                        gg = gg + '<tr> <td >  <input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
+                            'id="oo" value="' + obj2.kto + '"  onclick="hent_kto(' + obj2.kto + ')"></td>' +
+                            ' <td > <input type="text"  style="text-align:left; border-width:0px; width:100px; padding: 0px 10px 0px 0px;" ' +
+                            'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr>' +
+                            '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Periode </td>' +
+                            '<td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">' + obj2.periode + '</td></tr>' +
+
+                            '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Bevegelse periode: </td>' +
+                            '<td  style="text-align:right;" >' + nokpenger.format(obj2.belop) +
+                            '</td></tr>' +
+                            '<tr><td style="text-align:right; border-width:00px; padding: 0px 10px 0px 0px;">Saldo: </td>' +
+                            '<td style="text-align:right;">' + nokpenger.format(obj2.hittil) +
+                            '</td></tr>' +
+                            '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Disponibelt: </td>' +
+                            '<td style="text-align:right;">' + nokpenger.format((obj2.budsjett_hittil) - (obj2.hittil)) + '</td></tr></table>';
+
+                    gg += '</table>';
+          //          document.getElementById("db").innerHTML = gg;
+                    document.getElementById(id_debet).value = obj2.kto;
+                    // document.getElementById(id_kredit).focus();
+                }
+
+                else {
+                    gg = gg +
+                        '<tr> <td >  <input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
+                        'id="oo" value="' + obj2.Ktonr + '"  onclick="hent_kto(' + obj2.Ktonr + ')"></td>' +
+                        ' <td > <input type="text"  style="text-align:left; border-width:0px; width:150px; padding: 0px 10px 0px 0px;" ' +
+                        'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr>';
+                    //      if (cons) console.log('KKTO RET: ', gg);
+
+                    gg = gg + '</table>';
+                    document.getElementById(id_debet).value = obj2.Ktonr;
+                }
+
                 document.getElementById("db").innerHTML = gg;
-                document.getElementById(id_debet).value = obj2.Ktonr;
-                document.getElementById(id_kredit).focus();
+                // document.getElementById(id_debet).value = obj2.Ktonr;
+                let kredit = document.getElementById(id_kredit).value;
+                if (arg < 10) {
+                    if (!kredit)
+                        document.getElementById(id_kredit).focus();
+                    else
+                        document.getElementById(id_belop).focus();
+                }
+
             }
         }
     })
@@ -1263,29 +1510,47 @@ async function hent_kto(arg) {
 // document.getElementById(id_kredit).focus();
 // }
 
-async function hent_kkto(kto) {  //henter info om valgt debet-kto
+async function hent_kkto(r) {  //henter info om valgt debet-kto
     let nokpenger = new Intl.NumberFormat('no-NB', {
         style: 'currency',
         currency: 'NOK',
     });
-    // let kredit = document.getElementById(id_kredit).value;
+    let kto = document.getElementById(id_kredit).value;
+    if (r)
+        kto = r;
     if (cons) console.log('hent_kkto ', kto,);
     //   var dato = split_dato(document.getElementById(2).value);
     var dato = document.getElementById(2).value;
     //   if (cons) console.log('datoA: ', dato, dato.ar, dato.mnd);
     if (cons) console.log('datoA: ', dato);
     console.log("hent_kkto: ", kto, dato);
+
+
+    // let per = 3;// obj2.Periode ;
+    // try {  // henter periodenavn
+    //     perioder = await $.ajax({
+    //         type: "POST",
+    //         data: ({
+    //             per: per
+    //         }),
+    //         url: "index.php?option=com_regn&task=registrering.periode"
+    //     });
+    // } catch (err) {
+    //     console.error(err);
+    // }
+
+    // console.log(perioder);
     await $.ajax({
         type: "POST",
         url: "index.php?option=com_regn&task=registrering.ktoinfo",
         data: ({
-            kto: kto,
+            kto1: kto,
             dato: dato
         }),
         cache: false,
         success: function (tekst) {
             //   if (cons) console.log('hent_kkto ret: ', tekst);
-            obj2 = JSON.parse(tekst);
+            // obj2 = JSON.parse(tekst);
             // if (obj2.length > 1) {
             //     gg = gg +
             //         '<tr> <td >FFFFFFFFF<input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
@@ -1296,61 +1561,83 @@ async function hent_kkto(kto) {  //henter info om valgt debet-kto
 
             //   if (cons) console.log('tekst', tekst);
             obj2 = JSON.parse(tekst);
+
+
+
             // let disp = obj2.belop - obj2.budsjett;
             // disp = new Intl.NumberFormat('nb-NO', {
             //     style: 'currency',
             //     currency: 'NOK'
             // }).format(obj2.belop - obj2.budsjett);
-            const budsjett = new Intl.NumberFormat('nb-NO', {
-                style: 'currency',
-                currency: 'NOK'
-            }).format(obj2.budsjett);
-            const hittil = new Intl.NumberFormat('nb-NO', {
-                style: 'currency',
-                currency: 'NOK'
-            }).format(obj2.hittil);
+            const budsjett = new Intl.NumberFormat('nb-NO', { style: 'currency', currency: 'NOK' }).format(obj2.budsjett);
+            const hittil = new Intl.NumberFormat('nb-NO', { style: 'currency', currency: 'NOK' }).format(obj2.hittil);
 
             var gg = '<table  style=" margin-left: 20px;" border="0" cellspacing="0" cellpadding="0"><tr><th style="text-align:right; width:150px; padding: 0px 10px 0px 0px;" >Kredit</th><th style="text-align:left; width:100px; ">Navn</th></tr><tr>';
             //  onkeydown = "hent_kto(id)"
 
-            if (Object.keys(obj2).length > 20)
-                gg = gg + '<tr> <td >  <input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
-                    'id="oo" value="' + obj2.Ktonr + '"  onclick="hent_kto(' + obj2.Ktonr + ')"></td>' +
-                    ' <td > <input type="text"  style="text-align:left; border-width:0px; width:100px; padding: 0px 10px 0px 0px;" ' +
-                    'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr>' +
-                    '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Brukt periode: </td>' +
-                    '<td  style="text-align:right;" >' + nokpenger.format(obj2.belop) +
-                    '</td></tr>' +
-                    //`(new Intl.NumberFormat('no-NB').format(obj3.belop))+  '</td></tr>' + //+ obj3.belop.toLocaleString('no-NB', { style: 'currency', currency: 'NOK',})+ '</td></tr>' +
-                    '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Budsjett periode: </td>' +
-                    '<td style="text-align:right;">' + nokpenger.format(obj2.budsjett) +
-                    '</td></tr>' +
-                    '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Hittil Budsjett: </td>' +
-                    '<td style="text-align:right;">' + nokpenger.format(obj2.budsjett_hittil) +
-                    '</td></tr>' +
-                    '<tr><td style="text-align:right; border-width:00px; padding: 0px 10px 0px 0px;">Hittil brukt: </td>' +
-                    '<td style="text-align:right;">' + nokpenger.format(obj2.hittil) +
-                    '</td></tr>' +
-                    '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Disponibelt: </td>' +
-                    '<td style="text-align:right;">' + nokpenger.format((obj2.budsjett_hittil) - (obj2.hittil)) + '</td></tr></table>';
-            else
+            if (Object.keys(obj2).length > 18) {
+                if (obj2.resbal == 'R')  // resultat
+                    gg = gg + '<tr> <td >  <input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
+                        'id="oo" value="' + obj2.kto + '"  onclick="hent_kto(' + obj2.kto + ')"></td>' +
+                        ' <td > <input type="text"  style="text-align:left; border-width:0px; width:100px; padding: 0px 10px 0px 0px;" ' +
+                        'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr>' +
+                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Periode </td>' +
+                        '<td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">' + obj2.periode + '</td></tr>' +
+                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Brukt periode: </td>' +
+                        '<td  style="text-align:right;" >' + nokpenger.format(obj2.belop) +
+                        '</td></tr>' +
+                        //`(new Intl.NumberFormat('no-NB').format(obj3.belop))+  '</td></tr>' + //+ obj3.belop.toLocaleString('no-NB', { style: 'currency', currency: 'NOK',})+ '</td></tr>' +
+                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Budsjett periode: </td>' +
+                        '<td style="text-align:right;">' + nokpenger.format(obj2.budsjett) +
+                        '</td></tr>' +
+                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Hittil Budsjett: </td>' +
+                        '<td style="text-align:right;">' + nokpenger.format(obj2.budsjett_hittil) +
+                        '</td></tr>' +
+                        '<tr><td style="text-align:right; border-width:00px; padding: 0px 10px 0px 0px;">Hittil brukt: </td>' +
+                        '<td style="text-align:right;">' + nokpenger.format(obj2.hittil) +
+                        '</td></tr>' +
+                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Disponibelt: </td>' +
+                        '<td style="text-align:right;">' + nokpenger.format((obj2.budsjett_hittil) - (obj2.hittil)) + '</td></tr></table>';
+                else // hovedkti
+                    gg = gg + '<tr> <td >  <input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
+                        'id="oo" value="' + obj2.kto + '"  onclick="hent_kto(' + obj2.kto + ')"></td>' +
+                        ' <td > <input type="text"  style="text-align:left; border-width:0px; width:100px; padding: 0px 10px 0px 0px;" ' +
+                        'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr>' +
+                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Periode </td>' +
+                        '<td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">' + obj2.periode + '</td></tr>' +
+
+                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Bevegelse periode: </td>' +
+                        '<td  style="text-align:right;" >' + nokpenger.format(obj2.belop) +
+                        '</td></tr>' +
+                        '<tr><td style="text-align:right; border-width:00px; padding: 0px 10px 0px 0px;">Saldo: </td>' +
+                        '<td style="text-align:right;">' + nokpenger.format(obj2.hittil) +
+                        '</td></tr>' +
+                        '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Disponibelt: </td>' +
+                        '<td style="text-align:right;">' + nokpenger.format((obj2.budsjett_hittil) - (obj2.hittil)) + '</td></tr></table>';
+                document.getElementById(id_kredit).value = obj2.kto;
+            }
+
+
+            else {
                 gg = gg +
                     '<tr> <td >  <input type="text"  style="text-align:right; border-width:0px;  width:150px; padding: 0px 10px 0px 0px;"' +
                     'id="oo" value="' + obj2.Ktonr + '"  onclick="hent_kto(' + obj2.Ktonr + ')"></td>' +
                     ' <td > <input type="text"  style="text-align:left; border-width:0px; width:150px; padding: 0px 10px 0px 0px;" ' +
                     'id="kk" value="' + obj2.Navn + '" onclick="hent_kto(' + obj2.Ktonr + ')" ></td></tr>';
-            //      if (cons) console.log('KKTO RET: ', gg);
-
+                //      if (cons) console.log('KKTO RET: ', gg);
+                document.getElementById(id_kredit).value = obj2.Ktonr;
+            }
             gg = gg + '</table>';
 
             //   if (cons) console.log(gg);
             document.getElementById("kr").innerHTML = gg;
             if (cons) console.log('kreditkto: ', document.getElementById(id_kredit).value);
-            document.getElementById(id_kredit).value = obj2.Ktonr;
+            if (r < 10)
+                document.getElementById(id_belop).focus();
         }
     })
 
-    document.getElementById(id_belop).focus();
+    // document.getElementById(id_belop).focus();
 }
 
 
@@ -1401,6 +1688,7 @@ async function UpdateRecord(ref, bilagsnr, buntnr, mode) {
     var debet = document.getElementById(3).value;
     var kredit = document.getElementById(4).value;
     var belop = document.getElementById(5).value;
+    belop = belop.replaceAll(",", ".");
     // if (mode == 'valuta')
     var valuta = document.getElementById("val").value;
     //    else var valuta = 0;

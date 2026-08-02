@@ -5,9 +5,9 @@ form {
     /* The core property for rounding */
     border-radius: 15px;
     max-width: 100%;
-    padding: 25px;
+    padding: 15px;
 
-   box-shadow: 5px 5px 10px gray;
+    box-shadow: 5px 5px 10px gray;
 }
 
 body {
@@ -24,6 +24,7 @@ input[type="text"] {
         font-family: Arial, sans-serif;*/
 
 }
+
 
 input4[type="text"] {
     width: 250px;
@@ -57,7 +58,7 @@ input4[type="text"] {
 
 th {
     text-align: right;
-     background-color: rgb(231, 217, 199);
+    background-color: rgb(231, 217, 199);
 }
 
 labelr {
@@ -85,16 +86,17 @@ td {
 }
 
 
-button, .tt {
+button,
+.tt {
 
-       border: 2px solid black;
-    
+    border: 2px solid black;
+
     /* The core property for rounding */
-    border-radius: 1px; 
-  /*  background-color: rgb(223, 164, 223);*/
+    border-radius: 1px;
+    /*  background-color: rgb(223, 164, 223);*/
     /* Green */
-   
-   
+
+
     color: black;
 
     padding: 2px 2px;
@@ -104,8 +106,11 @@ button, .tt {
 
     cursor: pointer;
 }
-.rr, select {
+
+.rr,
+select {
     background-color: rgb(241, 237, 231);
+    padding: 2px;
 }
 
 buttond {
@@ -117,13 +122,14 @@ buttond {
     cursor: pointer;
 }
 
-buttond, .ttd {
+buttond,
+.ttd {
     padding: 2px 2px;
     margin: 2px 2px;
     text-align: center;
     border: 1px solid #01060c;
     width: 30px;
-    
+
     /* The core property for rounding */
-    border-radius: 5px; 
+    border-radius: 5px;
 }

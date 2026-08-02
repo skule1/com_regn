@@ -46,17 +46,24 @@ class RegnControllerRegistrering extends BaseController
         }
         JFactory::getApplication()->close();
     }
-
+    function hentart1()
+    {
+        $input = Factory::getApplication()->input;
+        $a = $input->get('a', 0);
+        $b = $input->get('b', 0);
+        $a = $input->getString('a', '');
+        $b = $input->getString('b', '');
+        $art = $input->get('art', 0);
+        $art = $input->getString('art', '');
+    }
 
     function hentart()
     {
-        $session = Factory::getSession();
-        //  $value = $session->get('klient');
-
-        $database = $this->get_database();
-        $db = Factory::getDbo();
         $input = Factory::getApplication()->input;
         $art = $input->get('art', 0);
+        // $art = $input->getString('art', '');
+        $database = $this->get_database();
+        $db = Factory::getDbo();
         $sql = $db->getQuery(true);
         $sql = 'select * from 	' . $database . 'qo7sn_regn_bilagsarter where id=' . $art;
         $db->setQuery((string) $sql);
@@ -109,7 +116,7 @@ class RegnControllerRegistrering extends BaseController
         // $per = $input->get('per', 0);
         // $ar = $input->get('ar', 0);
         $sql = $db->getQuery(true);
-        $sql = 'select * from 	' . $database . 'qo7sn_regn_kto where Ktonr like "' . $kto . '%";';
+        $sql = 'select Ktonr,Navn from 	' . $database . 'qo7sn_regn_kto where Ktonr like "' . $kto . '%" OR Navn LIKE "%' . $kto . '%";';
 
 
         $db->setQuery((string) $sql);
@@ -496,6 +503,7 @@ class RegnControllerRegistrering extends BaseController
     {
         $session = Factory::getSession();
         $database = $this->get_database();
+        $db = Factory::getDbo();
 
         $model = $this->getModel('registrering');
         $firma = $model->firma();
@@ -515,8 +523,30 @@ class RegnControllerRegistrering extends BaseController
         $regnskapsar = date("Y", strtotime($transer[0]->Dato));
         //        $model = $this->getModel('registrering');
         //      $transer = $model->transer();
+
+
+
+
+
+        $query = $db->getQuery(true);
+        $query = 'select * from ' . $database . 'qo7sn_regn_regnskapsar where regnskapsar=' . $regnskapsar . ';';
+        $db->setQuery((string) $query);
+        try {
+            $ar = $db->loadObject();
+            if (!$ar) {
+                $query = $db->getQuery(true);
+                $query = 'insert into ' . $database . 'qo7sn_regn_regnskapsar (regnskapsar) values (' . $regnskapsar . ');';
+                $db->setQuery((string) $query);
+                $db->execute(true);
+            }
+        } catch (Exception $e) {
+            $gg = 'error update saldo: ' . $e->getMessage();
+        }
+
+
+
         $startvariable = $model->startvariable($regnskapsar);
-        $b = $startvariable->buntnr;
+        $b = $startvariable["buntnr"];
         //     $regnskapsar = $model->regnskapsar;
         //      $regnskapsar = $firma->regnskapsar;
         $db = Factory::getDbo();
@@ -548,14 +578,23 @@ class RegnControllerRegistrering extends BaseController
                 //         . $trans->currency . '","' . $trans->bank_saldo . '",now(),"' . $trans->reskontro . '",' . $startvariable["buntnr"] . ',' . $year . ',"0000-00-00","0000-00-00","' . $trans->periode . '");';
                 // }
                 $db->setQuery((string) $query);
-                $res = $db->execute();
 
+                try {
+                    $res = $db->execute();
+                } catch (Exception $e) {
+                    $gg = 'error insert hist: ' . $e->getMessage();
+                }
                 // sjekker om debetkto har saldo, hvis ikke oppretter den med 0
                 if ($trans->debet) {
                     $query = $db->getQuery(true);
                     $query = ' select * from  	' . $database . 'qo7sn_regn_saldo where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
                     $db->setQuery((string) $query);
-                    $res = $db->loadObject();
+
+                    try {
+                        $res = $db->loadObject();
+                    } catch (Exception $e) {
+                        $gg = 'error update saldo: ' . $e->getMessage();
+                    }
 
                     $query = $db->getQuery(true);
 
@@ -578,11 +617,15 @@ class RegnControllerRegistrering extends BaseController
                     }
 
                     $db->setQuery((string) $query);
-                    $res = $db->execute();
+                    try {
+                        $result = $db->execute();
+                    } catch (Exception $e) {
+                        $gg = 'error update saldo: ' . $e->getMessage();
+                    }
                 }
                 // sjekker om kreditkto har saldo, hvis ikke oppretter den med 0
                 if ($trans->kredit) {
-                    $trans->belop=-$trans->belop;
+                    $trans->belop = -$trans->belop;
                     $query = $db->getQuery(true);
                     $query = ' select * from  	' . $database . 'qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
                     $db->setQuery((string) $query);
@@ -604,7 +647,12 @@ class RegnControllerRegistrering extends BaseController
                     }
 
                     $db->setQuery((string) $query);
-                    $res = $db->execute();
+
+                    try {
+                        $result = $db->execute();
+                    } catch (Exception $e) {
+                        $gg = 'error update saldo: ' . $e->getMessage();
+                    }
                 }
 
                 // //debet
@@ -817,8 +865,6 @@ class RegnControllerRegistrering extends BaseController
         }
 
 
-
-
         $query = 'update ' . $database . 'qp7sn_regn_firma  set regnskapsar=' . $ar . ';';
 
         $db->setQuery((string) $query);
@@ -829,6 +875,37 @@ class RegnControllerRegistrering extends BaseController
         }
     }
 
+    function kontoer()
+    {
+        // return 'HHHHHHHHHHHHHHHHH';
+
+        $database = $this->get_database();
+        //    $db = $this->getDatabase(); // Or Factory::getContainer()->get(DatabaseInterface::class);
+        $db = Factory::getDbo();
+        $sql = $db->getQuery(true);
+        $sql = 'SELECT Ktonr,Navn FROM ' . $database . ' qo7sn_regn_kto;';
+        $db->setQuery($sql);
+        try {
+            $konti = $db->loadObjectlist();
+            // return json_encode($konti);
+            // echo 'test3';
+            // JFactory::getApplication()->close();
+            //    return 'test';// $konti;
+            // $gg = '<table>';
+            // $gg = '<table><th>Kto</th><th>Navn</th></tr>';
+            // foreach ($konti as $konto)
+            //     $gg .=  '<tr><td>' . $konto->Ktonr . '</td><td>' . substr($konto->Navn, 0, 20) . '</td></tr>';
+            // $gg .= '</table>';
+            // echo $gg;
+
+            $ret=json_encode($konti);
+            echo $ret;
+            JFactory::getApplication()->close();
+        } catch (Exception $e) {
+            echo    'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
+        };
+    }
+
     function ktoinfo() // kontoinfo for valgt kto, med status med eller uten datoinfo
     {
 
@@ -837,7 +914,7 @@ class RegnControllerRegistrering extends BaseController
         //    $db = $this->getDatabase(); // Or Factory::getContainer()->get(DatabaseInterface::class);
         $db = Factory::getDbo();
         $input = Factory::getApplication()->input;
-        $kto = $input->get('kto', 0);
+        $kto = $input->get('kto1', 0);
         $tdato = $input->get('dato', 0);
         if ($tdato)
             $dato = $this->split_dato($tdato);
@@ -848,7 +925,7 @@ class RegnControllerRegistrering extends BaseController
 
         if (is_object($dato)) {
 
-            $sql = 'SELECT * FROM ' . $database . ' qo7sn_regn_saldo inner join ' . $database . 'qo7sn_regn_kto  on ' . $database . 'qo7sn_regn_saldo.kto = ' . $database . 'qo7sn_regn_kto.Ktonr where kto=' . $kto . ' AND ar=' . $dato->ar . ' AND periode=' . $dato->mnd . ' limit 1;';
+            $sql = 'SELECT a.*,b.Navn,b.ResBal FROM ' . $database . ' qo7sn_regn_saldo a inner join ' . $database . 'qo7sn_regn_kto b  on a.kto =b.Ktonr where a.kto=' . $kto . ' AND a.ar=' . $dato->ar . ' AND a.periode=' . $dato->mnd . ' limit 1;';
             $db->setQuery($sql);
             try {
                 $res = $db->loadObject();
@@ -883,28 +960,21 @@ class RegnControllerRegistrering extends BaseController
 
 
 
-
-
-
-
-
-
-
-
-
-
         if ($res)
 
             // $sql = '  SELECT * FROM ' . $database . 'qo7sn_regn_saldo INNER JOIN ' . $database . 'qo7sn_regn_kto ON ' . $database . 'qo7sn_regn_saldo.kto = ' . $database . 'qo7sn_regn_kto.Ktonr  where ' . $database . 'qo7sn_regn_kto.Ktonr = ' . $kto
             // .' AND ' . $database . 'qo7sn_regn_saldo.ar=' . $dato->ar . ' AND ' . $database . 'qo7sn_regn_saldo.periode=' . $dato->mnd .';';
-            $sql = '  SELECT * FROM ' . $database . 'qo7sn_regn_saldo a INNER JOIN ' . $database . 'qo7sn_regn_kto b  ON a.kto = b.Ktonr  where b.Ktonr = ' . $kto
+            $sql = '  SELECT a.*,b.Navn,b.ResBal FROM ' . $database . 'qo7sn_regn_saldo a INNER JOIN ' . $database . 'qo7sn_regn_kto b  ON a.kto = b.Ktonr  where b.Ktonr = ' . $kto
                 . ' AND a.ar=' . $dato->ar . ' AND a.periode=' . $dato->mnd . ';';
 
 
         //      $sql = 'SELECT * FROM ' . $database . 'qo7sn_regn_saldo s  WHERE s.kto=2000;';// . $kto . ';';// AND s.ar=' . $dato->ar . ' AND s. periode=' . $dato->mnd . ';';
         // $sql = 'SELECT * FROM ' . $database . 'qo7sn_regn_saldo s  INNER JOIN qo7sn_regn_kto k ON s.kto=k.Ktonr where s.kto=' . $kto . ' AND s.ar=' . $dato->ar . ' AND s. periode=' . $dato->mnd . ';';
+        else if ($kto)
+            $sql = 'select Ktonr,Navn,ResBal from ' . $database . 'qo7sn_regn_kto where Ktonr=' . $kto . ';';
         else
-            $sql = 'select * from ' . $database . 'qo7sn_regn_kto where Ktonr=' . $kto . ';';
+            $sql = 'select  Ktonr,Navn,ResBal   from ' . $database . 'qo7sn_regn_kto;';
+
         $db->setQuery($sql);
         try {
             $res = $db->loadObject();
@@ -1461,5 +1531,18 @@ class RegnControllerRegistrering extends BaseController
     {
 
         echo 'test';
+    }
+    function periode()
+    {
+        $database = $this->get_database();
+        $db = Factory::getDbo();
+        $input = Factory::getApplication()->input;
+        $per = $input->getString('per', '');
+        $query = $db->getQuery(true);
+        $query = ' SELECT Periodenavn FROM ' . $database . 'qo7sn_regn_perioder where nr="' . $per . '";';
+        $db->setQuery((string) $query);
+        $messages = $db->loadAssoc();
+        // return $messages;
+        return 'test';
     }
 }

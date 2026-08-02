@@ -1,3 +1,46 @@
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+    dialog {
+        border: 2px solid #6e2828;
+        border-radius: 5px;
+        padding: 20px;
+        box-shadow: 10px 20px 30px rgba(0, 0, 0, 0.8);
+        background-color: lightcyan;
+        width: 500px;
+    }
+
+    button {
+        background-color: blue;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+    }
+</style>
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="nb">
 
@@ -24,24 +67,6 @@ Nye poster blir lagt til uten sortering.
 
 defined('_JEXEC') or die;
 
-echo 'default_kto<br>';
-$model = $this->getModel('klienter');
-$regnskapsar =   $model->ar(); // date("Y");
-?>
-<form method="GET" action="" )
-    <table>
-    <!-- <h1>
-        <?php echo $this->msg; ?></h1> -->
-    <h6>
-        <button type="submit" name="csv">Hent ny regnskapsmal</button>
-        <button type="submit" name="kontoplan">Lag kontoplan</button>
-        Regnskapsar:<input type="text" name="ar" value="<?php echo $regnskapsar ?>" id="ar" onchange="ar1()">
-
-    </h6>
-    </table>
-</form>
-<?php
-
 use Joomla\CMS\Factory;
 use Joomla\CMS\WebAsset\WebAssetManager;
 use Joomla\CMS\Router\Route;
@@ -62,6 +87,26 @@ $wa->registerAndUseScript(
     [],
     ['defer' => true]
 );
+
+
+echo 'default_kto<br>';
+$model = $this->getModel('klienter');
+$regnskapsar =   $model->ar(); // date("Y");
+?>
+<form method="GET" action="" )
+    <table>
+    <!-- <h1>
+        <?php echo $this->msg; ?></h1> -->
+    <h6>
+        <button type="submit" name="reg">Hent ny regnskapsmal</button>
+        <!-- <button type="submit" name="csv">Hent ny kontosmal</button> -->
+        <button type="submit" name="kontoplan">Lag kontoplan</button>
+        Regnskapsar:<input type="text" name="ar" value="<?php echo $regnskapsar ?>" id="ar" onchange="ar1()">
+
+    </h6>
+    </table>
+</form>
+<?php
 
 
 
@@ -101,7 +146,10 @@ if (isset($_GET['ny'])) {
     echo $this->loadTemplate('ny');
 }
 
-
+if (isset($_GET['reg'])) {
+    echo $this->loadTemplate('reg');
+    return;
+}
 
 if (isset($_GET['csv'])) {
     echo $this->loadTemplate('csv');
@@ -143,8 +191,8 @@ else {
     // $filnavn=$model->hent_filnavn();
     // $lines = file("data2.csv");  // henter hele csv-filen som en array
     //   $model->opprett_impkto($lines, 'ktomal'); // oppretter tabell for importerte konti
-    $words = $model->hent_felt('ktomal');
-    if (!$words) {
+    $words = $model->hent_felt('folder_name');
+  //  if (!$words) {
         $filnavn = $model->hent_filnavn();
         if (str_contains($filnavn, "html")) {
             echo $filnavn;
@@ -161,10 +209,20 @@ else {
             $lines = file($filnavn);  // henter hele csv-filen som en array
             $model->opprett_impkto($lines, 'ktomal'); // oppretter tabell for importerte konti
             //    $words = $model->hent_felt('Kontotype');
+            if ($user->authProvider != 'r') {
+                $user->authProvider = substr($user->authProvider, 1);
+                $model->oppdater_user($user);
+            }
         }
-    }
+    // }
+
+    // henter poster fra ktomal-tabellen. Dersom den eksisterere, er kontoplan lagt inn
     $poster = $model->hent_poster('ktomal', $klasse, $funk);
     if ($poster) {
+        if ($user->authProvider[0] != 'r') {
+            $user->authProvider = substr($user->authProvider, 1);
+            $model->oppdater_user($user);
+        }
         $fields = implode(';', array_keys(get_object_vars($poster[0])));
         // $firstItem = array_shift($lines);
         // $forstitem = trim($firstItem);

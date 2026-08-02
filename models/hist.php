@@ -38,7 +38,7 @@ class RegnModelHist extends ListModel
             echo 'Error fetching row: ' . $e->getMessage() . '<br>';
         }
     }
-    function hist($regnskapsar, $periode, $sort, $desc, $count, $bnt, $antall)
+    function hist($regnskapsar, $periode, $sort, $desc, $count, $bnt, $antall, $filter, $buntnr)
     {
         $database = $this->get_database();
         $pernr = $this->periode($periode);
@@ -58,19 +58,24 @@ class RegnModelHist extends ListModel
         if ($periode == "Alle") {
             if ($regnskapsar != 'Alle')
                 $sql = 'select * from ' . $database . 'qo7sn_regn_hist where year(Dato)="' . $regnskapsar .
-                    '" order by ' . $sort . ' ' . $desc . ' limit ' . $bnt . ',' . $count . ';';
+                    '" and ((Tekst like "%' . $filter . '%") or (Kontoinfo like "%' . $filter . '%"))  ';
             else {
-                $sql = 'select * from ' . $database . 'qo7sn_regn_hist ' .
-                    ' order by ' . $sort . ' ' . $desc . ' limit ' . $bnt . ',' . $count . ';';
+                $sql = 'select * from ' . $database . 'qo7sn_regn_hist where ((Tekst like "%' . $filter . '%") or (Kontoinfo like "%' . $filter . '%")) ';
             }
         } else {
             if ($regnskapsar == 'Alle')
-                $sql = 'select * from ' . $database . 'qo7sn_regn_hist where ' .
-                    '  MONTH(Dato)="' . $pernr["nr"] . '" order by ' . $sort . ' ' . $desc . ' limit ' . $bnt . ',' . $count . ';';
+                $sql = 'select * from ' . $database . 'qo7sn_regn_hist where '
+                    . ' ((Tekst like "%' . $filter . '%") or (Kontoinfo like "%' . $filter . '%")) and '
+                    . '  MONTH(Dato)="' . $pernr["nr"] . '" ';
             else
-                $sql = 'select * from ' . $database . 'qo7sn_regn_hist where year(Dato)="' . $regnskapsar .
-                    '" and MONTH(Dato)="' . $pernr["nr"] . '" order by ' . $sort . ' ' . $desc . ' limit ' . $bnt . ',' . $count . ';';
+                $sql = 'select * from ' . $database . 'qo7sn_regn_hist where year(Dato)="' . $regnskapsar
+                    . '" and ((Tekst like "%' . $filter . '%") or (Kontoinfo like "%' . $filter . '%")) and '
+                    . ' MONTH(Dato)="' . $pernr["nr"] . '" ';
         }
+        if ($buntnr != "Alle")
+            $sql .= ' and buntnr="' . $buntnr . '"';
+
+        $sql .= ' order by ' . $sort . ' ' . $desc . ' limit ' . $bnt . ',' . $count . ';';
 
         // if ($bnt == 0) {
         //     $sql1 = str_replace("*", " count(*) ", $sql);
@@ -174,7 +179,29 @@ class RegnModelHist extends ListModel
         $messages = $db->loadObjectlist();
         return $messages;
     }
-
+    public function bunt($bunt)
+    {
+        $database = $this->get_database();
+        $db = $this->getDbo();
+        $query = $db->getQuery(true);
+        if ($bunt == "Alle")
+            $query = 'select *  from ' . $database . 'qo7sn_regn_hist order by Buntnr,Dato;';
+        else
+            $query = 'select *  from ' . $database . 'qo7sn_regn_hist where Buntnr=' . $bunt . ' order by Bilag;';
+        $db->setQuery((string) $query);
+        $messages = $db->loadObjectlist();
+        return $messages;
+    }
+    public function dag($dato)
+    {
+        $database = $this->get_database();
+        $db = $this->getDbo();
+        $query = $db->getQuery(true);
+        $query =  'select *  from ' . $database . 'qo7sn_regn_hist where Dato="' . $dato . '" order by Dato';
+        $db->setQuery((string) $query);
+        $messages = $db->loadObjectlist();
+        return $messages;
+    }
     public function regnskapsa1r()
     {
         $database = $this->get_database();
@@ -183,6 +210,31 @@ class RegnModelHist extends ListModel
         $query = 'select *  from ' . $database . 'qo7sn_regn_regnskapsar order by regnskapsar desc';
         $db->setQuery((string) $query);
         $messages = $db->loadObjectlist();
+        return $messages;
+    }
+
+
+    public function bunter($regnskapsar, $periode)
+    {
+
+        $database = $this->get_database();
+        $db = $this->getDbo();
+        $query = $db->getQuery(true);
+        $query = ' SELECT Buntnr,Dato,COUNT(Buntnr) as cnt FROM qo7sn_regn_hist';
+        if ($regnskapsar)
+            if ($regnskapsar != "Alle") {
+                $query .= ' where  YEAR(Dato)=' . $regnskapsar;
+
+                if ($periode)
+                    if ($periode == "Alle")
+                        $query = 'and  MONTH(Dato)=' . $periode;
+            } else
+            if (!$periode)
+                if ($periode != 'Alle')
+                    $query .= ' where  MONTH(Dato)=' . $periode;
+        $query .= '  GROUP BY Buntnr ORDER BY Buntnr DESC;';
+        $db->setQuery((string) $query);
+        $messages = $db->loadObjectList();
         return $messages;
     }
 
@@ -207,7 +259,10 @@ class RegnModelHist extends ListModel
         $database = $this->get_database();
         $db = $this->getDbo();
         $query = $db->getQuery(true);
-        $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder where Periodenavn="' . $periodenavn . '";';
+      if ($periodenavn == "Alle")
+         $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder order by nr;';
+      else
+         $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder where Periodenavn="' . $periodenavn . '";';
         $db->setQuery((string) $query);
         $messages = $db->loadAssoc();
         return $messages;
