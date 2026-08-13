@@ -2,6 +2,179 @@
     <?php echo $this->msg; ?>
 </h1>
 <style>
+    .scrollable-table {
+        display: block;
+        overflow: auto;
+        max-height: 800px;
+        border-collapse: collapse;
+    }
+
+    .scrollable-table thead th {
+        position: sticky;
+        /* pins the header while scrolling */
+        top: 0;
+        background: #fff;
+        /* solid background so rows don't show through */
+    }
+
+
+    .t1 {
+        max-height: 500px;
+        overflow-y: scroll;
+    }
+
+
+
+    .table-wrapper {
+        overflow: auto;
+        /* scrollbar appears only when needed */
+        max-height: 800px;
+        /* vertical scroll */
+        max-width: 100%;
+        /* horizontal scroll on small screens */
+    }
+
+
+    .content-table tbody input {
+        /* width: 120px;*/
+        text-align: left;
+        border-width: 0px;
+        background: transparent;
+    }
+
+
+
+
+    .content-table {
+        border-collapse: collapse;
+        color: black;
+        /*  margin:125px 100px, 100px,100px;*/
+        /*   font-size: 0.9em;
+/*    min-width: 800px;*/
+        width: 100%;
+        height: 800px;
+        /*        border-radius: 5px 5px 0 0;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);*/
+
+    }
+
+    .content-table thead tr {
+        background-color: #7c927d;
+        color: #ffffff;
+        text-align: left;
+        font-weight: bold;
+        padding: 7px 20px;
+        height: 20px;
+        margin: 7px 20px 20px 20px;
+        /*   width: 100%;*/
+        position: sticky;
+        top: 0px;
+    }
+
+    ,
+    content-table thead th {
+        padding: 7px 20px;
+        margin: 7px 20px;
+
+    }
+
+
+    .content-table th,
+    .content-table td {
+        padding: 1px 5px;
+
+    }
+
+
+    .content-table tbody tr {
+        border-bottom: 1px solid #dddddd;
+        width: 100%";
+
+    }
+
+
+    .content-table tbody tr:nth-of-type(even) {
+        background-color: #f3f3f3;
+        width: 100%";
+
+    }
+
+    .content-table tbody tr:last-of-type {
+        border-bottom: 2px solid #e0f5f1;
+    }
+
+    /*
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        border: 1px solid #999;
+        
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: white;
+        border: 1px solid #999;
+        padding: 5px;
+        z-index: 1000;
+    }
+
+    .dropdown-content label {
+        display: block;
+        padding: 5px;
+        white-space: nowrap;
+    }
+
+    .dropdown-content label:hover {
+        background: #eee;
+    }
+
+    */
+
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        width: 250px;
+        background: transparent;
+    }
+
+    .dropdown button {
+        width: 100%;
+        cursor: pointer;
+        border: 1px solid #999;
+        text-align: center;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: gray;
+        min-width: 100%;
+        border: 1px solid #999;
+        max-height: 500px;
+        overflow-y: auto;
+        z-index: 1;
+    }
+
+    .dropdown-content label {
+        display: block;
+        padding: 8px;
+        cursor: pointer;
+
+        background-color: white;
+    }
+
+    .dropdown-content label:hover {
+        background: #f1f1f1;
+    }
+
+    .show {
+        display: block;
+    }
+
+    /*
 .dropdown {
     position: relative;
     display: inline-block;
@@ -10,7 +183,7 @@
 
 .dropdown-button {
     width: 100%;
-    padding: 10px;
+    padding: 8px;
     border: 1px solid #ccc;
     cursor: pointer;
     background: white;
@@ -20,28 +193,26 @@
 .dropdown-content {
     display: none;
     position: absolute;
-    background: white;
-    min-width: 100%;
+    width: 100%;
     border: 1px solid #ccc;
+    background: white;
     max-height: 200px;
     overflow-y: auto;
-    z-index: 1;
+    z-index: 1000;
 }
 
 .dropdown-content label {
     display: block;
-    padding: 8px;
+    padding: 5px 10px;
     cursor: pointer;
 }
 
 .dropdown-content label:hover {
-    background: #f1f1f1;
+    background: #f0f0f0;
 }
-
-.show {
-    display: block;
-}
+    */
 </style>
+
 
 <script src="http://code.jquery.com/jquery-3.1.1.min.js"></script>
 <script type="text/javascript">
@@ -88,44 +259,43 @@
     }
 
 
-    
-
-function toggleDropdown() {
 
 
-const vv=document.getElementById("dropdownList").value;
-console.log("toggleDropdown",vv);
-document.getElementById("dropdownList").value="rrrr";
- //   document.getElementById("dropdownList").classList.toggle("show");
-}
+    function toggleDropdown() {
 
-document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
-    cb.addEventListener('change', updateSelected);
-});
 
-function updateSelected() {
-    console.log("updateSelected");
-    const selected = [];
-    document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
-        .forEach(cb => selected.push(cb.value));
+        const vv = document.getElementById("dropdownList").value;
+        console.log("toggleDropdown", vv);
+        document.getElementById("dropdownList").value = "rrrr";
+        //   document.getElementById("dropdownList").classList.toggle("show");
+    }
 
-    document.getElementById("selectedItems").textContent =
-        selected.join(", ");
+    document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
+        cb.addEventListener('change', updateSelected);
+    });
 
-    document.querySelector(".dropdown-button").textContent =
-        selected.length ? selected.join(", ") : "Select items";
-}
+    function updateSelected() {
+        console.log("updateSelected");
+        const selected = [];
+        document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
+            .forEach(cb => selected.push(cb.value));
 
-// Close dropdown when clicking outside
-// window.onclick = function(event) {
-//     console.log("Close dropdown");
-//     // if (!event.target.matches('.dropdown-button')) {
-//     //     document.querySelectorAll(".dropdown-content").forEach(dd => {
-//     //         dd.classList.remove("show");
-//     //     });
-//     // }
-// }
+        document.getElementById("selectedItems").textContent =
+            selected.join(", ");
 
+        document.querySelector(".dropdown-button").textContent =
+            selected.length ? selected.join(", ") : "Select items";
+    }
+
+    // Close dropdown when clicking outside
+    // window.onclick = function(event) {
+    //     console.log("Close dropdown");
+    //     // if (!event.target.matches('.dropdown-button')) {
+    //     //     document.querySelectorAll(".dropdown-content").forEach(dd => {
+    //     //         dd.classList.remove("show");
+    //     //     });
+    //     // }
+    // }
 </script>
 
 <?php
@@ -214,12 +384,16 @@ $my_json = json_decode($my_json);*/
 
 
 include 'fc.php';
-
+// function formatcurrency($floatcurr, $curr = 'USD')
+// {
+//     return $floatcurr;
+// }
+// 
 ?>
 
 <?php
 
-
+$items = [];
 $session = Factory::getSession();
 $session->set('startpnt', '-1');
 
@@ -268,14 +442,35 @@ if (isset($_GET['valgt_ar'])) {
     $model->oppdater_regnskapsar($valgt);
 } else if (isset($regnskapsar)) {
     $valgt = $regnskapsar;
-}
+};
+
+
+
+// if (isset($_GET['items'])) {
+//     $items = $_GET['items'];
+//     if (in_array(1, $items))
+//         echo "HistSjekk ";
+//     if (in_array(2, $items))
+//         echo "Valuta ";
+//     if (in_array(3, $items))
+//         echo "Avgifter ";
+//     if (in_array(4, $items))
+//         echo "Prosjekt ";
+//     if (in_array(5, $items))
+//         echo "Avd ";
+//     if (in_array(6, $items))
+//         echo "Rediger ";
+// } else
+//     echo 'Velg funksjoner';
+
+
 
 ?>
 
 
 
 <!--div class="container mt-5"-->
-<form action="" method="GET" style=" margin-left: 20px;">
+<form id="myForm1" action="" method="GET" style=" margin-left: 20px;">
     Regnskapsår:
     <?php
     // $query = 'select  * from #__regn_trans;';
@@ -311,77 +506,73 @@ if (isset($_GET['valgt_ar'])) {
 
 
 
-<style>
-.dropdown {
-    position: relative;
-    display: inline-block;
-    width: 250px;
-}
-
-.dropdown-button {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    cursor: pointer;
-    background: white;
-    text-align: left;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    width: 100%;
-    border: 1px solid #ccc;
-    background: white;
-    max-height: 200px;
-    overflow-y: auto;
-    z-index: 1000;
-}
-
-.dropdown-content label {
-    display: block;
-    padding: 5px 10px;
-    cursor: pointer;
-}
-
-.dropdown-content label:hover {
-    background: #f0f0f0;
-}
-</style>
 
 
 
+    <div class="dropdown">
+        <button type="button" onclick="toggleDropdown10()">
+            <?php
 
-<div class="dropdown">
-    <div class="dropdown-button" onclick="toggleDropdown()">
-        Select options ▼
+            if (isset($_GET['items'])) {
+                $items = $_GET['items'];
+                if (in_array(1, $items))
+                    echo "HistSjekk ";
+                if (in_array(2, $items))
+                    echo "Valuta ";
+                if (in_array(3, $items))
+                    echo "Avgifter ";
+                if (in_array(4, $items))
+                    echo "Prosjekt ";
+                if (in_array(5, $items))
+                    echo "Avd ";
+                if (in_array(6, $items))
+                    echo "Rediger ";
+            } else
+                echo 'Velg funksjoner';
+            ?>
+        </button>
+
+        <div id="checkboxes" class="dropdown-content">
+            <label>
+                <input type="checkbox" name="items[]" value="1"
+                    <?php if (in_array(1, $items)) echo 'checked'; ?>>
+                Sjekke postering i historikk
+            </label>
+
+            <label>
+                <input type="checkbox" name="items[]" value="2"
+                    <?php if (in_array(2, $items)) echo 'checked'; ?>>
+
+                Valutakonvertering
+            </label>
+
+            <label>
+                <input type="checkbox" name="items[]" value="3"
+                    <?php if (in_array(3, $items)) echo 'checked'; ?>>
+                Avgiftsoppgjør
+            </label>
+            <label>
+                <input type="checkbox" name="items[]" value="3"
+                    <?php if (in_array(4, $items)) echo 'checked'; ?>>
+                Avdeling, Konsern
+            </label>
+
+            <label>
+                <input type="checkbox" name="items[]" value="4"
+                    <?php if (in_array(5, $items)) echo 'checked'; ?>>
+                Prosjekt, Kostnadsbærer, Ressurs, Aktivitet
+            </label>
+            <label>
+                <input type="checkbox" name="items[]" value="4"
+                    <?php if (in_array(6, $items)) echo 'checked'; ?>>
+                Redigere, endre verdier (loggføres)
+            </label>
+        </div>
     </div>
 
-    <div class="dropdown-content" id="myDropdown">
-        <label><input type="checkbox" value="Apple"> Updatere poster</label>
-        <label><input type="checkbox" value="Banana"> Valuta</label>
-        <label><input type="checkbox" value="Orange"> Prosjekt</label>
-        <label><input type="checkbox" value="Pear"> Avdeling</label>
-        <label><input type="checkbox" value="Mango"> Konsern</label>
-    </div>
-</div>
-
-<script>
-function toggleDropdown() {
-    const menu = document.getElementById("myDropdown");
-    menu.style.display = (menu.style.display === "block") ? "none" : "block";
-}
-
-// Close when clicking outside
-window.onclick = function(event) {
-    if (!event.target.closest(".dropdown")) {
-        document.getElementById("myDropdown").style.display = "none";
-    }
-};
-</script>
 
 
-<!-- 
+    <!-- 
     Modus: <select id="modus" Name="modus" Size="Number_of_options" onchange="f_modus()" value="<?php echo $modus ?>">
         <option value="standard" <?php if ($modus == 'standard')
                                         echo ' selected>Standard';
@@ -425,136 +616,137 @@ window.onclick = function(event) {
 
     //echo 'ref: '.$ref.' bilagsnr  '.$bilag.'<br>';
     $messages = $transer;
-
+    $height = 500;
     // if (isset($_GET["valuta"]))
     //     echo 'get:' . ($_GET["valuta"] == "NOK") . '<br>';
-    $msg = '
-<form action="" method="get" name="reg">
-    <table id="my-table-id" style=" margin-left: 10px;" id="e" border="0"  cellspacing="1" cellpadding="1">
-        <tr>
-        <th scope="col" width="10"  height="48">
-                Nr
-            </th>       <th scope="col" width="20"  height="48">
-                Ref
-            </th>
-            <th scope="col" width="50"  height="48" class="text-center">
-                Bilagnr
-            </th>
-        <th   scope="col" width="70" >
-                Skannet
-            </th>           <th scope="col" width="10"  height="48" class="text-center">
-            Art
-        </th>
-        <th scope="col" width="100"  height="48" class="text-center">
-        Dato
-    </th>
-    <th scope="col" width="50">
-                Debet
-            </th>
-            <th scope="col" width="50">
-             Kredit
-            </th>';
-
-    if ($modus == 'valuta')
-        $msg = $msg . ' <th class="text-center" scope="col" width="200">
-                Valuta
-            </th>';
-    $msg = $msg . ' <th class="text-center" scope="col" width="50">
-            Beløp
-        </th>
-        <th   scope="col" width="200" >
-                Tekst
-            </th>
-
-            <th scope="col">&nbsp;</th>
-        </tr>';
-
-    $debetsum = 0;
-    $kreditsum = 0;
-    $buntsum = 0;
-    $nr = 0;
-
-    /* Her behandles hver post i transaksjopnsregisteret,kalt $message */
-
-    if ($messages) {
-        foreach ($messages as $message) {
-            $sistepost = $model->sistepost();
-            $nr++;
-            if ($nr == 30)
-                break;
-
-            //        echo $message->belop.'<br>';
-            $buntsum = $buntsum + $message->belop;
-            if ($message->debet > 0)
-                $debetsum = $debetsum + $message->belop;
-            if ($message->kredit > 0)
-                $kreditsum = $kreditsum + $message->belop;
-            $message->Dato = date("d.m.Y", strtotime($message->Dato));
-            // echo 'dato2: ' . $message->Dato . '<br>';
-            $k = strpos($message->kontoinfo, ' ');
-            $debet = "2" . $message->Ref;
-            $msg = $msg . '<tr>'
-                . '<td style="text-align:right;width:20px;  padding-right: 10px;">' . $nr1++ . "</td>"
-                . '<td style="text-align:right; width:50px; id=$message->Ref" onclick="f_ref(' . $message->Ref . ')"   >' . $message->Ref . "</td>"
-                . '<td  style="text-align:right;"> ' . $message->bilag . "</td>"
-                . '<td  style="text-align:right;width:10px;"> ' . $message->Skannet . "</td>"
-                . '<td  style="text-align:right;"> <input type="text" id="bilagsart' . $message->Ref . '"  onclick="btn(' . $message->Ref . ')"  onchange="updatefield(' . $message->Ref . ')" style=" width:30px; border-width:0px; direction: rtl;" value="' . $message->Bilagsart . '"></td>'
-                . '<td  style="text-align:right;"> <input type="text" id="dato' . $message->Ref . '"  onclick="btn(' . $message->Ref . ')"  onchange="updatefield(' . $message->Ref . ')" style=" width:115px; border-width:0px; direction: rtl;"  value="' . $message->Dato . '"></td>'
-                . '<td  style="text-align:right;"> <input type="text" id="debet' . $message->Ref . '"   onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:50px; border-width:0px; direction: rtl;"   value="' . $message->debet . '"></td>'
-                . '<td  style="text-align:right;"> <input type="text" id="kredit' . $message->Ref . '"  onclick="btn(' . $message->Ref . ')"  onchange="updatefield(' . $message->Ref . ')" style=" width:50px; border-width:0px; direction: rtl;"  value="' . $message->kredit . '"></td>';
-
-            if ($modus == 'valuta') {
-                if ($message->currency_amount == 0)
-                    $msg = $msg . '<td></td>';
-                else
-                    $msg = $msg . '<td  width="200"; style="text-align:right; "> ' . number_format($message->currency_amount, 2, ',', '.') . ' ' . $message->currency . "</td>";
-            }
-            //           $msg = $msg .'<td  width="100"; style="text-align:right; "> ' . formatcurrency($message->currency_amount,"INR").' '.$message->currency. "</td>";
-
-            $msg = $msg
-                //               . '<td  > <input type="text" id="belop' . $message->Ref . '"   style=" width:100px; border-width:0px; align:right" onclick="btn(' . $message->Ref . ')"  onchange="updatefield(' . $message->Ref . ')"  value="' . formatcurrency($message->belop, "NOK")  . '"></td>'
-                //             . '<td  > <input type="text" id="belop' . $message->Ref . '"   style=" width:100px; border-width:0px; align:right"  onclick="btn(' . $message->Ref . ')"  onchange="updatefield(' . $message->Ref . ')"  value="' . formatcurrency($message->belop, "NOK")  . '"></td>'
-                . '<td  > <input type="text" id="belop' . $message->Ref . '"   style=" width:120px; text-align:right; border-width:0px; " onclick="btn(' . $message->Ref . ')"   onchange="updatefield(' . $message->Ref . ')"  value="' . formatcurrency($message->belop, "NOK") . '"></td>'
-                . '<td  > <input type="text" id="tekst' . $message->Ref . '"  style="width:200px;padding-left: 10px; border-width:0px;" onclick="btn(' . $message->Ref . ')"  onclick="btn(' . $message->Ref . ')"  onchange="updatefield(' . $message->Ref . ')"  value="' . $message->tekst . '"></td>'
-                . '<td  > <input type="button" style="display:none;" id="button' . $message->Ref . '"  onclick="btn1(' . $message->Ref . ')"  value="X"></button></td>'
-                . '<td  > <input type="text" id="kontoinfo' . $message->Ref . '"  style="width:100px;padding-left: 10px; border-width:0px;" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')"  value="' . substr($message->kontoinfo, 0, $k) . '"></td>'
-                . '<td  > <input type="text" id="reskontro' . $message->Ref . '"  style="width:500px;padding-left: 10px; border-width:0px;" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')"  value="' . $message->reskontro . '"></td>'
-                . "</tr>";
-        }
-    }
-
-    //  border: 1px solid black;
-
     ?>
+    <form id="myForm" action="" method="GET" name="reg">
+        <!-- <div class="outer-wrappperr"> -->
+        <div class="table-wrapper" id="tableWrapper">
+            <table class="content-table">
+
+                <thead>
+                    <tr>
+                        <th scope="col" width="10" height="48">
+                            Nr
+                        </th>
+                        <th scope="col" width="20" height="48">
+                            Ref
+                        </th>
+                        <th scope="col" width="50" height="48" class="text-center">
+                            Bilagnr
+                        </th>
+                        <th scope="col" width="70">
+                            Skannet
+                        </th>
+                        <th scope="col" width="10" height="48" class="text-center">
+                            Art
+                        </th>
+                        <th scope="col" width="100" height="48" class="text-center">
+                            Dato
+                        </th>
+                        <th scope="col" width="50">
+                            Debet
+                        </th>
+                        <th scope="col" width="50">
+                            Kredit
+                        </th>
+                        <?php
+                        if ($modus == 'valuta')
+                            echo ' <th class="text-center" scope="col" width="200">
+                            Valuta
+                        </th>';
+                        ?>
+                        <th class="text-center" scope="col" width="50">
+                            Beløp
+                        </th>
+                        <th scope="col" width="200">
+                            Tekst
+                        </th>
+                        <th scope="col" width="200">
+                            Kontoinfo
+                        </th>
+
+                        <th scope="col">&nbsp;</th>
+                    </tr>
+                    </thread>
+                <tbody></tbody>
+                <?php
+                $debetsum = 0;
+                $kreditsum = 0;
+                $buntsum = 0;
+                $nr = 0;
+
+                /* Her behandles hver post i transaksjopnsregisteret,kalt $message */
+
+                if ($messages) {
+                    foreach ($messages as $message) {
+                        // $sistepost = $model->sistepost();
+                        // $nr++;
+                        // if ($nr == 30)
+                        // break;
+
+                        // echo $message->belop.'<br>';
+                        $buntsum = $buntsum + $message->belop;
+                        if ($message->debet > 0)
+                            $debetsum = $debetsum + $message->belop;
+                        if ($message->kredit > 0)
+                            $kreditsum = $kreditsum + $message->belop;
+                        $message->Dato = date("d.m.Y", strtotime($message->Dato));
+                        // echo 'dato2: ' . $message->Dato . '<br>';
+                        $k = strpos($message->kontoinfo, ' ');
+                        $debet = "2" . $message->Ref;
+                        echo '<tr>'
+                            . '<td style="text-align:right;width:20px;  padding-right: 10px;">' . $nr1++ . "</td>"
+                            . '<td style="text-align:right; width:50px; id=$message->Ref" onclick="f_ref(' . $message->Ref . ')">' . $message->Ref . "</td>"
+                            . '<td style="text-align:right;"> ' . $message->bilag . "</td>"
+                            . '<td style="text-align:right;width:10px;"> ' . $message->Skannet . "</td>"
+                            . '<td style="text-align:right;"> <input type="text" id="bilagsart' . $message->Ref . '" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:30px; border-width:0px; direction: rtl;" value="' . $message->Bilagsart . '"></td>'
+                            . '<td style="text-align:right;"> <input type="text" id="dato' . $message->Ref . '" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:115px; border-width:0px; direction: rtl;" value="' . $message->Dato . '"></td>'
+                            . '<td style="text-align:right;"> <input type="text" id="debet' . $message->Ref . '" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:50px; border-width:0px; direction: rtl;" value="' . $message->debet . '"></td>'
+                            . '<td style="text-align:right;"> <input type="text" id="kredit' . $message->Ref . '" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:50px; border-width:0px; direction: rtl;" value="' . $message->kredit . '"></td>';
+
+                        if ($modus == 'valuta') {
+                            if ($message->currency_amount == 0)
+                                echo '<td></td>';
+                            else
+                                echo '<td width="200" ; style="text-align:right; "> ' . number_format($message->currency_amount, 2, ',', '.') . ' ' . $message->currency . "</td>";
+                        };
+                        // echo '<td width="100" ; style="text-align:right; "> ' . formatcurrency($message->currency_amount,"INR").' '.$message->currency. "</td>";
+
+                        echo '<td><input type="text" id="belop' . $message->Ref . '" value="' . formatcurrency($message->belop, "NOK")  . '" style="width:100px; text-align:right;"></td>';
+                        echo '<td><input type="text" id="tekst' . $message->Ref . '" value="' . $message->tekst . '" style="width:200px;"></td>';
+                        echo '<td><input type="text" id="kontoinfo' . $message->Ref . '" value="' . $message->kontoinfo . '" style="width:200px;"></td>';
+
+                        //     // . '<td> <input type="text" id="belop' . $message->Ref . '" style=" width:100px; border-width:0px; align:right" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" value="' . formatcurrency($message->belop, " NOK") . '"></td>'
+                        //     // . '<td  > <input type="text" id="belop' . $message->Ref . '" style=" width:100px; border-width:0px; align:right" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" value="' . formatcurrency($message->belop, "NOK") . '"></td>'
+                        //     '<td> <input type="text" id="belop' . $message->Ref . '" style=" width:120px; text-align:right; border-width:0px; " onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" value="' . formatcurrency($message->belop, " NOK") . '"></td>'
+                        //     . '<td  > <input type="text" id="tekst' . $message->Ref . '" style="padding-left: 10px; border-width:0px;" onclick="btn(' . $message->Ref . ')" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" value="' . $message->tekst . '"></td>';
+                        echo  '<td> <input type="button" style="display:none;" id="button' . $message->Ref . '" onclick="btn1(' . $message->Ref . ')" value="X"></button></td>';
+                        //         // . '<td> <input type="text" id="kontoinfo' . $message->Ref . '" style="width:100px;padding-left: 10px; border-width:0px;" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" value="' . substr($message->kontoinfo, 0, $k) . '"></td>'
+                        //      '<td> <input type="text" id="kontoinfo' . $message->Ref . '" style="width:100px;padding-left: 10px; border-width:0px;" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" value="' . $message->kontoinfo . '"></td>'
+                        //         // . '<td> <input type="text" id="reskontro' . $message->Ref . '" style="width:500px;padding-left: 10px; border-width:0px;" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" value="' . $message->reskontro . '"></td>'
+                        echo   "</tr>";
+                    }
+                }
+
+                // border: 1px solid black;
+
+                ?>
 
 
 
-    <?php
-    // Call a JS function "from" php
 
-    if ($debetsum - $kreditsum <> 0) {   // This if() is to point out that you might
-        // want to call JSFunction conditionally
-        // An echo like this is how you implant the 'call' in a way
-        // that it will be invoked in the client.
-        echo '<script type="text/javascript">
-    f_hent_siste_trans1(' . $debetsum - $kreditsum . ');
-    </script>';
-    }
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- </div> -->
+    </form>
 
-
-
-    echo $msg;
-
-    $msg = $msg . '</tr></table></form>';
-    // onkeydown="finn_kto"
-    //$boxsize=$_REQUEST["hiddencontainer"];             onsubmit="neste(3)"    onsubmit="neste(4)"   onkeydown="finn_kkto()"" onclick="finn_kto()"
-    //echo $boxsize;
-
-    // $sistepost = 'test';
-    //if (!is_null($mes)){
-    ?>
     <form method="get" action="<?php echo $_SERVER['PHP_SELF']; ?>">
         <!--table style=" margin-left: 20px;"  -->
+
         <table style=" margin-left: 5px;" id="e" border="0" cellspacing="1" cellpadding="1">
             <td align="right" style="text-align:right;width:10px; border-width:0px;  padding-right: 10px;">
                 <?php echo $nr1 ?>
@@ -573,7 +765,7 @@ window.onclick = function(event) {
             </td>
             <!--td><input type="text" id=1 style=" width:30px;" onkeydown="fart()"   > </td-->
 
-            <td><input class="fff" type="text" id=1 style=" width:30px;"  onkeydown="list_art(1)" onclick="list_art(2)">
+            <td><input class="fff" type="text" id=1 style=" width:30px;" onkeydown="list_art(1)" onclick="list_art(2)">
             </td>
             <!--td><input type="text" id=1 style=" width:30px;" onkeydown="finn_kto()"   > </td-->
             <td><input class="fff" type="text" placeholder="DD.MM.YYYY" name="Dato" id=2 style="width:115px;"
@@ -658,7 +850,6 @@ window.onclick = function(event) {
             </tr>
         </table>
     </form>
-
 
     <table class="table1" cellspacing="0" style=" margin-left: 20px;" cellpadding="0" border="3">
         <tr>
@@ -862,38 +1053,63 @@ echo '<br><br>'.$hh;;
         //     list_art1(0);
         // }
 
-        
+        const wrapper = document.getElementById('tableWrapper');
+        wrapper.scrollTop = wrapper.scrollHeight; // jump to the bottom
 
-function toggleDropdown() {
-    console.log("toggleDropdown");
-    document.getElementById("dropdownList").classList.toggle("show");
-}
+        function toggleDropdown1() {
+            console.log("toggleDropdown");
+            document.getElementById("dropdownList").classList.toggle("show");
+        }
 
-document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
-    cb.addEventListener('change', updateSelected);
-});
+        function toggleDropdown10() {
+            const dropdown = document.getElementById("checkboxes");
+            console.log("toggleDropdown", dropdown);
+            dropdown.style.display =
+                dropdown.style.display === "block" ? "none" : "block";
+            console.log(dropdown.style.display)
+            if (dropdown.style.display === "none") {
+                document.getElementById("myForm1").submit();
+            }
+        }
 
-function updateSelected() {
-    const selected = [];
-    document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
-        .forEach(cb => selected.push(cb.value));
-
-    document.getElementById("selectedItems").textContent =
-        selected.join(", ");
-
-    document.querySelector(".dropdown-button").textContent =
-        selected.length ? selected.join(", ") : "Select items";
-}
-
-// Close dropdown when clicking outside
-window.onclick = function(event) {
-    if (!event.target.matches('.dropdown-button')) {
-        document.querySelectorAll(".dropdown-content").forEach(dd => {
-            dd.classList.remove("show");
+        document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
+            cb.addEventListener('change', updateSelected);
         });
-    }
-}
 
+        function updateSelected() {
+            const selected = [];
+            document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
+                .forEach(cb => selected.push(cb.value));
+
+            document.getElementById("selectedItems").textContent =
+                selected.join(", ");
+
+            document.querySelector(".dropdown-button").textContent =
+                selected.length ? selected.join(", ") : "Select items";
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropdown-button')) {
+                document.querySelectorAll(".dropdown-content").forEach(dd => {
+                    dd.classList.remove("show");
+                });
+            }
+        }
+
+
+
+        function toggleDropdown2() {
+            const menu = document.getElementById("myDropdown");
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        }
+
+        // Close when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.closest(".dropdown")) {
+                document.getElementById("myDropdown").style.display = "none";
+            }
+        };
     </script>
 
     <script>

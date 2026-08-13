@@ -312,7 +312,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         $query = $db->getQuery(true);
         $query = 'select * from ' . $database . 'qo7sn_regn_trans order by Ref;';
         $db->setQuery((string) $query);
-        $db->setQuery((string) $query);
+  
         try {
             return $db->loadObjectlist(); // Returns 
         } catch (RuntimeException $e) {
