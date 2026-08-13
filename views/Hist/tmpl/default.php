@@ -1,26 +1,85 @@
 <head>
     <style>
-        body {
-            background-color: lightblue;
+        .valg {
+            background-color: rgb(241, 237, 231);
+            border: 1px solid green;
+            /*  padding: 20px;*/
+            padding: 20px 20px 20px 20px;
         }
+
+        .thh {
+            padding: 5px;
+
+        }
+
 
 
         .dropdown {
             position: relative;
             display: inline-block;
-            width: 250px;
-        }
-
-        .dropdown-button {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            cursor: pointer;
-            background: white;
-            text-align: left;
         }
 
         .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #999;
+            padding: 5px;
+            z-index: 1000;
+        }
+
+        .dropdown-content label {
+            display: block;
+            padding: 5px;
+            white-space: nowrap;
+        }
+
+        .dropdown-content label:hover {
+            background: #eee;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .dropdown1 {
+            position: relative;
+            display: inline-block;
+            width: 250px;
+            background-color: rgb(241, 237, 231);
+            border: 0.5px solid #a2a3bd73;
+        }
+
+        .dropdown1 button {
+            /*  width: 100%; */
+            padding: 10px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            /*display: ;  background-color: rgb(76, 29, 138);
+            text-align: left;*/
+        }
+
+        .dropdown1-content {
             display: none;
             position: absolute;
             background: white;
@@ -29,15 +88,18 @@
             max-height: 200px;
             overflow-y: auto;
             z-index: 1;
+            background-color: rgb(241, 237, 231);
         }
 
-        .dropdown-content label {
+        .dropdown1-content label {
             display: block;
             padding: 8px;
             cursor: pointer;
+            background-color: rgb(5, 3, 1);
+
         }
 
-        .dropdown-content label:hover {
+        .dropdown-content1 label:hover {
             background: #f1f1f1;
         }
 
@@ -53,7 +115,11 @@
     </h1>
 
     <?php
-
+    function konverterDato($dato)
+    {
+        $date = new DateTime($dato);
+        return $date->format('d.m.Y');
+    }
     /******************
      * 
      * todo:
@@ -113,7 +179,7 @@
     $wa->useScript('jquery');
     $wa->registerAndUseStyle(
         'com_regn.style',
-        'components/com_regn/css/hist.css'
+        'components/com_regn/css/felles.css'
     );
     $wa->registerAndUseScript(
         'com_regn.script',
@@ -208,7 +274,7 @@
 
     // }
 
-
+    $items = [];
     if (isset($_POST["csvfil"])) {
         echo 'csvfile<br>';
         $data = $model->getsaldodata();
@@ -251,7 +317,12 @@
     }
     $nr5 = 1;
 
+
     if (isset($_GET["valg_ar"])) {
+
+
+
+        $items = $_GET['items'];
 
         if ($_GET['valg_ar'])
             $regnskapsar = $_GET['valg_ar'];
@@ -280,7 +351,8 @@
         $firma->konfig = json_encode($konfig);
 
         $model->oppdater_firma($firma);
-        $bnt = $_GET["bnt10"];
+        if (isset($_GET["bnt10"])) $bnt = $_GET["bnt10"];
+        else $bnt = 10;
         $session->set('bnt', $bnt);
     }
 
@@ -326,69 +398,72 @@
 
 
 
-    <form id="myForm" name="myForm" action="" method="GET" style="width:100%;">
-        <table>
-            <div class="rr">
-                Regnskapsår:
-                <select id="id_valg_ar" Name="valg_ar" onchange="f_sort()">
-                    <?php
-                    foreach ($regnskapsarliste as $regnskapsar1) {
-                        // echo $regnskapsar1 . '<br>';
-                        if ($regnskapsar1 == $regnskapsar)
-                            echo '<option value=' . $regnskapsar1 . ' selected>' . $regnskapsar1 . '</option>';
-                        else
-                            echo '<option value=' . $regnskapsar1 . '>' . $regnskapsar1 . '</option>';
-                    }
-
-                    // while ($nr < count($regnskapsarliste)): {
-                    //         echo $regnskapsarliste[$nr++]["regnskapsar"] . '<br>';
-                    //         if ($regnskapsarliste[$nr]["regnskapsar"] == $regnskapsar)
-                    //             echo '<option value=' . $regnskapsarliste[$nr]["regnskapsar"] . ' selected>' . $regnskapsarliste[$nr++]["regnskapsar"] . '</option>';
-                    //         else
-                    //             echo '<option value=' . $regnskapsarliste[$nr]["regnskapsar"] . '>' . $regnskapsarliste[$nr++]["regnskapsar"] . '</option>';
-                    //     }
-                    // endwhile;
-
-                    ?>
-                </select>
-
-                &nbsp;Periode: <select class="rr" id="id_periode" Name="periodenavn" Size="Number_of_options" onchange="f_sort()">
-                    <?php
-
-                    $nr = 0;
-                    while ($nr < count($perioder)): {
-                            //echo $mes[$nr++].'<br>';
-                            //  if ($perioder[$nr]->Periodenavn != "Alle perioder")
-                            if ($perioder[$nr]->Periodenavn == $periode)
-                                echo '<option value=' . $perioder[$nr]->Periodenavn . ' selected>' . $perioder[$nr]->Periodenavn . '</option>';
+    <form id="myForm" name="myForm" action="" method="GET">
+        <table class="setting">
+            <tr>
+                <td colspan="7">
+                    Regnskapsår:
+                    <select id="id_valg_ar" Name="valg_ar" onchange="f_sort()">
+                        <?php
+                        foreach ($regnskapsarliste as $regnskapsar1) {
+                            // echo $regnskapsar1 . '<br>';
+                            if ($regnskapsar1 == $regnskapsar)
+                                echo '<option value=' . $regnskapsar1 . ' selected>' . $regnskapsar1 . '</option>';
                             else
-                                echo '<option value=' . $perioder[$nr]->Periodenavn . '>' . $perioder[$nr]->Periodenavn . '</option>';
-                            $nr++;
+                                echo '<option value=' . $regnskapsar1 . '>' . $regnskapsar1 . '</option>';
                         }
-                    endwhile;
-                    //   $avvik = "budsjett";
-                    ?> </select>
 
-                <label for="sort">Sortert etter:</label>
-                <select id="sort" name="sort" id="sort" onchange="f_sort()" value="<?php echo $sort ?>">
+                        // while ($nr < count($regnskapsarliste)): {
+                        //         echo $regnskapsarliste[$nr++]["regnskapsar"] . '<br>';
+                        //         if ($regnskapsarliste[$nr]["regnskapsar"] == $regnskapsar)
+                        //             echo '<option value=' . $regnskapsarliste[$nr]["regnskapsar"] . ' selected>' . $regnskapsarliste[$nr++]["regnskapsar"] . '</option>';
+                        //         else
+                        //             echo '<option value=' . $regnskapsarliste[$nr]["regnskapsar"] . '>' . $regnskapsarliste[$nr++]["regnskapsar"] . '</option>';
+                        //     }
+                        // endwhile;
 
-                    <option value="dato" <?php if ($sort == "dato")
-                                                echo 'selected'; ?>>Dato</option>
-                    <option value="bilag" <?php if ($sort == "bilag")
-                                                echo 'selected'; ?>>Bilag</option>
-                    <option value="belop" <?php if ($sort == "belop")
-                                                echo 'selected'; ?>>Beløp</option>
+                        ?>
+                    </select>
 
-                </select>
+                    &nbsp;Periode: <select class="rr" id="id_periode" Name="periodenavn" Size="Number_of_options" onchange="f_sort()">
+                        <?php
 
-                <label for="desc">Sortert etter:</label>
-                <select id="desc" name="desc" id="desc" onchange="f_sort()" value="<?php echo $desc ?>">
-                    <option value="incr" <?php if ($desc == "incr")
-                                                echo 'selected'; ?>>Økende</option>
-                    <option value="desc" <?php if ($desc == "desc")
-                                                echo 'selected'; ?>>Minkende</option>
-                </select>
-                <!-- 
+                        $nr = 0;
+                        while ($nr < count($perioder)): {
+                                //echo $mes[$nr++].'<br>';
+                                //  if ($perioder[$nr]->Periodenavn != "Alle perioder")
+                                if ($perioder[$nr]->Periodenavn == $periode)
+                                    echo '<option value=' . $perioder[$nr]->Periodenavn . ' selected>' . $perioder[$nr]->Periodenavn . '</option>';
+                                else
+                                    echo '<option value=' . $perioder[$nr]->Periodenavn . '>' . $perioder[$nr]->Periodenavn . '</option>';
+                                $nr++;
+                            }
+                        endwhile;
+                        //   $avvik = "budsjett";
+                        ?> </select>
+
+                    <label for="sort">Sortert etter:</label>
+                    <select id="sort" class="rr" name="sort" id="sort" onchange="f_sort()" value="<?php echo $sort ?>">
+
+                        <option value="dato" <?php if ($sort == "dato")
+                                                    echo 'selected'; ?>>Dato</option>
+                        <option value="bilag" <?php if ($sort == "bilag")
+                                                    echo 'selected'; ?>>Bilag</option>
+                        <option value="belop" <?php if ($sort == "belop")
+                                                    echo 'selected'; ?>>Beløp</option>
+
+                    </select>
+
+
+                    <select id="desc" class="rr" name="desc" id="desc" onchange="f_sort()" value="<?php echo $desc ?>">
+                        <option value="incr" <?php if ($desc == "incr")
+                                                    echo 'selected'; ?>>Økende</option>
+                        <option value="desc" <?php if ($desc == "desc")
+                                                    echo 'selected'; ?>>Minkende</option>
+                    </select>
+
+
+                    <!-- 
             <label for="desc">Vise Saldo:</label>
             <select id="desc" name="saldovisning" id="saldo" onchange="f_sort()" value="<?php echo $saldovisning ?>">
                 <option value="ja" <?php if ($saldovisning == "ja")
@@ -397,143 +472,173 @@
                                         echo 'selected'; ?>>Nei</option>
             </select> -->
 
-                <div class="dropdown">
-                    <button class="dropdown-button" onclick="toggleDropdown()">
-                        Funksjoner:
-                    </button>
 
-                    <div class="dropdown-content" id="dropdownList">
-                        <label><input type="checkbox" value="Apple"> Inkl saldo</label>
-                        <label><input type="checkbox" value="Orange"> Prosjekt</label>
-                        <label><input type="checkbox" value="Pear"> Avdeling</label>
-                        <label><input type="checkbox" value="Grapes"> Konsern</label>
+
+
+
+
+
+
+
+
+
+                    <label for="filter">Filter:</label>
+                    <input type="text" name="filter" id="filter" value="<?php echo $filter ?>" onchange="f_sort()">
+                    <br>Funksjoner:
+                    <div class="dropdown">
+                        <button type="button" onclick="toggleDropdown()">
+                            <?php
+
+                            if (isset($_GET['items'])) {
+                                $selectedItems = $_GET['items'];
+                                if (in_array(1, $items))
+                                    echo "Inkluder inngående balanse,";
+
+                                if (in_array(2, $items))
+                                    echo "Inkluder buntnr,";
+
+                                if (in_array(3, $items))
+                                    echo "Item 3";
+                            } else
+                                echo 'Velg funksjoner';
+                            ?>
+                        </button>
+
+                        <div id="checkboxes" class="dropdown-content">
+                            <label>
+                                <input type="checkbox" name="items[]" value="1"
+                                    <?php if (in_array(1, $items)) echo 'checked'; ?>>
+                                Inkluder inngående balanse
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="items[]" value="2"
+                                    <?php if (in_array(2, $items)) echo 'checked'; ?>>
+
+                                Inkluder buntnr
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="items[]" value="3"
+                                    <?php if (in_array(3, $items)) echo 'checked'; ?>>
+                                Item 3
+                            </label>
+                        </div>
                     </div>
-                </div>
 
 
+                    &nbsp;Ant: <labek cloass="rr"><?php echo $antall ?></labek>&nbsp;
 
 
+                    <label for="name">Antall pr side:</label>
+                    <input type="text" class="rr" style="width: 50px;" value="<?php echo $count ?>" id="count" name="count" onchange="f_sort()">
 
-
-
-
-
-
-
-
-                <label for="filter">Filter:</label>
-                <input type="text" style=" border-width:1px; text-align: left;   background-color: rgb(241, 237, 231);" name="filter" id="filter" value="<?php echo $filter ?>" onchange="f_sort()">
-                <br>
-                <label class="rr" for="name">Antall:</label>
-                <input class="rr" style="width: 50px;" value="<?php echo $count ?>" type="text" id="count" name="count" onchange="f_sort()">
-
-                <button class="ttd" type="button" onclick="btn(1)" id="b1">|< </button>&nbsp;
-                        <button class="ttd" type="button" onclick="btn(2)" id="b2">
-                            << </button>&nbsp;
-                                <button class="ttd" type="button" onclick="btn(3)" id="b3">>></button>&nbsp;
-                                <button class="ttd" type="button" onclick="btn(4)" id="b4">>|</button>&nbsp;
-                                &nbsp;Ant: <?php echo $antall ?>&nbsp;Bunt:
-                                <input class="rr" type="text" name="bnt10" style=" width:40px;" id="bnt10" onchange="bntch()" value="<?php echo $bnt ?>" />
-                                <?php if ($antall > 0 && $count > 0) { ?>
-                                    <button class="ttd" type="button" onclick="btn(5)" id="b5">-</button>&nbsp;
-                                    &nbsp;Bunter: <?php echo intdiv($antall, $count); ?>
-                                    &nbsp;Rest:<?php echo $antall % $count;
-                                            } ?>
-
-                                    <label for="bunt">Velg bunt:</label>
-                                    <select id="bunt1" name="bunt1" onchange="f_sort()">
-                                        <option>Alle</option>
-                                        <?php
-                                        // for ($i = 0; $i < count($bunter); $i++) {
-                                        foreach ($bunter as $bunt) {
-                                            if ($bunt1 == $bunt->Buntnr)
-                                                echo '<option value=' . $bunt->Buntnr  . ' selected>' . $bunt->Buntnr . '</option>';
-                                            else
-                                                echo '<option value=' . $bunt->Buntnr . '>' . $bunt->Buntnr . ' | ' . $bunt->Dato . '|' . $bunt->cnt . '</option>';
-                                        }
-                                        ?>
-                                    </select>
-                                    <input type="checkbox" name="datovalg" id="datovalg" value="datovalg" onclick="f_datovalg()" <?php if ($datovalg == "ja") echo "checked";
-                                                                                                                                    else echo "unchecked"; ?>> Velg dato
-                                    <label for="dato" hidden>Velg dato:</label>
-                                    <!-- <input type="date" name="dato" id="dato" value="<?php echo $regnskapsar . '-' . $model->periode($periode)["nr"] . '-01' ?>"  onchange="f_sort()"> -->
-                                    <input type="date" name="dato" id="dato" value="<?php echo $ddef ?>" onchange="f_sort()" hidden>
-            </div><br>
-        </table>
-        <table>
-
-
-
-            <tr>
-                <th style="width: 10px;">Nr</th>
-                <th style="width: 20px;">Ref</th>
-                <th style="width: 20px;">Art</th>
-                <th style="width: 20px;">Bilag</th>
-                <th style="width: 20px;">Dato</th>
-                <th style="width: 20px;">Debet</th>
-                <th style="width: 20px;">Kredit</th>
-                <th style="width: 20px;">Beløp</th>
-                <th style=" text-align: left;padding-left: 10px;">Tekst</th>
-                <th style=" text-align: left;padding-left: 10px;">Kontoinfo</th>
+                    <label for="bunt">Velg bunt:</label>
+                    <select id="bunt1" class="rr" class="rr" name="bunt1" onchange="f_sort()">
+                        <option>Alle</option>
+                        <?php
+                        // for ($i = 0; $i < count($bunter); $i++) {
+                        foreach ($bunter as $bunt) {
+                            if ($bunt1 == $bunt->Buntnr)
+                                echo '<option value=' . $bunt->Buntnr  . ' selected>' . $bunt->Buntnr . '</option>';
+                            else
+                                echo '<option value=' . $bunt->Buntnr . '>' . $bunt->Buntnr . ' | ' . $bunt->Dato . '|' . $bunt->cnt . '</option>';
+                        }
+                        ?>
+                    </select>
+                    <input type="checkbox" class="rr" name="datovalg" id="datovalg" value="datovalg" onclick="f_datovalg()" <?php if ($datovalg == "ja") echo "checked";
+                                                                                                                            else echo "unchecked"; ?>> Velg dato
+                    <label for="dato" hidden>Velg dato:</label>
+                    <!-- <input type="date" name="dato" id="dato" value="<?php echo $regnskapsar . '-' . $model->periode($periode)["nr"] . '-01' ?>"  onchange="f_sort()"> -->
+                    <input type="date" name="dato" class="rr" id="dato" value="<?php echo $ddef ?>" onchange="f_sort()" hidden>
+                    </div><br>
+                </td>
             </tr>
-
-            <?php
-            $nr1 = 0;
-            foreach ($histliste as $hist) {
-                $year = date("Y", strtotime($hist->Dato));
-                //      if ($year == $regnskapsar)
-                if ($nr1++ < $count)
-                    if (($hist->Bilag != 0) || (($hist->Bilag == 0) && ($saldovisning == "ja"))) {
-
-                        $date1  = new DateTime($hist->Dato);
-                        $date = $date1->format('d.m.Y');
-            ?>
-                    <tr>
-                        <td><?php echo $nr5++ ?></td>
-                        <td>
-                            <input type="text" size="3" value="<?php echo $hist->ref ?>"></input>
-                        </td>
-
-                        <td>
-                            <input style="width: 30px;" type="text" size="5"
-                                value="<?php echo $hist->bilagsart ?>" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>bilagsart"></input>
-                        </td>
-                        <td>
-                            <input type="text" size="5" style="border-width: 0px;" value="<?php echo $hist->Bilag ?>"></input>
-                        </td>
-                        <td>
-                            <input type="text" size="10" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>date" value="<?php echo $hist->Dato ?>"></input>
-                        </td>
-                        <td>
-                            <input type="text" size="8" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>debet" value="<?php echo $hist->debet ?>"></input>
-                        </td>
-                        <td>
-                            <input type="text" size="8" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>kredit" value="<?php echo $hist->kredit ?>"></input>
-                        </td>
-                        <td>
-                            <input type="text" size="12" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>belop"
-                                value="<?php echo number_format($hist->belop, 2, ',', '.'); ?>"></input>
-
-                        </td>
-                        <td>
-                            <input type="text" style=" text-align: left;  padding-left: 10px; width:250px"
-                                value="<?php echo $hist->Tekst ?>"></input>
-                        </td>
-                        <td>
-                            <input type="text" style=" text-align: left;  padding-left: 10px; width:250px"
-                                value="<?php echo $hist->kontoinfo ?>"></input>
-                        </td>
-                    </tr>
-            <?php
-                    }
-            }
-            ?>
         </table>
+        <div class="outer-wrappperr">
+            <div class="table-wrapper">
+                <table class="content-table">
+
+                    <thead>
+
+                        <tr>
+                            <th style="width: 30px;">Nr</th>
+                            <th style="width: 50px;">Ref</th>
+                            <th style="width: 20px;">Art</th>
+                            <th style="width: 20px;">Bilag</th>
+                            <th style="width: 200px;">Dato</th>
+                            <th style="width: 20px;">Debet</th>
+                            <th style="width: 20px;">Kredit</th>
+                            <th style="width: 200px;">Beløp</th>
+                            <th style=" text-align: left;padding-left: 10px;">Tekst</th>
+                            <th style=" text-align: left;padding-left: 10px;">Kontoinfo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $nr1 = 0;
+                        foreach ($histliste as $hist) {
+                            $year = date("Y", strtotime($hist->Dato));
+                            //      if ($year == $regnskapsar)
+                            // if ($nr1++ < $count)
+                            //     if (($hist->Bilag != 0) || (($hist->Bilag == 0) && ($saldovisning == "ja"))) 
+
+                            {
+
+                                $date1  = new DateTime($hist->Dato);
+                                $date = $date1->format('d.m.Y');
+                        ?>
+                                <tr>
+                                    <td><?php echo $nr5++ ?></td>
+                                    <td>
+                                        <input type="text" class="inp" style="width: 80px;text-align:right;" value="<?php echo $hist->ref ?>"></input>
+                                    </td>
+
+                                    <td>
+                                        <input style="width: 30px;" type="text" size="5" class="inp"
+                                            value="<?php echo $hist->bilagsart ?>" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>bilagsart"></input>
+                                    </td>
+                                    <td>
+                                        <input type="text" size="5" class="inp" value="<?php echo $hist->Bilag ?>"></input>
+                                    </td>
+                                    <td>
+                                        <input type="text" size="10" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>date" value="<?php echo $date  ?>"></input>
+                                    </td>
+                                    <td>
+                                        <input type="text" size="8" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>debet" value="<?php echo $hist->debet ?>"></input>
+                                    </td>
+                                    <td>
+                                        <input type="text" size="8" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>kredit" value="<?php echo $hist->kredit ?>"></input>
+                                    </td>
+                                    <td>
+                                        <input type="text" size="12" class="inp" style="text-align: right; padding-right: 10px;" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>belop"
+                                            value="<?php echo number_format($hist->belop, 2, ',', '.'); ?>"></input>
+
+                                    </td>
+                                    <td>
+                                        <input type="text" style=" text-align: left;  padding-left: 10px; width:150px" class="inp"
+                                            value="<?php echo $hist->Tekst ?>"></input>
+                                    </td>
+                                    <td>
+                                        <input type="text" style=" text-align: left;  padding-left: 10px; width: 300px;" class="inp"
+                                            value="<?php echo $hist->kontoinfo ?>"></input>
+                                    </td>
+                                </tr>
+                        <?php
+                            }
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </form>
 
 
 
     <?php
+
+
     function formatCurrency($amount, $currency = 'NOK', $locale = 'nb_NO')
     {
         $formatter = new NumberFormatter($locale, NumberFormatter::CURRENCY);
@@ -574,7 +679,7 @@
         }
 
 
-        function toggleDropdown() {
+        function toggleDropdown1() {
             document.getElementById("dropdownList").classList.toggle("show");
         }
 
@@ -601,5 +706,20 @@
                     dd.classList.remove("show");
                 });
             }
+        }
+
+
+
+
+
+        function toggleDropdown() {
+            const dropdown = document.getElementById("checkboxes");
+            console.log("toggleDropdown", dropdown);
+            dropdown.style.display =
+                dropdown.style.display === "block" ? "none" : "block";
+                console.log(dropdown.style.display)
+                if (dropdown.style.display === "none") {
+                    document.getElementById("myForm").submit();
+                }
         }
     </script>

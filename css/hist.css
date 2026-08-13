@@ -116,7 +116,7 @@ select {
 buttond {
     background-color: #2925a5ff;
     color: white;
-    padding: 7px 20px;
+
     border: none;
     border-radius: 5px;
     cursor: pointer;
