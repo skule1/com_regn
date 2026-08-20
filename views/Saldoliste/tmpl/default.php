@@ -215,8 +215,12 @@ $nf->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 0);
         /* Leser saldoliste og skriver ut rader i tabell 
         Dersom perioden ikke finnes, skrives en tom celle  */
 
+        $i = 0;
+        $sum = 0;
 
-        foreach ($saldoliste as $saldo) {
+        $startsaldo = $saldoliste[0];
+        $k = 0;
+        foreach ($saldoliste as $index => $saldo) {
           // if (
           //   (($fnkmode == "balanse") && ($saldo->resbal == "B"))
           //   || (($fnkmode == "resultat") && ($saldo->resbal == "R"))
@@ -232,10 +236,10 @@ $nf->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 0);
 
           //   if ($nylinje) {
           //     echo '</tr><tr><td style="width: 100px;  text-align: right;">' . $saldo->kto . '</td><td style="width: 300px; padding-left:10px;  text-align:left;">' . substr($saldo->navn, 0, 20) . ' <div class="resizer"></div></td>';
-          //     $nylinje = false;
+          //     $nylinje = false
           //   }
           //   while ($i <= $saldo->periode) {
-          //     if ($i == $saldo->periode) {
+          //     if ($i == $saldo->per iode) {
           //       if ($mode == "saldo") {
           //         $persum += $saldo->belop;
           //         echo '<td  align ="right" style=" padding-right: 10px;">' . number_format($persum, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td>';
@@ -247,33 +251,53 @@ $nf->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 0);
           //   }
           // }
 
+          if ($k >= count($saldoliste))
+            return;
+          $sum  = 0;
+          $startsaldo = $saldoliste[$k];
 
+          $valgte = [];
 
-          if ($saldo->kto != $forrigekto) {
-            $forrigekto = $saldo->kto;
-            $persum = 0;
-            $nylinje = true;
-            $i = 0;
-            echo '</tr><tr><td style="width: 100px; text-align: right;">' . $saldo->kto . '</td><td style="width: 300px; padding-left:10px;  text-align:left;">' . substr($saldo->navn, 0, 20) . ' <div class="resizer"></div></td>';
+          while ($saldoliste[$k]->kto == $startsaldo->kto) {
+            $sum = $sum + $saldoliste[$k]->belop;
+            $valgte[] = $saldoliste[$k++];
+            if ($k >= count($saldoliste))
+              return;
           }
-          while ($i <= 12) {
-            if (($i == $saldo->periode)) { // && ($saldo->belop!=0)) {
-              if ($saldo->periode == 0)
-                echo '<td  align ="right" >' . number_format($saldo->saldo, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td><td></td'
-              else
+
+
+
+
+
+
+
+
+          if ($sum != 0)
+          {
+
+            foreach ($valgte as $saldo) {
+              if ($saldo->kto != $forrigekto) {   // ny kto
+                $forrigekto = $saldo->kto;
+                // $persum = 0;
+                $nylinje = true;
+                $i = 0;
+                echo '</tr><tr><td style="width: 100px; text-align: right;">' . $saldo->kto . '</td><td style="width: 300px; padding-left:10px;  text-align:left;">' . substr($saldo->navn, 0, 20) . ' <div class="resizer"></div></td>';
+                if ($saldo->saldo == 0)
+                  echo '<td></td>';
+                else
+                  echo '<td  align ="right" >' . number_format($saldo->saldo, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td><td></td';
+
+              }
+
+
+              if ($saldo->belop != 0)
                 echo '<td  align ="right" >' . number_format($saldo->belop, 0, ',', '.') . '</td>'; //<td align ="right"> '.$message->periode.'</td><td></td';
-              $i++;
-              break;
-            } else if ($i < $saldo->periode)
-              echo '<td></td>';
-            $i++;
+              else
+                echo '<td></td>';
+            }
           }
         }
       }
-
-
-
-
 
       echo '</table></form>';
       ?>

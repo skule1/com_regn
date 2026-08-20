@@ -22,7 +22,7 @@
 }
 
 ,
-content-table thead th {
+.content-table thead th {
     padding: 7px 20px;
     margin: 7px 20px;
 
@@ -65,9 +65,9 @@ select {
     box-sizing: border-box;
 }
 
-form {
+.form {
     box-sizing: border-box;
-    width: 1000px;
+    width: 100%;
     /*  margin: 0px 0px 0px 50px;
     /* include padding in size  /
     transition: border-color 0.3s, box-shadow 0.3s;
@@ -83,7 +83,7 @@ select {
 
 
 
-buttond {
+.buttond {
     background-color: #2925a5ff;
     color: white;
 
@@ -92,7 +92,7 @@ buttond {
     cursor: pointer;
 }
 
-buttond,
+.buttond,
 .ttd {
     padding: 2px 2px;
     margin: 2px 2px;

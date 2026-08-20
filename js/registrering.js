@@ -280,15 +280,15 @@ async function finn_kto(i) { // list konti
         type: "POST",
         url: "index.php?option=com_regn&task=registrering.finn_kto",
         data: ({
-            kto: kto,
-            dato: dato
+            kto: '',
+            dato: ''
         }),
         cache: false,
         success: function (tekst) {
             //  if (cons) console.log('retur: |', tekst, '|');
             let gg =
                 '<table  style=" margin-left: 20px;" border="0" cellspacing="0" cellpadding="0"><tr><th style="text-align:right; width:150px; padding: 0px 10px 0px 0px;" >Debet</th><th style="text-align:left; width:100px; ">Navn</th></tr><tr>';
-            // if (cons) console.log(tekst);
+            if (cons) console.log(tekst);
             if (tekst) {
                 const obj2 = JSON.parse(tekst);
                 if (cons) console.log(obj2);
@@ -1461,7 +1461,7 @@ async function hent_kto(arg) {
                             '<td style="text-align:right;">' + nokpenger.format((obj2.budsjett_hittil) - (obj2.hittil)) + '</td></tr></table>';
 
                     gg += '</table>';
-          //          document.getElementById("db").innerHTML = gg;
+                    //          document.getElementById("db").innerHTML = gg;
                     document.getElementById(id_debet).value = obj2.kto;
                     // document.getElementById(id_kredit).focus();
                 }
@@ -1493,22 +1493,6 @@ async function hent_kto(arg) {
     })
 }
 
-
-// catch (error) {
-//     This handles any 'reject' or errors in the process
-//     if (cons) console.error("Process failed:", error.message);
-// }
-
-
-
-
-// if (cons) console.log('start2 hent_kto');
-// if (document.getElementById(id_kredit).value == '')
-//     finn_kkto(0);
-// if (cons) console.log('start3 hent_kto');
-// document.getElementById(id_debet).value = kto;
-// document.getElementById(id_kredit).focus();
-// }
 
 async function hent_kkto(r) {  //henter info om valgt debet-kto
     let nokpenger = new Intl.NumberFormat('no-NB', {
@@ -1906,26 +1890,18 @@ function sjekk_bokstaver(inp) {
 
     return b;
 }
-function btn(a) {
-    console.log('btn ', a)
-    document.getElementById("button" + a).style.display = "inline-block";
-    let xbtn = sessionStorage.getItem('xbtn');
-    console.log('xbtn', xbtn); // "JohnDoe"
-    if (xbtn != 'NULL') {
-        console.log('xbtn', xbtn); // "JohnDoe"
-        document.getElementById("button" + xbtn).style.display = "none";
-    }
-    sessionStorage.setItem('xbtn', a);
-}
-
-async function btn1(a) {
-    console.log('btn1', a)
+async function btn(a) {
+    let debet = document.getElementById("debet" + a).value;
+    let kredit = document.getElementById("kredit" + a).value;
+    console.log('btn1', a);
     await $.ajax({
         type: "POST",
-        url: "index.php?option=com_regn&task=registrering.slettpost",
+        url: "index.php?option=com_regn&task=registrering.oppdater_kto",
         //     url: "/components/com_regn/views/Bilagsart/tmpl/update.php",
         data: ({
-            nr: a
+            id: a,
+            debet: debet,
+            kredit: kredit
         }),
         cache: false,
         success: function (tekst) {
@@ -1936,21 +1912,112 @@ async function btn1(a) {
 }
 
 
+
+// console.log('btn ', a)
+// document.getElementById("button" + a).style.display = "inline-block";
+// let debet = document.getElementById("debet" + a).value;
+// // let xbtn = document.getElementById('xbtn').value;
+// let xbtn = sessionStorage.getItem('xbtn');
+// console.log('xbtn', xbtn); // "JohnDoe"
+// if (xbtn != 'NULL') {
+//     console.log('xbtn', xbtn); // "JohnDoe"
+//     document.getElementById("button" + xbtn).style.display = "none";
+// }
+// sessionStorage.setItem('xbtn', a);
+// }
+
+// async function btn1(a) {
+//     console.log('btn1', a)
+//     await $.ajax({
+//         type: "POST",
+//         url: "index.php?option=com_regn&task=registrering.slettpost",
+//         //     url: "/components/com_regn/views/Bilagsart/tmpl/update.php",
+//         data: ({
+//             nr: a
+//         }),
+//         cache: false,
+//         success: function (tekst) {
+//             console.log(tekst);
+//             window.location.reload();
+//         }
+//     })
+// }
+
+
+
+
+function toggleDropdown1() {
+    console.log("toggleDropdown");
+    document.getElementById("dropdownList").classList.toggle("show");
+}
+
+function toggleDropdown10() {
+    const dropdown = document.getElementById("checkboxes");
+    console.log("toggleDropdown", dropdown);
+    dropdown.style.display =
+        dropdown.style.display === "block" ? "none" : "block";
+    console.log(dropdown.style.display)
+    if (dropdown.style.display === "none") {
+        document.getElementById("myForm1").submit();
+    }
+}
+
+document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', updateSelected);
+});
+
+function updateSelected() {
+    const selected = [];
+    document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
+        .forEach(cb => selected.push(cb.value));
+
+    document.getElementById("selectedItems").textContent =
+        selected.join(", ");
+
+    document.querySelector(".dropdown-button").textContent =
+        selected.length ? selected.join(", ") : "Select items";
+}
+
+// Close dropdown when clicking outside
+window.onclick = function (event) {
+    if (!event.target.matches('.dropdown-button')) {
+        document.querySelectorAll(".dropdown-content").forEach(dd => {
+            dd.classList.remove("show");
+        });
+    }
+}
+
+
+
+function toggleDropdown2() {
+    const menu = document.getElementById("myDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// // Close when clicking outside
+// window.onclick = function (event) {
+//     if (!event.target.closest(".dropdown")) {
+//         document.getElementById("myDropdown").style.display = "none";
+//     }
+// };
+
+
+
 async function oppdater_hist() {
     console.log('oppdater hist');
-    await $.ajax({
-        type: "POST",
-        //    url: "/components/com_regn/views/Registrering/tmpl/update.php",
-        url: "index.php?option=com_regn&task=registrering.oppdater_hist",
-        data: ({
-            mode: "oppdater_hist"
-        }),
-        cache: false,
-        success: function (tekst) {
-            //         console.log(tekst);
-            //window.
-            location.reload();
-        }
-    })
+        await $.ajax({
+            type: "POST",
+            //    url: "/components/com_regn/views/Registrering/tmpl/update.php",
+            url: "index.php?option=com_regn&task=registrering.oppdater_hist",
+            data: ({
+                mode: "oppdater_hist"
+            }),
+            cache: false,
+            success: function (tekst) {
+                //         console.log(tekst);
+                //window.
+                location.reload();
+            }
+        })
 }
 

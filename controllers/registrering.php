@@ -497,7 +497,25 @@ class RegnControllerRegistrering extends BaseController
     //     // $query = 'select *  from #__regn_firma;';
     //     // $db->setQuery((string) $query);
 
-
+    function oppdater_kto()
+    {
+        $database = $this->get_database();
+        $db = Factory::getDbo();
+        $input = Factory::getApplication()->input;
+        $debet = $input->get('debet', 0);
+        $kredit = $input->get('kredit', 0);
+        $id = $input->get('id', 0);
+          $db = Factory::getDbo();
+        $sql = $db->getQuery(true);
+        $sql = 'update ' . $database . ' qo7sn_regn_trans set debet='.$debet.' , kredit='.$kredit.' where ref='.$id.';';
+        $db->setQuery($sql);
+        try {
+            $konti = $db->execute();
+            JFactory::getApplication()->close();
+        } catch (Exception $e) {
+            echo    'Error update trans ' . $e->getMessage() . '<br>';
+        };
+    }
 
     function oppdater_hist()
     {
@@ -555,289 +573,293 @@ class RegnControllerRegistrering extends BaseController
         // $id = $input->get('id', 0);
         $nr = 0;
         if ($transer) {
-            foreach ($transer as $trans) {
+            foreach ($transer as $trans)
+// 40                if (($trans->debet == 'ukjent') || ($trans->kredit == 'ukjent'))
+//                     continue;
+//                 else 
+                    {
 
-                $year = date("Y", strtotime($trans->Dato));
-                $month = date("m", strtotime($trans->Dato));
-                if ($trans->bank_saldo == null)
-                    $trans->bank_saldo = 0;
-                // oppdatere hist:
-                $query = $db->getQuery(true);
-
-                if ($trans->bank_saldo == null)
-                    $trans->bank_saldo = 0;
-
-
-                $query = 'insert into ' . $database . 'qo7sn_regn_hist (ref, Bilagsart,Bilag,Dato,debet,kredit,belop, tekst,kontoinfo,currency,Saldo_ktoutskr,Regdato,reskontro,Buntnr,Regnskapsar,Forfallsdato,Endret_dato,Periode) values'
-                    . ' (' . $trans->Ref . ',6,' . $trans->bilag . ',"' . $trans->Dato . '","' . $trans->debet . '","' . $trans->kredit . '",' . $trans->belop . ',"' . $trans->tekst . '","' . $trans->kontoinfo . '","'
-                    . $trans->currency . '","' . $trans->bank_saldo . '",now(),"' . $trans->reskontro . '",' . $startvariable["buntnr"] . ',' . $year . ',"0000-00-00","0000-00-00","' . $trans->periode . '");';
-                // } else {
-
-                //     $query = 'insert into ' . $database . 'qo7sn_regn_hist (ref, Bilagsart,Bilag,Dato,debet,kredit,belop, tekst,kontoinfo,currency,Saldo_ktoutskr,Regdato,reskontro,Buntnr,Regnskapsar,Forfallsdato,Endret_dato,Periode) values'
-                //         . ' (' . $trans->Ref . ',6,' . $trans->bilag . ',"' . $trans->Dato . '","' . $trans->debet . '","' . $trans->kredit . '",' . $trans->belop . ',"' . $trans->tekst . '","' . $trans->kontoinfo . '","'
-                //         . $trans->currency . '","' . $trans->bank_saldo . '",now(),"' . $trans->reskontro . '",' . $startvariable["buntnr"] . ',' . $year . ',"0000-00-00","0000-00-00","' . $trans->periode . '");';
-                // }
-                $db->setQuery((string) $query);
-
-                try {
-                    $res = $db->execute();
-                } catch (Exception $e) {
-                    $gg = 'error insert hist: ' . $e->getMessage();
-                }
-                // sjekker om debetkto har saldo, hvis ikke oppretter den med 0
-                if ($trans->debet) {
+                    $year = date("Y", strtotime($trans->Dato));
+                    $month = date("m", strtotime($trans->Dato));
+                    if ($trans->bank_saldo == null)
+                        $trans->bank_saldo = 0;
+                    // oppdatere hist:
                     $query = $db->getQuery(true);
-                    $query = ' select * from  	' . $database . 'qo7sn_regn_saldo where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
+
+                    if ($trans->bank_saldo == null)
+                        $trans->bank_saldo = 0;
+
+
+                    $query = 'insert into ' . $database . 'qo7sn_regn_hist (ref, Bilagsart,Bilag,Dato,debet,kredit,belop, tekst,kontoinfo,currency,Saldo_ktoutskr,Regdato,reskontro,Buntnr,Regnskapsar,Forfallsdato,Endret_dato,Periode) values'
+                        . ' (' . $trans->Ref . ',6,' . $trans->bilag . ',"' . $trans->Dato . '","' . $trans->debet . '","' . $trans->kredit . '",' . $trans->belop . ',"' . $trans->tekst . '","' . $trans->kontoinfo . '","'
+                        . $trans->currency . '","' . $trans->bank_saldo . '",now(),"' . $trans->reskontro . '",' . $startvariable["buntnr"] . ',' . $year . ',"0000-00-00","0000-00-00","' . $trans->periode . '");';
+                    // } else {
+
+                    //     $query = 'insert into ' . $database . 'qo7sn_regn_hist (ref, Bilagsart,Bilag,Dato,debet,kredit,belop, tekst,kontoinfo,currency,Saldo_ktoutskr,Regdato,reskontro,Buntnr,Regnskapsar,Forfallsdato,Endret_dato,Periode) values'
+                    //         . ' (' . $trans->Ref . ',6,' . $trans->bilag . ',"' . $trans->Dato . '","' . $trans->debet . '","' . $trans->kredit . '",' . $trans->belop . ',"' . $trans->tekst . '","' . $trans->kontoinfo . '","'
+                    //         . $trans->currency . '","' . $trans->bank_saldo . '",now(),"' . $trans->reskontro . '",' . $startvariable["buntnr"] . ',' . $year . ',"0000-00-00","0000-00-00","' . $trans->periode . '");';
+                    // }
                     $db->setQuery((string) $query);
 
                     try {
+                        $res = $db->execute();
+                    } catch (Exception $e) {
+                        $gg = 'error insert hist: ' . $e->getMessage();
+                    }
+                    // sjekker om debetkto har saldo, hvis ikke oppretter den med 0
+                    if ($trans->debet) {
+                        $query = $db->getQuery(true);
+                        $query = ' select * from  	' . $database . 'qo7sn_regn_saldo where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
+                        $db->setQuery((string) $query);
+
+                        try {
+                            $res = $db->loadObject();
+                        } catch (Exception $e) {
+                            $gg = 'error update saldo: ' . $e->getMessage();
+                        }
+
+                        $query = $db->getQuery(true);
+
+                        // oppdaterer hvis det finnes, hvis ikke oppretter den med beløp fra transaksjonen
+                        if ($res) {
+                            //       if ($trans->belop != 0) {
+                            $query = ' update 	' . $database . 'qo7sn_regn_saldo set ';
+                            $query .= ' belop=belop+' . $trans->belop . ',';
+                            $query .= ' hittil=hittil+' . $trans->belop . ',';
+                            $query .= ' avvik_hittil=avvik_hittil+' . $trans->belop . ',';
+                            $query .= ' avvik_budsjett=avvik_budsjett+' . $trans->belop . ',';
+                            $query .= 'where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
+                            $query = str_replace(',where', ' where', $query);
+                        } else {
+                            $query = $db->getQuery(true);
+                            if ($trans->debet > 3000) $resbal = "R";
+                            else $resbal = "B";
+                            $query = 'insert into ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,resbal,kontoer,konfig,avvik_hittil) values ('
+                                . $year . ',' . $month . ',' . $trans->debet . ',' . $trans->belop . ',' . $trans->belop . ',0,' . -$trans->belop . ',"' . $resbal . '",\' ["' . $trans->debet . '"]\',\'' . $config . '\',' . -$trans->belop . ');';
+                        }
+
+                        $db->setQuery((string) $query);
+                        try {
+                            $result = $db->execute();
+                        } catch (Exception $e) {
+                            $gg = 'error update saldo: ' . $e->getMessage();
+                        }
+                    }
+                    // sjekker om kreditkto har saldo, hvis ikke oppretter den med 0
+                    if ($trans->kredit) {
+                        $trans->belop = -$trans->belop;
+                        $query = $db->getQuery(true);
+                        $query = ' select * from  	' . $database . 'qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
+                        $db->setQuery((string) $query);
                         $res = $db->loadObject();
-                    } catch (Exception $e) {
-                        $gg = 'error update saldo: ' . $e->getMessage();
+                        if ($res) {
+                            $query = ' update 	' . $database . 'qo7sn_regn_saldo set ';
+                            $query .= ' belop=belop+' . $trans->belop . ',';
+                            $query .= ' hittil=hittil+' . $trans->belop . ',';
+                            $query .= ' avvik_hittil=avvik_hittil+' . $trans->belop . ',';
+                            $query .= ' avvik_budsjett=avvik_budsjett+' . $trans->belop . ',';
+                            $query .= 'where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
+                            $query = str_replace(',where', ' where', $query);
+                        } else {
+                            $query = $db->getQuery(true);
+                            if ($trans->kredit > 3000) $resbal = "R";
+                            else $resbal = "B";
+                            $query = 'insert into ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,resbal,kontoer,konfig,avvik_hittil) values ('
+                                . $year . ',' . $month . ',' . $trans->kredit . ',' . $trans->belop . ',' . $trans->belop . ',0,' . -$trans->belop . ',"' . $resbal . '",\' ["' . $trans->kredit . '"]\',\'' . $config . '\',' . -$trans->belop . ');';
+                        }
+
+                        $db->setQuery((string) $query);
+
+                        try {
+                            $result = $db->execute();
+                        } catch (Exception $e) {
+                            $gg = 'error update saldo: ' . $e->getMessage();
+                        }
                     }
 
+                    // //debet
+                    // $query = $db->getQuery(true);
+                    // $query = 'select count(*) from 	' . $database . 'qo7sn_regn_saldo where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
+                    // $db->setQuery((string) $query);
+                    // try {
+                    //     $count = $db->loadResult();
+                    // } catch (Exception $e) {
+                    //     $gg = 'Error select saldo: ' . $e->getMessage();
+                    // }
+                    // if ($count == 0) {
+                    //     if ($trans->debet != 0) {
+                    //         $query = $db->getQuery(true);
+                    //         $query = 'select * from ' . $database . 'qo7sn_regn_kto where Ktonr=' . $trans->debet . ';';
+                    //         $db->setQuery((string) $query);
+                    //         $kto = $db->loadObject();
+                    //         $ResBal = $kto->ResBal;
+
+                    //         $query = $db->getQuery(true);
+
+
+
+                    //         $query = 'insert into ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,kontoer,konfig,avvik_hittil,fjorar_hittil,avvik_hittil_fjor) values ('
+                    //             . $year . ',' . $month . ',' . $trans->debet . ',' . $trans->belop . ',' . $trans->belop . ',0,' . -$trans->belop . ',0,0,0,"' . $ResBal
+                    //             . '",' . $kto->rapportlinje . ',\' ["' . $trans->debet . '"]\',\'' . $config . '\',0,0,0);';
+
+                    //         // $query = 'insert into qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,kontoer,konfig,avvik_hittil,fjorar_hittil,avvik_hittil_fjor) values ('
+                    //         //     . $year . ',' . $month . ',' . $trans->debet . ',' . $trans->belop . ',' . $trans->belop . ',0,' . -$trans->belop . ',0,0,0,"' . $ResBal
+                    //         //     . '",' . $kto->rapportlinje . ',\' ["' . $trans->debet . '"]\',\'' . $config . '\',0,0,0);';
+
+                    //         $db->setQuery((string) $query);
+                    //         try {
+                    //             $result = $db->execute();
+                    //         } catch (Exception $e) {
+                    //             $gg = 'Errorinsert saldo: ' . $e->getMessage();
+                    //         }
+                    //     }
+                    // } else {
+                    //     $query = $db->getQuery(true);
+                    //     $query = 'select kontoer from ' . $database . 'qo7sn_regn_saldo where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
+                    //     $db->setQuery((string) $query);
+                    //     $kto = $db->loadObject();
+
+                    //     $array = json_decode($kto->kontoer, true);
+
+                    //     if ($array != null) {
+                    //         if (!(in_array($trans->debet, $array)))
+                    //             $array[] = $trans->debet;
+                    //     } else
+                    //         $array[] = $trans->debet;
+                    //     $kto->kontoer = json_encode($array);
+                    //     $query = $db->getQuery(true);
+                    //     $query = 'update  ' . $database . 'qo7sn_regn_saldo  set belop=belop+' . $trans->belop . ',hittil=hittil+' . $trans->belop . ', konfig=\'' . $config
+                    //         . '\', kontoer=\'' . $kto->kontoer . '\'    
+                    //                 , avvik_budsjett=avvik_budsjett-' . $trans->belop . ' where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
+
+                    //     $db->setQuery((string) $query);
+                    //     try {
+                    //         $result = $db->execute();
+                    //     } catch (Exception $e) {
+                    //         $gg = 'error update saldo: ' . $e->getMessage();
+                    //     }
+                    // }
+
+                    // // kredit
+
+                    // $query = $db->getQuery(true);
+                    // $query = 'select count(*) from  ' . $database . 'qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
+                    // $db->setQuery((string) $query);
+                    // try {
+                    //     $count = $db->loadResult();
+                    // } catch (Exception $e) {
+                    //     $gg = 'Error select saldo: ' . $e->getMessage();
+                    // }
+                    // if ($count == 0) {
+                    //     $query = $db->getQuery(true);
+                    //     $query = 'select * from ' . $database . '   qo7sn_regn_kto where Ktonr=' . $trans->kredit . ';';
+                    //     $db->setQuery((string) $query);
+                    //     $kto = $db->loadObject();
+                    //     $ResBal = $kto->ResBal;
+
+                    //     $query = $db->getQuery(true);
+                    //     $query = 'insert into ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,kontoer,konfig,avvik_hittil,fjorar_hittil,avvik_hittil_fjor) values ('
+                    //         . $year . ',' . $month . ',' . $trans->kredit . ',' . -$trans->belop . ',' . -$trans->belop . ',0,' . $trans->belop . ',0,0,0,"' . $ResBal
+                    //         . '",' . $kto->rapportlinje . ',\' ["' . $trans->kredit . '"]\',\'' . $config . '\',0,0,0);';
+
+                    //     // $query = 'insert into qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,kontoer,konfig,avvik_hittil,fjorar_hittil,avvik_hittil_fjor) values ('
+                    //     //     . $year . ',' . $month . ',' . $trans->kredit . ',' . -$trans->belop . ',' . -$trans->belop . ',0,' . $trans->belop . ',0,0,0,"' . $ResBal
+                    //     //     . '",' . $kto->rapportlinje . ',\' ["' . $trans->kredit . '"]\',\'' . $config . '\',0,0,0);';
+
+                    //     $db->setQuery((string) $query);
+                    //     try {
+                    //         $result = $db->execute();
+                    //     } catch (Exception $e) {
+                    //         $gg = 'Errorinsert saldo: ' . $e->getMessage();
+                    //     }
+                    // } else {
+
+                    //     if ($trans->kredit) {
+                    //         $query = $db->getQuery(true);
+                    //         $query = 'select kontoer from qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
+                    //         $kto = $db->loadObject();
+
+                    //         $array = json_decode($kto->kontoer, true);
+
+                    //         if ($array != null) {
+                    //             if (!(in_array($trans->kredit, $array)))
+                    //                 $array[] = $trans->kredit;
+                    //         } else
+                    //             $array[] = $trans->kredit;
+                    //         $kto->kontoer = json_encode($array);
+
+
+                    //         $query = $db->getQuery(true);
+
+                    //         $query = 'update  ' . $database . 'qo7sn_regn_saldo  set belop=belop-' . $trans->belop . ', hittil=hittil-' . $trans->belop . ', konfig=\'' . $config
+                    //             . '\', kontoer=\'' . $kto->kontoer . '\'
+                    //             , avvik_budsjett=avvik_budsjett+' . $trans->belop . ' where kto=' . ($trans->kredit) . ' and ar=' . $year . ' and periode=' . $month . ';';
+
+
+                    //         // $query = 'update  qo7sn_regn_saldo  set belop=belop-' . $trans->belop . ',hittil=hittil-' . $trans->belop . ', konfig=\'' . $config
+
+
+                    //         // $query = 'update  qo7sn_regn_saldo  set belop=belop-' . $trans->belop . ',hittil=hittil-' . $trans->belop . ', konfig=\'' . $config
+                    //         //     . '\', kontoer=\'' . $kto->kontoer  . '\'
+                    //         // , avvik_budsjett=avvik_budsjett+' . $trans->belop . ' where kto=' . ($trans->kredit) . ' and ar=' . $year . ' and periode=' . $month . ';';
+
+                    //         $db->setQuery((string) $query);
+                    //         try {
+                    //             $result = $db->execute();
+                    //         } catch (Exception $e) {
+                    //             $gg = 'error update saldo: ' . $e->getMessage();
+                    //         }
+                    //     }
+                    // }
                     $query = $db->getQuery(true);
-
-                    // oppdaterer hvis det finnes, hvis ikke oppretter den med beløp fra transaksjonen
-                    if ($res) {
-                        //       if ($trans->belop != 0) {
-                        $query = ' update 	' . $database . 'qo7sn_regn_saldo set ';
-                        $query .= ' belop=belop+' . $trans->belop . ',';
-                        $query .= ' hittil=hittil+' . $trans->belop . ',';
-                        $query .= ' avvik_hittil=avvik_hittil+' . $trans->belop . ',';
-                        $query .= ' avvik_budsjett=avvik_budsjett+' . $trans->belop . ',';
-                        $query .= 'where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
-                        $query = str_replace(',where', ' where', $query);
-                    } else {
-                        $query = $db->getQuery(true);
-                        if ($trans->debet > 3000) $resbal = "R";
-                        else $resbal = "B";
-                        $query = 'insert into ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,resbal,kontoer,konfig,avvik_hittil) values ('
-                            . $year . ',' . $month . ',' . $trans->debet . ',' . $trans->belop . ',' . $trans->belop . ',0,' . -$trans->belop . ',"' . $resbal . '",\' ["' . $trans->debet . '"]\',\'' . $config . '\',' . -$trans->belop . ');';
-                    }
-
+                    $query = 'delete from ' . $database . 'qo7sn_regn_trans where Ref=' . $trans->Ref . ';';
                     $db->setQuery((string) $query);
                     try {
                         $result = $db->execute();
                     } catch (Exception $e) {
                         $gg = 'error update saldo: ' . $e->getMessage();
                     }
+
+
+
+
+
+
+                    // $query = $db->getQuery(true);
+                    // $query = 'select count(*) from qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
+                    // $db->setQuery((string) $query);
+                    // try {
+                    //     $count = $db->loadResult();
+                    // } catch (Exception $e) {
+                    //     $gg = 'Error select saldo: ' . $e->getMessage();
+                    // }
+                    // if ($count == 0) {
+                    //     $query = $db->getQuery(true);
+                    //     $query = 'select * from qo7sn_regn_kto where Ktonr=' . $trans->kredit . ';';
+                    //     $db->setQuery((string) $query);
+                    //     $kto = $db->loadObject();
+                    //     $ResBal = $kto->ResBal;
+                    //     $query = $db->getQuery(true);
+                    //     $query = 'insert into qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,konfig) values ('
+                    //         . $year . ',' . $month . ',' . $trans->kredit . ',' . -$trans->belop . ',' . -$trans->belop . ',' . $trans->belop . ',' . $trans->belop . ',0,0,0,"' . $ResBal . '",' . $kto->rapportlinje . ',\'' . $config . '\');';
+                    //     $db->setQuery((string) $query);
+                    //     try {
+                    //         $result = $db->execute();
+                    //     } catch (Exception $e) {
+                    //         $gg = 'Errorinsert saldo: ' . $e->getMessage();
+                    //     }
+                    // } else {
+                    //     $query = $db->getQuery(true);
+                    //     $query = 'update  qo7sn_regn_saldo  set belop=belop-' . $trans->belop . ',hittil=hittil-' . $trans->belop . ', budsjett=budsjett+' . $trans->belop . ', konfig=\'' . $config
+                    //         . '\', avvik_budsjett=avvik_budsjett-' . -$trans->belop . ' where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
+                    //     $db->setQuery((string) $query);
+                    //     try {
+                    //         $result = $db->execute();
+                    //     } catch (Exception $e) {
+                    //         $gg = 'error update saldo: ' . $e->getMessage();
+                    //     }
+                    // }
                 }
-                // sjekker om kreditkto har saldo, hvis ikke oppretter den med 0
-                if ($trans->kredit) {
-                    $trans->belop = -$trans->belop;
-                    $query = $db->getQuery(true);
-                    $query = ' select * from  	' . $database . 'qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
-                    $db->setQuery((string) $query);
-                    $res = $db->loadObject();
-                    if ($res) {
-                        $query = ' update 	' . $database . 'qo7sn_regn_saldo set ';
-                        $query .= ' belop=belop+' . $trans->belop . ',';
-                        $query .= ' hittil=hittil+' . $trans->belop . ',';
-                        $query .= ' avvik_hittil=avvik_hittil+' . $trans->belop . ',';
-                        $query .= ' avvik_budsjett=avvik_budsjett+' . $trans->belop . ',';
-                        $query .= 'where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
-                        $query = str_replace(',where', ' where', $query);
-                    } else {
-                        $query = $db->getQuery(true);
-                        if ($trans->kredit > 3000) $resbal = "R";
-                        else $resbal = "B";
-                        $query = 'insert into ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,resbal,kontoer,konfig,avvik_hittil) values ('
-                            . $year . ',' . $month . ',' . $trans->kredit . ',' . $trans->belop . ',' . $trans->belop . ',0,' . -$trans->belop . ',"' . $resbal . '",\' ["' . $trans->kredit . '"]\',\'' . $config . '\',' . -$trans->belop . ');';
-                    }
-
-                    $db->setQuery((string) $query);
-
-                    try {
-                        $result = $db->execute();
-                    } catch (Exception $e) {
-                        $gg = 'error update saldo: ' . $e->getMessage();
-                    }
-                }
-
-                // //debet
-                // $query = $db->getQuery(true);
-                // $query = 'select count(*) from 	' . $database . 'qo7sn_regn_saldo where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
-                // $db->setQuery((string) $query);
-                // try {
-                //     $count = $db->loadResult();
-                // } catch (Exception $e) {
-                //     $gg = 'Error select saldo: ' . $e->getMessage();
-                // }
-                // if ($count == 0) {
-                //     if ($trans->debet != 0) {
-                //         $query = $db->getQuery(true);
-                //         $query = 'select * from ' . $database . 'qo7sn_regn_kto where Ktonr=' . $trans->debet . ';';
-                //         $db->setQuery((string) $query);
-                //         $kto = $db->loadObject();
-                //         $ResBal = $kto->ResBal;
-
-                //         $query = $db->getQuery(true);
-
-
-
-                //         $query = 'insert into ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,kontoer,konfig,avvik_hittil,fjorar_hittil,avvik_hittil_fjor) values ('
-                //             . $year . ',' . $month . ',' . $trans->debet . ',' . $trans->belop . ',' . $trans->belop . ',0,' . -$trans->belop . ',0,0,0,"' . $ResBal
-                //             . '",' . $kto->rapportlinje . ',\' ["' . $trans->debet . '"]\',\'' . $config . '\',0,0,0);';
-
-                //         // $query = 'insert into qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,kontoer,konfig,avvik_hittil,fjorar_hittil,avvik_hittil_fjor) values ('
-                //         //     . $year . ',' . $month . ',' . $trans->debet . ',' . $trans->belop . ',' . $trans->belop . ',0,' . -$trans->belop . ',0,0,0,"' . $ResBal
-                //         //     . '",' . $kto->rapportlinje . ',\' ["' . $trans->debet . '"]\',\'' . $config . '\',0,0,0);';
-
-                //         $db->setQuery((string) $query);
-                //         try {
-                //             $result = $db->execute();
-                //         } catch (Exception $e) {
-                //             $gg = 'Errorinsert saldo: ' . $e->getMessage();
-                //         }
-                //     }
-                // } else {
-                //     $query = $db->getQuery(true);
-                //     $query = 'select kontoer from ' . $database . 'qo7sn_regn_saldo where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
-                //     $db->setQuery((string) $query);
-                //     $kto = $db->loadObject();
-
-                //     $array = json_decode($kto->kontoer, true);
-
-                //     if ($array != null) {
-                //         if (!(in_array($trans->debet, $array)))
-                //             $array[] = $trans->debet;
-                //     } else
-                //         $array[] = $trans->debet;
-                //     $kto->kontoer = json_encode($array);
-                //     $query = $db->getQuery(true);
-                //     $query = 'update  ' . $database . 'qo7sn_regn_saldo  set belop=belop+' . $trans->belop . ',hittil=hittil+' . $trans->belop . ', konfig=\'' . $config
-                //         . '\', kontoer=\'' . $kto->kontoer . '\'    
-                //                 , avvik_budsjett=avvik_budsjett-' . $trans->belop . ' where kto=' . $trans->debet . ' and ar=' . $year . ' and periode=' . $month . ';';
-
-                //     $db->setQuery((string) $query);
-                //     try {
-                //         $result = $db->execute();
-                //     } catch (Exception $e) {
-                //         $gg = 'error update saldo: ' . $e->getMessage();
-                //     }
-                // }
-
-                // // kredit
-
-                // $query = $db->getQuery(true);
-                // $query = 'select count(*) from  ' . $database . 'qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
-                // $db->setQuery((string) $query);
-                // try {
-                //     $count = $db->loadResult();
-                // } catch (Exception $e) {
-                //     $gg = 'Error select saldo: ' . $e->getMessage();
-                // }
-                // if ($count == 0) {
-                //     $query = $db->getQuery(true);
-                //     $query = 'select * from ' . $database . '   qo7sn_regn_kto where Ktonr=' . $trans->kredit . ';';
-                //     $db->setQuery((string) $query);
-                //     $kto = $db->loadObject();
-                //     $ResBal = $kto->ResBal;
-
-                //     $query = $db->getQuery(true);
-                //     $query = 'insert into ' . $database . 'qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,kontoer,konfig,avvik_hittil,fjorar_hittil,avvik_hittil_fjor) values ('
-                //         . $year . ',' . $month . ',' . $trans->kredit . ',' . -$trans->belop . ',' . -$trans->belop . ',0,' . $trans->belop . ',0,0,0,"' . $ResBal
-                //         . '",' . $kto->rapportlinje . ',\' ["' . $trans->kredit . '"]\',\'' . $config . '\',0,0,0);';
-
-                //     // $query = 'insert into qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,kontoer,konfig,avvik_hittil,fjorar_hittil,avvik_hittil_fjor) values ('
-                //     //     . $year . ',' . $month . ',' . $trans->kredit . ',' . -$trans->belop . ',' . -$trans->belop . ',0,' . $trans->belop . ',0,0,0,"' . $ResBal
-                //     //     . '",' . $kto->rapportlinje . ',\' ["' . $trans->kredit . '"]\',\'' . $config . '\',0,0,0);';
-
-                //     $db->setQuery((string) $query);
-                //     try {
-                //         $result = $db->execute();
-                //     } catch (Exception $e) {
-                //         $gg = 'Errorinsert saldo: ' . $e->getMessage();
-                //     }
-                // } else {
-
-                //     if ($trans->kredit) {
-                //         $query = $db->getQuery(true);
-                //         $query = 'select kontoer from qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
-                //         $kto = $db->loadObject();
-
-                //         $array = json_decode($kto->kontoer, true);
-
-                //         if ($array != null) {
-                //             if (!(in_array($trans->kredit, $array)))
-                //                 $array[] = $trans->kredit;
-                //         } else
-                //             $array[] = $trans->kredit;
-                //         $kto->kontoer = json_encode($array);
-
-
-                //         $query = $db->getQuery(true);
-
-                //         $query = 'update  ' . $database . 'qo7sn_regn_saldo  set belop=belop-' . $trans->belop . ', hittil=hittil-' . $trans->belop . ', konfig=\'' . $config
-                //             . '\', kontoer=\'' . $kto->kontoer . '\'
-                //             , avvik_budsjett=avvik_budsjett+' . $trans->belop . ' where kto=' . ($trans->kredit) . ' and ar=' . $year . ' and periode=' . $month . ';';
-
-
-                //         // $query = 'update  qo7sn_regn_saldo  set belop=belop-' . $trans->belop . ',hittil=hittil-' . $trans->belop . ', konfig=\'' . $config
-
-
-                //         // $query = 'update  qo7sn_regn_saldo  set belop=belop-' . $trans->belop . ',hittil=hittil-' . $trans->belop . ', konfig=\'' . $config
-                //         //     . '\', kontoer=\'' . $kto->kontoer  . '\'
-                //         // , avvik_budsjett=avvik_budsjett+' . $trans->belop . ' where kto=' . ($trans->kredit) . ' and ar=' . $year . ' and periode=' . $month . ';';
-
-                //         $db->setQuery((string) $query);
-                //         try {
-                //             $result = $db->execute();
-                //         } catch (Exception $e) {
-                //             $gg = 'error update saldo: ' . $e->getMessage();
-                //         }
-                //     }
-                // }
-                $query = $db->getQuery(true);
-                $query = 'delete from ' . $database . 'qo7sn_regn_trans where Ref=' . $trans->Ref . ';';
-                $db->setQuery((string) $query);
-                try {
-                    $result = $db->execute();
-                } catch (Exception $e) {
-                    $gg = 'error update saldo: ' . $e->getMessage();
-                }
-
-
-
-
-
-
-                // $query = $db->getQuery(true);
-                // $query = 'select count(*) from qo7sn_regn_saldo where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
-                // $db->setQuery((string) $query);
-                // try {
-                //     $count = $db->loadResult();
-                // } catch (Exception $e) {
-                //     $gg = 'Error select saldo: ' . $e->getMessage();
-                // }
-                // if ($count == 0) {
-                //     $query = $db->getQuery(true);
-                //     $query = 'select * from qo7sn_regn_kto where Ktonr=' . $trans->kredit . ';';
-                //     $db->setQuery((string) $query);
-                //     $kto = $db->loadObject();
-                //     $ResBal = $kto->ResBal;
-                //     $query = $db->getQuery(true);
-                //     $query = 'insert into qo7sn_regn_saldo (ar,periode,kto,belop,hittil, budsjett,avvik_budsjett,fjorar,avvik_fjorar,hittil_fjor,resbal,raplinje,konfig) values ('
-                //         . $year . ',' . $month . ',' . $trans->kredit . ',' . -$trans->belop . ',' . -$trans->belop . ',' . $trans->belop . ',' . $trans->belop . ',0,0,0,"' . $ResBal . '",' . $kto->rapportlinje . ',\'' . $config . '\');';
-                //     $db->setQuery((string) $query);
-                //     try {
-                //         $result = $db->execute();
-                //     } catch (Exception $e) {
-                //         $gg = 'Errorinsert saldo: ' . $e->getMessage();
-                //     }
-                // } else {
-                //     $query = $db->getQuery(true);
-                //     $query = 'update  qo7sn_regn_saldo  set belop=belop-' . $trans->belop . ',hittil=hittil-' . $trans->belop . ', budsjett=budsjett+' . $trans->belop . ', konfig=\'' . $config
-                //         . '\', avvik_budsjett=avvik_budsjett-' . -$trans->belop . ' where kto=' . $trans->kredit . ' and ar=' . $year . ' and periode=' . $month . ';';
-                //     $db->setQuery((string) $query);
-                //     try {
-                //         $result = $db->execute();
-                //     } catch (Exception $e) {
-                //         $gg = 'error update saldo: ' . $e->getMessage();
-                //     }
-                // }
-            }
         }
     }
 
@@ -898,7 +920,7 @@ class RegnControllerRegistrering extends BaseController
             // $gg .= '</table>';
             // echo $gg;
 
-            $ret=json_encode($konti);
+            $ret = json_encode($konti);
             echo $ret;
             JFactory::getApplication()->close();
         } catch (Exception $e) {

@@ -2,215 +2,8 @@
     <?php echo $this->msg; ?>
 </h1>
 <style>
-    .scrollable-table {
-        display: block;
-        overflow: auto;
-        max-height: 800px;
-        border-collapse: collapse;
-    }
-
-    .scrollable-table thead th {
-        position: sticky;
-        /* pins the header while scrolling */
-        top: 0;
-        background: #fff;
-        /* solid background so rows don't show through */
-    }
 
 
-    .t1 {
-        max-height: 500px;
-        overflow-y: scroll;
-    }
-
-
-
-    .table-wrapper {
-        overflow: auto;
-        /* scrollbar appears only when needed */
-        max-height: 800px;
-        /* vertical scroll */
-        max-width: 100%;
-        /* horizontal scroll on small screens */
-    }
-
-
-    .content-table tbody input {
-        /* width: 120px;*/
-        text-align: left;
-        border-width: 0px;
-        background: transparent;
-    }
-
-
-
-
-    .content-table {
-        border-collapse: collapse;
-        color: black;
-        /*  margin:125px 100px, 100px,100px;*/
-        /*   font-size: 0.9em;
-/*    min-width: 800px;*/
-        width: 100%;
-        height: 800px;
-        /*        border-radius: 5px 5px 0 0;
-        overflow: hidden;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);*/
-
-    }
-
-    .content-table thead tr {
-        background-color: #7c927d;
-        color: #ffffff;
-        text-align: left;
-        font-weight: bold;
-        padding: 7px 20px;
-        height: 20px;
-        margin: 7px 20px 20px 20px;
-        /*   width: 100%;*/
-        position: sticky;
-        top: 0px;
-    }
-
-    ,
-    content-table thead th {
-        padding: 7px 20px;
-        margin: 7px 20px;
-
-    }
-
-
-    .content-table th,
-    .content-table td {
-        padding: 1px 5px;
-
-    }
-
-
-    .content-table tbody tr {
-        border-bottom: 1px solid #dddddd;
-        width: 100%";
-
-    }
-
-
-    .content-table tbody tr:nth-of-type(even) {
-        background-color: #f3f3f3;
-        width: 100%";
-
-    }
-
-    .content-table tbody tr:last-of-type {
-        border-bottom: 2px solid #e0f5f1;
-    }
-
-    /*
-    .dropdown {
-        position: relative;
-        display: inline-block;
-        border: 1px solid #999;
-        
-    }
-
-    .dropdown-content {
-        display: none;
-        position: absolute;
-        background: white;
-        border: 1px solid #999;
-        padding: 5px;
-        z-index: 1000;
-    }
-
-    .dropdown-content label {
-        display: block;
-        padding: 5px;
-        white-space: nowrap;
-    }
-
-    .dropdown-content label:hover {
-        background: #eee;
-    }
-
-    */
-
-    .dropdown {
-        position: relative;
-        display: inline-block;
-        width: 250px;
-        background: transparent;
-    }
-
-    .dropdown button {
-        width: 100%;
-        cursor: pointer;
-        border: 1px solid #999;
-        text-align: center;
-    }
-
-    .dropdown-content {
-        display: none;
-        position: absolute;
-        background-color: gray;
-        min-width: 100%;
-        border: 1px solid #999;
-        max-height: 500px;
-        overflow-y: auto;
-        z-index: 1;
-    }
-
-    .dropdown-content label {
-        display: block;
-        padding: 8px;
-        cursor: pointer;
-
-        background-color: white;
-    }
-
-    .dropdown-content label:hover {
-        background: #f1f1f1;
-    }
-
-    .show {
-        display: block;
-    }
-
-    /*
-.dropdown {
-    position: relative;
-    display: inline-block;
-    width: 250px;
-}
-
-.dropdown-button {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    cursor: pointer;
-    background: white;
-    text-align: left;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    width: 100%;
-    border: 1px solid #ccc;
-    background: white;
-    max-height: 200px;
-    overflow-y: auto;
-    z-index: 1000;
-}
-
-.dropdown-content label {
-    display: block;
-    padding: 5px 10px;
-    cursor: pointer;
-}
-
-.dropdown-content label:hover {
-    background: #f0f0f0;
-}
-    */
 </style>
 
 
@@ -702,8 +495,8 @@ if (isset($_GET['valgt_ar'])) {
                             . '<td style="text-align:right;"> ' . $message->bilag . "</td>"
                             . '<td style="text-align:right;width:10px;"> ' . $message->Skannet . "</td>"
                             . '<td style="text-align:right;"> <input type="text" id="bilagsart' . $message->Ref . '" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:30px; border-width:0px; direction: rtl;" value="' . $message->Bilagsart . '"></td>'
-                            . '<td style="text-align:right;"> <input type="text" id="dato' . $message->Ref . '" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:115px; border-width:0px; direction: rtl;" value="' . $message->Dato . '"></td>'
-                            . '<td style="text-align:right;"> <input type="text" id="debet' . $message->Ref . '" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:50px; border-width:0px; direction: rtl;" value="' . $message->debet . '"></td>'
+                            . '<td style="text-align:right;"> <input type="text" id="dato' . $message->Ref . '" onchange="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:115px; border-width:0px; direction: rtl;" value="' . $message->Dato . '"></td>'
+                            . '<td style="text-align:right;"> <input type="text" id="debet' . $message->Ref . '" onchange="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:50px; border-width:0px; direction: rtl;" value="' . $message->debet . '"></td>'
                             . '<td style="text-align:right;"> <input type="text" id="kredit' . $message->Ref . '" onclick="btn(' . $message->Ref . ')" onchange="updatefield(' . $message->Ref . ')" style=" width:50px; border-width:0px; direction: rtl;" value="' . $message->kredit . '"></td>';
 
                         if ($modus == 'valuta') {
@@ -743,7 +536,7 @@ if (isset($_GET['valgt_ar'])) {
         </div>
         <!-- </div> -->
     </form>
-
+    <br>
     <form method="get" action="<?php echo $_SERVER['PHP_SELF']; ?>">
         <!--table style=" margin-left: 20px;"  -->
 
@@ -854,10 +647,10 @@ if (isset($_GET['valgt_ar'])) {
     <table class="table1" cellspacing="0" style=" margin-left: 20px;" cellpadding="0" border="3">
         <tr>
             <td style="vertical-align:top" colspan="5">
-                <div id="db">
+                <div id="db" class="divst"></div>
             </td>
             <td style="vertical-align:top" colspan="5">
-                <div id="kr">
+                <div id="kr" class="divst"></div>
             </td>
         </tr>
     </table>
@@ -867,8 +660,12 @@ if (isset($_GET['valgt_ar'])) {
     //echo ' <div id="divToPrint" style="display:none;"> ' . $msg . '</div>';
     ?>
 
+    <script>
+        const sistepost = <?php echo $sistepost; ?>;
+    </script>;
 
     <?php
+
 
 
     function datokonv($inn)
@@ -956,11 +753,9 @@ echo '<br><br>'.$hh;;
                 $manded = 'Desember';
                 break;
         };
-        return $manded;
     }
 
     ?>
-    <!-- <script>        test10(); </script> -->
 
     <script src="http://code.jquery.com/jquery-3.1.1.min.js"></script>
     <script type="text/javascript">
@@ -1000,10 +795,11 @@ echo '<br><br>'.$hh;;
                 }),
                 cache: false,
                 success: function(tekst) {
+                    //       console.log(tekst);
                     //     let obj1='';
                     // // console.log(tekst);                    
                     obj2 = JSON.parse(tekst);
-                    // console.log('obj2: ', obj2);
+                    console.log('obj2: ', obj2);
                     // console.log(obj2[1].id);
                     // //   console.log('obj2: ', obj2);
                     // // console.log(objlist);

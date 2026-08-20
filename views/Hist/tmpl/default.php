@@ -474,14 +474,6 @@
 
 
 
-
-
-
-
-
-
-
-
                     <label for="filter">Filter:</label>
                     <input type="text" name="filter" id="filter" value="<?php echo $filter ?>" onchange="f_sort()">
                     <br>Funksjoner:
@@ -507,20 +499,23 @@
                         <div id="checkboxes" class="dropdown-content">
                             <label>
                                 <input type="checkbox" name="items[]" value="1"
-                                    <?php if (in_array(1, $items)) echo 'checked'; ?>>
+                                    <?php if ($items)
+                                        if (in_array(1, $items)) echo 'checked'; ?>>
                                 Inkluder inngående balanse
                             </label>
 
                             <label>
                                 <input type="checkbox" name="items[]" value="2"
-                                    <?php if (in_array(2, $items)) echo 'checked'; ?>>
+                                    <?php if ($items)
+                                        if (in_array(2, $items)) echo 'checked'; ?>>
 
                                 Inkluder buntnr
                             </label>
 
                             <label>
                                 <input type="checkbox" name="items[]" value="3"
-                                    <?php if (in_array(3, $items)) echo 'checked'; ?>>
+                                    <?php if ($items)
+                                        if (in_array(3, $items)) echo 'checked'; ?>>
                                 Item 3
                             </label>
                         </div>
@@ -565,7 +560,7 @@
                             <th style="width: 30px;">Nr</th>
                             <th style="width: 50px;">Ref</th>
                             <th style="width: 20px;">Art</th>
-                            <th style="width: 20px;">Bilag</th>
+                            <th style="width: 50px;">Bilag</th>
                             <th style="width: 200px;">Dato</th>
                             <th style="width: 20px;">Debet</th>
                             <th style="width: 20px;">Kredit</th>
@@ -599,10 +594,10 @@
                                             value="<?php echo $hist->bilagsart ?>" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>bilagsart"></input>
                                     </td>
                                     <td>
-                                        <input type="text" size="5" class="inp" value="<?php echo $hist->Bilag ?>"></input>
+                                        <input type="text" size="250" class="inp" value="<?php echo $hist->Bilag ?>"></input>
                                     </td>
                                     <td>
-                                        <input type="text" size="10" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>date" value="<?php echo $date  ?>"></input>
+                                        <input type="text" size="15" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>date" value="<?php echo $date  ?>"></input>
                                     </td>
                                     <td>
                                         <input type="text" size="8" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>debet" value="<?php echo $hist->debet ?>"></input>
@@ -717,9 +712,9 @@
             console.log("toggleDropdown", dropdown);
             dropdown.style.display =
                 dropdown.style.display === "block" ? "none" : "block";
-                console.log(dropdown.style.display)
-                if (dropdown.style.display === "none") {
-                    document.getElementById("myForm").submit();
-                }
+            console.log(dropdown.style.display)
+            if (dropdown.style.display === "none") {
+                document.getElementById("myForm").submit();
+            }
         }
     </script>
