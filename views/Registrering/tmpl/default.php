@@ -242,7 +242,7 @@ $bilag = $oppstartvar['bilagnr'];
 $buntnr = $oppstartvar['buntnr'];
 $ref = $oppstartvar['ref'];
 $transer = $model->transer($regnskapsar);
-$histsjekk=false;
+$histsjekk=true;
 
 $konfig = json_decode($firma->konfig);
 
