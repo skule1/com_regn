@@ -155,7 +155,8 @@ $wa->registerAndUseScript(
 
 
 
-
+if (isset($_GET["var1"]))
+    $var1 = $_GET["var1"];
 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -187,6 +188,12 @@ include 'fc.php';
 <?php
 
 $items = [];
+
+// if (isset($_GET['items'])) {
+//     $items = $_GET['items'];
+// }
+
+
 $session = Factory::getSession();
 $session->set('startpnt', '-1');
 
@@ -203,6 +210,26 @@ if ($firma->regnskapsar == 'Alle') {
     $firma->regnskapsar = date("Y");
     $model->oppdater_regnskapsar($firma->regnskapsar);
 }
+$konfig = $firma->konfig;
+$konfigobj = json_decode($konfig);
+if (property_exists($konfigobj, 'reg')) {
+    $regobj = $konfigobj->reg;
+} else {
+    $regobj = new stdClass();
+    $regobj->sjekkhist = 'ddd';
+    $konfigobj->reg = $regobj;
+    $firma->konfig = json_encode($konfigobj);
+    $model->oppdater_firmakonfig($konfigobj);   // oppdater konfig i firma
+}
+
+
+
+
+// if (isset($_GET['items'])) {
+//     $items = $_GET['items'];
+// }
+
+
 $sistepost = $model->sistepost();
 $regnskapsarliste = $model->regnskapsarliste();
 $kontoer = $model->kontoer();
@@ -215,6 +242,7 @@ $bilag = $oppstartvar['bilagnr'];
 $buntnr = $oppstartvar['buntnr'];
 $ref = $oppstartvar['ref'];
 $transer = $model->transer($regnskapsar);
+$histsjekk=false;
 
 $konfig = json_decode($firma->konfig);
 
@@ -239,24 +267,6 @@ if (isset($_GET['valgt_ar'])) {
 
 
 
-// if (isset($_GET['items'])) {
-//     $items = $_GET['items'];
-//     if (in_array(1, $items))
-//         echo "HistSjekk ";
-//     if (in_array(2, $items))
-//         echo "Valuta ";
-//     if (in_array(3, $items))
-//         echo "Avgifter ";
-//     if (in_array(4, $items))
-//         echo "Prosjekt ";
-//     if (in_array(5, $items))
-//         echo "Avd ";
-//     if (in_array(6, $items))
-//         echo "Rediger ";
-// } else
-//     echo 'Velg funksjoner';
-
-
 
 ?>
 
@@ -264,6 +274,8 @@ if (isset($_GET['valgt_ar'])) {
 
 <!--div class="container mt-5"-->
 <form id="myForm1" action="" method="GET" style=" margin-left: 20px;">
+    <!-- <input type="hidden" name="var1" id="var1">
+    <input type="text" name="search"> -->
     Regnskapsår:
     <?php
     // $query = 'select  * from #__regn_trans;';
@@ -293,71 +305,131 @@ if (isset($_GET['valgt_ar'])) {
     <?php
 
     } else
-        echo $regnskapsar; ?>
+        echo $regnskapsar;
 
+    if (isset($_GET['items'])) {
+        $items = $_GET['items'];
+        $regobj = new stdClass();
+    } else {
+        $regobj =  $konfigobj->reg;
 
-
-
-
-
-
-
-    <div class="dropdown">
-        <button type="button" onclick="toggleDropdown10()">
+        foreach ($regobj as $property => $value) {
+            if ($value != '')
+                $items[] = $property;
+            //   echo $property . " = " . $value . "<br>";
+        }
+    };
+    $nr = count($items);
+    ?>
+    <div class="dropdown" style="width: 400px;">
+        <button type="button" onclick="toggleDropdown10(<?php echo $nr; ?>)">
             <?php
 
-            if (isset($_GET['items'])) {
-                $items = $_GET['items'];
-                if (in_array(1, $items))
-                    echo "HistSjekk ";
-                if (in_array(2, $items))
-                    echo "Valuta ";
-                if (in_array(3, $items))
-                    echo "Avgifter ";
-                if (in_array(4, $items))
-                    echo "Prosjekt ";
-                if (in_array(5, $items))
-                    echo "Avd ";
-                if (in_array(6, $items))
-                    echo "Rediger ";
+            if (in_array("sjekkhist", $items)) {
+                echo "HistSjekk ";
+                $histsjekk=true;
+                $regobj->sjekkhist = 'aktiv';
+            } else{
+                $regobj->sjekkhist = '';
+                $histsjekk=false;
+            }
+
+            if (in_array("valuta", $items)) {
+                echo "Valuta ";
+
+                $regobj->valuta = 'aktiv';
             } else
-                echo 'Velg funksjoner';
+                $regobj->valuta = '';
+
+            if (in_array("avgift", $items)) {
+                echo "Avgifter ";
+
+                $regobj->avgift = 'aktiv';
+            } else
+                $regobj->avgift = '';
+
+
+            if (in_array("prosj", $items)) {
+                echo "Prosjekt ";
+
+                $regobj->prosj = 'aktiv';
+            } else
+                $regobj->prosj = '';
+
+
+            if (in_array("avd", $items)) {
+                echo "Avd ";
+
+                $regobj->avd = 'aktiv';
+            } else
+                $regobj->avd = '';
+
+
+            if (in_array("red", $items)) {
+                echo "Rediger ";
+
+                $regobj->red = 'aktiv';
+            } else
+                $regobj->red = '';
+
+
+            // Oppdatere firmaregisteret
+
+
+            $konfigobj->reg = $regobj;
+            $firma->konfig = json_encode($konfigobj);
+            $model->oppdater_firmakonfig($konfigobj); // oppdater konfig i firma
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            // echo 'Velg funksjoner';
             ?>
         </button>
 
         <div id="checkboxes" class="dropdown-content">
             <label>
-                <input type="checkbox" name="items[]" value="1"
-                    <?php if (in_array(1, $items)) echo 'checked'; ?>>
+                <input type="checkbox" name="items[]" id="a1" value="sjekkhist"
+                    <?php if (in_array("sjekkhist", $items)) echo 'checked'; ?>>
                 Sjekke postering i historikk
             </label>
 
             <label>
-                <input type="checkbox" name="items[]" value="2"
-                    <?php if (in_array(2, $items)) echo 'checked'; ?>>
+                <input type="checkbox" name="items[]" id="a2" value="valuta"
+                    <?php if (in_array("valuta", $items)) echo 'checked'; ?>>
 
                 Valutakonvertering
             </label>
 
             <label>
-                <input type="checkbox" name="items[]" value="3"
-                    <?php if (in_array(3, $items)) echo 'checked'; ?>>
+                <input type="checkbox" name="items[]" id="a3" value="avgift"
+                    <?php if (in_array("avgift", $items)) echo 'checked'; ?>>
                 Avgiftsoppgjør
             </label>
             <label>
-                <input type="checkbox" name="items[]" value="3"
-                    <?php if (in_array(4, $items)) echo 'checked'; ?>>
+                <input type="checkbox" name="items[]" id="a4" value="avd"
+                    <?php if (in_array("avd", $items)) echo 'checked'; ?>>
                 Avdeling, Konsern
             </label>
 
             <label>
-                <input type="checkbox" name="items[]" value="4"
-                    <?php if (in_array(5, $items)) echo 'checked'; ?>>
+                <input type="checkbox" name="items[]" id="a5" value="prosj"
+                    <?php if (in_array("prosj", $items)) echo 'checked'; ?>>
                 Prosjekt, Kostnadsbærer, Ressurs, Aktivitet
             </label>
             <label>
-                <input type="checkbox" name="items[]" value="4"
-                    <?php if (in_array(6, $items)) echo 'checked'; ?>>
+                <input type="checkbox" name="items[]" id="a6" value="red"
+                    <?php if (in_array("red", $items)) echo 'checked'; ?>>
                 Redigere, endre verdier (loggføres)
             </label>
         </div>
@@ -365,17 +437,7 @@ if (isset($_GET['valgt_ar'])) {
 
 
 
-    <!-- 
-    Modus: <select id="modus" Name="modus" Size="Number_of_options" onchange="f_modus()" value="<?php echo $modus ?>">
-        <option value="standard" <?php if ($modus == 'standard')
-                                        echo ' selected>Standard';
-                                    else
-                                        echo '>Standard' ?> </option>
-        <option value="valuta" <?php if ($modus == 'valuta')
-                                    echo ' selected>Valuta';
-                                else
-                                    echo '>Valuta' ?> </option>
-    </select> -->
+
 
     <?php
     //  $regnskapar =  $_COOKIE['regnskapsar'];
@@ -537,7 +599,7 @@ if (isset($_GET['valgt_ar'])) {
         <!-- </div> -->
     </form>
     <br>
-    <form method="get" action="<?php echo $_SERVER['PHP_SELF']; ?>">
+    <form  id="myf" method="get" action="<?php echo $_SERVER['PHP_SELF']; ?>">
         <!--table style=" margin-left: 20px;"  -->
 
         <table style=" margin-left: 5px;" id="e" border="0" cellspacing="1" cellpadding="1">
@@ -857,16 +919,6 @@ echo '<br><br>'.$hh;;
             document.getElementById("dropdownList").classList.toggle("show");
         }
 
-        function toggleDropdown10() {
-            const dropdown = document.getElementById("checkboxes");
-            console.log("toggleDropdown", dropdown);
-            dropdown.style.display =
-                dropdown.style.display === "block" ? "none" : "block";
-            console.log(dropdown.style.display)
-            if (dropdown.style.display === "none") {
-                document.getElementById("myForm1").submit();
-            }
-        }
 
         document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
             cb.addEventListener('change', updateSelected);
@@ -906,8 +958,56 @@ echo '<br><br>'.$hh;;
                 document.getElementById("myDropdown").style.display = "none";
             }
         };
+
+
+        function toggleDropdown10A(a) {
+            const form = document.getElementById('myf');
+            form.action = '/index.php/bilagsregistrering?view=Registrering&var1=none';
+            form.method = 'GET'; // or 'GET'
+            alert(form.action);
+            form.submit();
+            //     console.log("toggleDropdown10",a);
+            //     // document.getElementById("var1").value = a;
+            //     const form = document.getElementById("myForm1");
+            //     // document.getElementById("myForm1").submit();
+            //     const url = new URL(window.location.href);
+            //     url.searchParams.set("var1", "none");
+            //     form.action = url.pathname + url.search;
+            //     console.log("Ret: ", url.pathname + url.search);
+            // //  form.submit();
+
+        }
+
+        function toggleDropdown10(a) {
+            const dropdown = document.getElementById("checkboxes");
+            const a1 = document.getElementById("a1").checked;
+            const a2 = document.getElementById("a2").checked;
+            const a3 = document.getElementById("a3").checked;
+            const a4 = document.getElementById("a4").checked;
+            const a5 = document.getElementById("a5").checked;
+            const a6 = document.getElementById("a6").checked;
+            console.log("toggleDropdown10", a1, a2, a3, a4, a5, a6);
+            dropdown.style.display =
+                dropdown.style.display === "block" ? "none" : "block";
+            console.log(dropdown.style.display);
+            const form = document.getElementById("myForm1");
+
+            if (dropdown.style.display === "none") {
+                let a = a1 || a2 || a3 || a4 || a5 || a6;
+                console.log("res:", a);
+                if (a == false) {
+                    console.log("submittet");
+
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("var1", "none");
+                    form.action = url.pathname + url.search;
+                    console.log("Ret: ", url.pathname + url.search);
+                }
+                form.submit();
+            }
+        }
     </script>
 
-    <script>
+    <!-- <script>
         const sistepost = <?php echo $sistepost; ?>;
-    </script>;
+    </script>; -->

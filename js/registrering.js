@@ -43,6 +43,10 @@ async function hent_ktoer() {
 }
 
 
+
+
+
+
 async function hent_art(art) {
     if (cons) console.log("hent_art", art);
     let result = '';
@@ -1951,16 +1955,16 @@ function toggleDropdown1() {
     document.getElementById("dropdownList").classList.toggle("show");
 }
 
-function toggleDropdown10() {
-    const dropdown = document.getElementById("checkboxes");
-    console.log("toggleDropdown", dropdown);
-    dropdown.style.display =
-        dropdown.style.display === "block" ? "none" : "block";
-    console.log(dropdown.style.display)
-    if (dropdown.style.display === "none") {
-        document.getElementById("myForm1").submit();
-    }
-}
+// function toggleDropdown10() {
+//     const dropdown = document.getElementById("checkboxes");
+//     console.log("toggleDropdown", dropdown);
+//     dropdown.style.display =
+//         dropdown.style.display === "block" ? "none" : "block";
+//     console.log(dropdown.style.display)
+//     if (dropdown.style.display === "none") {
+//         document.getElementById("myForm1").submit();
+//     }
+// }
 
 document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
     cb.addEventListener('change', updateSelected);
@@ -2005,19 +2009,19 @@ function toggleDropdown2() {
 
 async function oppdater_hist() {
     console.log('oppdater hist');
-        await $.ajax({
-            type: "POST",
-            //    url: "/components/com_regn/views/Registrering/tmpl/update.php",
-            url: "index.php?option=com_regn&task=registrering.oppdater_hist",
-            data: ({
-                mode: "oppdater_hist"
-            }),
-            cache: false,
-            success: function (tekst) {
-                //         console.log(tekst);
-                //window.
-                location.reload();
-            }
-        })
+    await $.ajax({
+        type: "POST",
+        //    url: "/components/com_regn/views/Registrering/tmpl/update.php",
+        url: "index.php?option=com_regn&task=registrering.oppdater_hist",
+        data: ({
+            mode: "oppdater_hist"
+        }),
+        cache: false,
+        success: function (tekst) {
+            //         console.log(tekst);
+            //window.
+            location.reload();
+        }
+    })
 }
 

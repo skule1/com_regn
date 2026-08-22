@@ -53,6 +53,20 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
             return []; // Handle database errors gracefully
         }
     }
+    public function oppdater_firmakonfig($firmakonfig)
+    {
+        $session = Factory::getSession();
+        $database = $this->get_database();
+        $db = $this->getDbo();
+        $query = $db->getQuery(true);
+        $query = 'update ' . $database . 'qo7sn_regn_firma set konfig=\'' . json_encode($firmakonfig) . '\';';
+        $db->setQuery((string) $query);
+        try {
+            $db->execute(true); // Returns 
+        } catch (RuntimeException $e) {
+            return []; // Handle database errors gracefully
+        }
+    }
 
     function startvariable($ar)
     {
@@ -169,7 +183,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
             if ($ar == 'Alle') {
                 $firma->regnskapsar = date("Y");
                 $this->oppdater_regnskapsar($firma->regnskapsar);
-                $ar= $firma->regnskapsar;
+                $ar = $firma->regnskapsar;
             }
             $query = $db->getQuery(true);
             $query = 'select Dato from ' . $database . 'qo7sn_regn_hist where YEAR(Dato)=' . $ar . ' order by Ref desc limit 1;';
@@ -312,7 +326,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         $query = $db->getQuery(true);
         $query = 'select * from ' . $database . 'qo7sn_regn_trans order by Ref;';
         $db->setQuery((string) $query);
-  
+
         try {
             return $db->loadObjectlist(); // Returns 
         } catch (RuntimeException $e) {
