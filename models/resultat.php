@@ -97,6 +97,23 @@ class RegnModelResultat extends ListModel
         }
     }
 
+    function periodenr($periodenavn)
+    {
+        $database = $this->get_database();
+        $db = $this->getDbo();
+        $query = $db->getQuery(true);
+        $query = 'select * from  ' . $database . 'qo7sn_regn_perioder where periodenavn="' . $periodenavn . '";';
+        $db->setQuery((string) $query);
+        try {
+            $retur = $db->loadResult(); // Returns 
+            return $retur;
+        } catch (RuntimeException $e) {
+            return []; // Handle database errors gracefully
+        }
+    }
+
+
+
     function startvariable()
     {
 
@@ -208,7 +225,10 @@ class RegnModelResultat extends ListModel
 
     public function saldoliste($mode, $ar, $periode)
     {
-
+        if (($periode == '') or ($periode == "Alle"))
+            $periode = 'Januar';
+        if (!is_int($periode))
+            $periode = $this->periodenr($periode);
         $database = $this->get_database();
         $db = $this->getDbo();
         $query = $db->getQuery(true);

@@ -12,6 +12,9 @@
 
         }
 
+        .inp {
+            text-align: right;
+        }
 
 
         .dropdown {
@@ -108,6 +111,10 @@
         }
     </style>
 
+
+
+
+
     <!-- <body><div class="dropdown"><button class="dropdown-button" onclick="toggleDropdown()">Select items </button><div class="dropdown-content" id="dropdownList"><label><input type="checkbox" value="Apple">Apple</label><label><input type="checkbox" value="Banana">Banana</label><label><input type="checkbox" value="Orange">Orange</label><label><input type="checkbox" value="Pear">Pear</label><label><input type="checkbox" value="Grapes">Grapes</label></div></div><p>Selected: <span id="selectedItems"></span></p> -->
 
     <h1>
@@ -115,6 +122,8 @@
     </h1>
 
     <?php
+
+
     function konverterDato($dato)
     {
         $date = new DateTime($dato);
@@ -134,6 +143,23 @@
      */
 
     use Joomla\CMS\Factory;
+
+
+    $wa = JFactory::getApplication()
+        ->getDocument()
+        ->getWebAssetManager();
+    $wa->useScript('jquery');
+    $wa->registerAndUseStyle(
+        'com_regn.style',
+        'components/com_regn/css/registrering.css'
+    );
+    $wa->registerAndUseScript(
+        'com_regn.script',
+        'components/com_regn/js/hist.js',
+        [],
+        ['defer' => true]
+    );
+
 
     // $wa = Factory::getApplication()
     //     ->getDocument()
@@ -173,20 +199,6 @@
     // );
 
 
-    $wa = JFactory::getApplication()
-        ->getDocument()
-        ->getWebAssetManager();
-    $wa->useScript('jquery');
-    $wa->registerAndUseStyle(
-        'com_regn.style',
-        'components/com_regn/css/felles.css'
-    );
-    $wa->registerAndUseScript(
-        'com_regn.script',
-        'components/com_regn/js/hist.js',
-        [],
-        ['defer' => true]
-    );
 
 
 
@@ -223,9 +235,15 @@
     //     $kon["saldovisning"] = "ja";
     // }
 
-
+    $sethist = new stdClass();
+    $sethist->inngb = false;
+    $sethist->buntnr = false;
+    $sethist->valuta = false;
+    $sethist->rediger = false;
 
     $firma->konfig = json_encode($kon);
+    $konfig = json_decode($firma->konfig);
+    $konfig->sethist =  $sethist;
     $model->oppdater_firma($firma);  // oppdaterer konfig
     $saldovisning = $kon["saldovisning"];
     $regnskapsar = $firma->regnskapsar;
@@ -237,6 +255,8 @@
     }
     $count = 20;
     $periode = $firma->periode;
+    if (!$periode)
+        $periode = "Alle";
     $filter = "";
     $perioder = $model->perioder(0);
     $bunter = $model->bunter($regnskapsar, $model->periode($periode)["nr"]);
@@ -321,8 +341,8 @@
     if (isset($_GET["valg_ar"])) {
 
 
-
-        $items = $_GET['items'];
+        if (isset($_GET['items']))
+            $items = $_GET['items'];
 
         if ($_GET['valg_ar'])
             $regnskapsar = $_GET['valg_ar'];
@@ -431,11 +451,11 @@
                         $nr = 0;
                         while ($nr < count($perioder)): {
                                 //echo $mes[$nr++].'<br>';
-                                //  if ($perioder[$nr]->Periodenavn != "Alle perioder")
-                                if ($perioder[$nr]->Periodenavn == $periode)
-                                    echo '<option value=' . $perioder[$nr]->Periodenavn . ' selected>' . $perioder[$nr]->Periodenavn . '</option>';
+                                //  if ($perioder[$nr]->periodenavn != "Alle perioder")
+                                if ($perioder[$nr]->periodenavn == $periode)
+                                    echo '<option value=' . $perioder[$nr]->periodenavn . ' selected>' . $perioder[$nr]->periodenavn . '</option>';
                                 else
-                                    echo '<option value=' . $perioder[$nr]->Periodenavn . '>' . $perioder[$nr]->Periodenavn . '</option>';
+                                    echo '<option value=' . $perioder[$nr]->periodenavn . '>' . $perioder[$nr]->periodenavn . '</option>';
                                 $nr++;
                             }
                         endwhile;
@@ -490,7 +510,10 @@
                                     echo "Inkluder buntnr,";
 
                                 if (in_array(3, $items))
-                                    echo "Item 3";
+                                    echo "Valuta";
+
+                                if (in_array(4, $items))
+                                    echo "Rediger";
                             } else
                                 echo 'Velg funksjoner';
                             ?>
@@ -516,7 +539,13 @@
                                 <input type="checkbox" name="items[]" value="3"
                                     <?php if ($items)
                                         if (in_array(3, $items)) echo 'checked'; ?>>
-                                Item 3
+                                Valuta
+                            </label>
+                            <label>
+                                <input type="checkbox" name="items[]" value="3"
+                                    <?php if ($items)
+                                        if (in_array(4, $items)) echo 'checked'; ?>>
+                                Rediger
                             </label>
                         </div>
                     </div>
@@ -537,7 +566,7 @@
                             if ($bunt1 == $bunt->Buntnr)
                                 echo '<option value=' . $bunt->Buntnr  . ' selected>' . $bunt->Buntnr . '</option>';
                             else
-                                echo '<option value=' . $bunt->Buntnr . '>' . $bunt->Buntnr . ' | ' . $bunt->Dato . '|' . $bunt->cnt . '</option>';
+                                echo '<option value=' . $bunt->Buntnr . '>' . $bunt->Buntnr . ' | ' . $bunt->dato . '|' . $bunt->cnt . '</option>';
                         }
                         ?>
                     </select>
@@ -550,7 +579,7 @@
                 </td>
             </tr>
         </table>
-        <div class="outer-wrappperr">
+        <!-- <div class="outer-wrappperr"> -->
             <div class="table-wrapper">
                 <table class="content-table">
 
@@ -572,15 +601,16 @@
                     <tbody>
                         <?php
                         $nr1 = 0;
+
                         foreach ($histliste as $hist) {
-                            $year = date("Y", strtotime($hist->Dato));
+                            $year = date("Y", strtotime($hist->dato));
                             //      if ($year == $regnskapsar)
                             // if ($nr1++ < $count)
                             //     if (($hist->Bilag != 0) || (($hist->Bilag == 0) && ($saldovisning == "ja"))) 
 
                             {
 
-                                $date1  = new DateTime($hist->Dato);
+                                $date1  = new DateTime($hist->dato);
                                 $date = $date1->format('d.m.Y');
                         ?>
                                 <tr>
@@ -594,13 +624,13 @@
                                             value="<?php echo $hist->bilagsart ?>" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>bilagsart"></input>
                                     </td>
                                     <td>
-                                        <input type="text" size="250" class="inp" value="<?php echo $hist->Bilag ?>"></input>
+                                        <input type="text" size="5" class="inp" value="<?php echo $hist->bilag ?>"></input>
                                     </td>
                                     <td>
-                                        <input type="text" size="15" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>date" value="<?php echo $date  ?>"></input>
+                                        <input type="text" style="text-align: right;" size="8" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>date" value="<?php echo $date  ?>"></input>
                                     </td>
                                     <td>
-                                        <input type="text" size="8" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>debet" value="<?php echo $hist->debet ?>"></input>
+                                        <input type="text" size="8" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>debet" value="<?php echo $hist->debet ?>"></input>
                                     </td>
                                     <td>
                                         <input type="text" size="8" class="inp" onchange="changepost(<?php echo $hist->ref ?>)" id="<?php echo $hist->ref ?>kredit" value="<?php echo $hist->kredit ?>"></input>
@@ -612,7 +642,7 @@
                                     </td>
                                     <td>
                                         <input type="text" style=" text-align: left;  padding-left: 10px; width:150px" class="inp"
-                                            value="<?php echo $hist->Tekst ?>"></input>
+                                            value="<?php echo $hist->tekst ?>"></input>
                                     </td>
                                     <td>
                                         <input type="text" style=" text-align: left;  padding-left: 10px; width: 300px;" class="inp"
@@ -626,7 +656,7 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        <!-- </div> -->
     </form>
 
 
@@ -671,50 +701,5 @@
             // })
             // }
 
-        }
-
-
-        function toggleDropdown1() {
-            document.getElementById("dropdownList").classList.toggle("show");
-        }
-
-        document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
-            cb.addEventListener('change', updateSelected);
-        });
-
-        function updateSelected() {
-            const selected = [];
-            document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
-                .forEach(cb => selected.push(cb.value));
-
-            document.getElementById("selectedItems").textContent =
-                selected.join(", ");
-
-            document.querySelector(".dropdown-button").textContent =
-                selected.length ? selected.join(", ") : "Select items";
-        }
-
-        // Close dropdown when clicking outside
-        window.onclick = function(event) {
-            if (!event.target.matches('.dropdown-button')) {
-                document.querySelectorAll(".dropdown-content").forEach(dd => {
-                    dd.classList.remove("show");
-                });
-            }
-        }
-
-
-
-
-
-        function toggleDropdown() {
-            const dropdown = document.getElementById("checkboxes");
-            console.log("toggleDropdown", dropdown);
-            dropdown.style.display =
-                dropdown.style.display === "block" ? "none" : "block";
-            console.log(dropdown.style.display)
-            if (dropdown.style.display === "none") {
-                document.getElementById("myForm").submit();
-            }
         }
     </script>

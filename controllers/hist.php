@@ -73,7 +73,7 @@ class RegnControllerHist extends BaseController
 
         $query = $db->getQuery(true);
         $query = 'update  ' . $database . 'qo7sn_regn_hist set '
-            . 'debet="' . $debet . '", kredit="' . $kredit . '", belop="' . $belop . '",bilagsart="' . $bilagsart . '", Dato="' . $date . '"'
+            . 'debet="' . $debet . '", kredit="' . $kredit . '", belop="' . $belop . '",bilagsart="' . $bilagsart . '", dato="' . $date . '"'
             . 'where ref=' . $ref;
         $db->setQuery((string) $query);
         try {

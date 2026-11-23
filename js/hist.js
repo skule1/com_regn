@@ -1,31 +1,5 @@
 //alert("hist");
-const b1 = document.getElementById("b1").value;
-const b2 = document.getElementById("b2").value;
-const b3 = document.getElementById("b3").value;
-const b4 = document.getElementById("b4").value;
-//console.log('bnt', bnt);
-if (bnt == 0) {
-    b1.disabled = true;
-    b2.disabled = true;
-}
-else if ((bnt == -1) || (bnt == maxbnt)) {
-    b4.disabled = true;
-    b3.disabled = true;
-}
-else {
-    b1.disabled = false;
-    b2.disabled = false;
-    b4.disabled = false;
-    b3.disabled = false;
-}
 
-if (histantall < histcount) {
-    document.getElementById("b1").style.display = "none";;
-    document.getElementById("b2").style.display = "none";;
-    document.getElementById("b3").style.display = "none";;
-    document.getElementById("b4").style.display = "none";;
-
-}
 
 
 async function changepost(ref) {
@@ -55,19 +29,6 @@ async function changepost(ref) {
     })
     document.getElementById("myForm").submit();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 function valg(kto) {
@@ -206,4 +167,45 @@ async function f_sort() {
         }
     })
 
+}
+
+function toggleDropdown1() {
+    document.getElementById("dropdownList").classList.toggle("show");
+}
+
+document.querySelectorAll('#dropdownList input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', updateSelected);
+});
+
+function updateSelected() {
+    const selected = [];
+    document.querySelectorAll('#dropdownList input[type=checkbox]:checked')
+        .forEach(cb => selected.push(cb.value));
+
+    document.getElementById("selectedItems").textContent =
+        selected.join(", ");
+
+    document.querySelector(".dropdown-button").textContent =
+        selected.length ? selected.join(", ") : "Select items";
+}
+
+// Close dropdown when clicking outside
+window.onclick = function (event) {
+    if (!event.target.matches('.dropdown-button')) {
+        document.querySelectorAll(".dropdown-content").forEach(dd => {
+            dd.classList.remove("show");
+        });
+    }
+}
+
+
+function toggleDropdown() {
+    const dropdown = document.getElementById("checkboxes");
+    console.log("toggleDropdown", dropdown);
+    dropdown.style.display =
+        dropdown.style.display === "block" ? "none" : "block";
+    console.log(dropdown.style.display)
+    if (dropdown.style.display === "none") {
+        document.getElementById("myForm").submit();
+    }
 }

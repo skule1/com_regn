@@ -99,7 +99,7 @@ class RegnModelSaldoliste extends ListModel
         }
     }
 
-    public function oppdater_firma($firma)
+    public function oppdater_firma4($firma)
     {
 
 
@@ -164,56 +164,80 @@ class RegnModelSaldoliste extends ListModel
         // $db = $this->getDbo();
         $query = $db->getQuery(true);
         //     $query = 'update ' . $database . 'qo7sn_regn_firma set regnskapsar=' . $firma->regnskapsar . ', periode="' . $firma->periode . '"; ';
-        $query = 'update ' . $database . 'qo7sn_regn_firma set regnskapsar=' . $firma->regnskapsar . '"; ';
+        $query = 'update ' . $database . 'qo7sn_regn_firma set regnskapsar="' . $firma->regnskapsar . '", konfig="' . $firma->konfig . '"; ';
         $db->setQuery((string) $query);
-        $res = $db->execute();
-        //  return $message;
+        try {
+            $ret = $db->execute();
+            return $ret;
+        } catch (Exception $e) {
+            echo 'Error generer saldoliste ' . $e->getMessage() . '<br>';
+        }
     }
+
+
+
+
+
+    function oppdater_firma($firma)
+    {
+
+        $database = $this->get_database();
+        $db = $this->getDbo();
+        $sql = $db->getQuery(true);
+        $sql = 'update ' . $database . 'qo7sn_regn_firma set firmanavn="' . $firma->firmanavn . '"
+            , postnr="' . $firma->postnr . '"
+            , poststed="' . $firma->poststed . '"
+            , regnskapsar="' . $firma->regnskapsar . '"
+            , epost="' . $firma->epost . '"
+            , telefon="' . $firma->telefon . '"
+            , adresse="' . $firma->adresse . '"
+            , regnskapsmal="' . $firma->regnskapsmal . '"
+            , kontomal="' . $firma->kontomal . '"
+            , kontomal="' . $firma->kontomal . '"
+            , kontaktperson="' . $firma->kontaktperson . '"
+            ,konfig=\''. $firma->konfig. '\';';
+
+
+
+        //     . ', regnskapsar="' . $firma->regnskapsar . '", orgnr="' . $firma->orgnr . '", epost="' . $firma->epost . '", '
+        //     . 'telefon="' . $firma->telefon . '", adresse="' . $firma->adresse . '", postnr="' . $firma->postnr . '", '
+        //     . 'poststed="' . $firma->poststed . '", kontonr="' . $firma->kontonr . '", '
+        //     . 'faktura_tekst="' . $firma->faktura_tekst . '", faktura_ekstra="' . $firma->faktura_ekstra . '", '
+        //     . 'faktura_mva="' . $firma->faktura_mva . '", faktura_kundeinfo="' . $firma->faktura_kundeinfo . '", '
+        //     . 'faktura_levinfo="' . $firma->faktura_levinfo . '", faktura_varelinjer="' . $firma->faktura_varelinjer . '", '
+        //     . 'faktura_tekst_bunn="' . $firma->faktura_ tekst_bunn . '", faktura_egenref="' . $firma->faktura_egenref . '", '
+        //     . 'faktura_lev_egenref="' . $firma->faktura ->lev_egenref . '", faktura_lev_mva="' . $firma->faktura_lev_mva . '";';
+        // //  . ' where ID=1;';           
+        $db->setQuery((string) $sql);
+        try {
+            $ret = $db->execute();
+        } catch (Exception $e) {
+            echo 'Error oppdater firmareg: ' . $e->getMessage() . '<br>';
+        }
+
+        $sql = $db->getQuery(true);
+        $sql = 'update qo7sn_users set name="' . $firma->firmanavn . '", email="' . $firma->epost . '" where username="' . $firma->brukernavn . '";';
+        $db->setQuery((string) $sql);
+        try {
+            $ret = $db->execute();
+        } catch (Exception $e) {
+            echo 'Error oppdater firmareg: ' . $e->getMessage() . '<br>';
+        }
+    }
+
+
+
+
+
+
 
     public function saldoliste($ar)
     {
+
+
         $database = $this->get_database();
-        // $db = JFactory::getDBO();
-
         $db = $this->getDbo();
-
-
-        //$db = \Joomla\CMS\Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
-
-        // Define your table and column names (ensure prefix #__ is used)
-
-        // Check if the column exists
-        $query = 'SHOW COLUMNS FROM ' . $database . 'qo7sn_regn_saldo LIKE "saldo";';
-        $db->setQuery($query);
-        $column = $db->loadObject();
-
-        // If the column is null, it doesn't exist—so create it
-        if (!$column) {
-            $alterQuery = 'ALTER TABLE ' . $database . 'qo7sn_regn_saldo ADD saldo Decimal(20,2) NULL AFTER belop;';
-            $db->setQuery($alterQuery);
-            $db->execute();
-            echo "Column created!";
-        } else {
-            echo "Column already exists.";
-        }
-
-
-
-
-
-
-
-
-
-
-        $query = $db->getQuery(true);
-        $query = 'select a.saldo,ar,periode,kto,a.belop,navn,c.resbal from ' . $database . 'qo7sn_regn_saldo a '
-            //    $query = 'select * from ' . $database . 'qo7sn_regn_saldo a '
-            . ' INNER join ' . $database . 'qo7sn_regn_regnskapsar b '
-            . ' INNER JOIN ' . $database . 'qo7sn_regn_kto c  '
-            . ' INNER JOIN  ' . $database . 'qo7sn_regn_perioder d '
-            . ' ON a.periode=d.nr and  a.ar=b.regnskapsar AND   a.kto =c.Ktonr where a.ar=' . $ar
-            . ' ORDER BY b.regnskapsar,c.Ktonr,d.nr ;';
+        $query = 'SELECT  a.saldo,ar,periode,kto,a.belop,c.navn,c.resbal  FROM '.$database.'qo7sn_regn_saldo a left   join   '.$database.'qo7sn_regn_kto c  ON a.kto=c.ktonr where ar='.$ar.'  ORDER BY kto,periode;';
 
         $db->setQuery((string) $query);
         try {
@@ -223,6 +247,50 @@ class RegnModelSaldoliste extends ListModel
             echo 'Error generer saldoliste ' . $e->getMessage() . '<br>';
         }
     }
+
+
+
+
+
+
+
+
+
+    // $database = $this->get_database();
+    // $db = $this->getDbo();
+    // $query = 'SHOW COLUMNS FROM ' . $database . 'qo7sn_regn_saldo LIKE "saldo";';
+    // $db->setQuery($query);
+    // $column = $db->loadObject();
+
+    // // If the column is null, it doesn't exist—so create it
+    // if (!$column) {
+    //     $alterQuery = 'ALTER TABLE ' . $database . 'qo7sn_regn_saldo ADD saldo Decimal(20,2) NULL AFTER belop;';
+    //     $db->setQuery($alterQuery);
+    //     $db->execute();
+    //     echo "Column created!";
+    // } else {
+    //     echo "Column already exists.";
+    // }
+
+
+
+    //     $query = $db->getQuery(true);
+    //     $query = 'select a.saldo,ar,periode,kto,a.belop,navn,c.resbal from ' . $database . 'qo7sn_regn_saldo a '
+    //         //    $query = 'select * from ' . $database . 'qo7sn_regn_saldo a '
+    //         . ' INNER join ' . $database . 'qo7sn_regn_regnskapsar b '
+    //         . ' INNER JOIN ' . $database . 'qo7sn_regn_kto c  '
+    //         . ' INNER JOIN  ' . $database . 'qo7sn_regn_perioder d '
+    //         . ' ON a.periode=d.nr and  a.ar=b.regnskapsar AND   a.kto =c.Ktonr where a.ar=' . $ar
+    //         . ' ORDER BY b.regnskapsar,c.Ktonr,d.nr ;';
+
+    //     $db->setQuery((string) $query);
+    //     try {
+    //         $ret = $db->loadObjectList();
+    //         return $ret;
+    //     } catch (Exception $e) {
+    //         echo 'Error generer saldoliste ' . $e->getMessage() . '<br>';
+    //     }
+    // }
 
     public function arliste()
     {

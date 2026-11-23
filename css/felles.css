@@ -1,135 +1,36 @@
-.content-table {
-    border-collapse: collapse;
-    color:black;
-    /*  margin:125px 100px, 100px,100px;*/
-    /*   font-size: 0.9em;
-/*    min-width: 800px;*/
-    width: 100%";
+  .table-container {
+        width: 100%;
+        height: 1500px;
+        overflow-y: auto;
+        overflow-x: auto;
+        /*border: 1px solid #888;*/
+    }
 
-}
+    table.mytable {
+        width: 100%;
+        border-collapse: collapse;
+    }
 
-.content-table thead tr {
-    background-color: #7c927d;
-    color: #ffffff;
-    text-align: left;
-    font-weight: bold;
-    padding: 7px 20px;
-    height: 20px;
-    margin: 7px 20px 20px 20px;
-    width: 100%;
-    position: sticky;
-    top: 0px;
-}
+    .mytable th {
+        position: sticky;
+        top: 0;
+        background-color: #24476b;
+        color: white;
+        padding: 10px;
+        text-align: left;
+       /* border: 1px solid #aaa;*/
+        z-index: 2;
+    }
 
-,
-.content-table thead th {
-    padding: 7px 20px;
-    margin: 7px 20px;
+    .mytable td {
+        padding: 8px;
+       /* border: 1px solid #ccc;*/
+    }
 
-}
+    .mytable tr:nth-child(even) {
+        background-color: #e8e8e8;
+    }
 
-
-.content-table th,
-.content-table td {
-    padding: 1px 5px;
-
-}
-
-
-.content-table tbody tr {
-    border-bottom: 1px solid #dddddd;
-    width: 100%";
-
-}
-
-
-.content-table tbody tr:nth-of-type(even) {
-    background-color: #f3f3f3;
-    width: 100%";
-
-}
-
-.content-table tbody tr:last-of-type {
-    border-bottom: 2px solid #e0f5f1;
-}
-
-.inp,
-select {
-    background: transparent;
-    border-width: 0px;
-    width: 100%;
-    padding: 5px;
-    margin: 4px 0;
-    display: inline-block;
-
-    box-sizing: border-box;
-}
-
-.form {
-    box-sizing: border-box;
-    width: 100%;
-    /*  margin: 0px 0px 0px 50px;
-    /* include padding in size  /
-    transition: border-color 0.3s, box-shadow 0.3s;
-    /*background-color: rgb(231, 217, 199); /
-    /* smooth effects */
-}
-
-.rr,
-select {
-    background-color: rgb(241, 237, 231);
-    padding: 2px;
-}
-
-
-
-.buttond {
-    background-color: #2925a5ff;
-    color: white;
-
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.buttond,
-.ttd {
-    padding: 2px 2px;
-    margin: 2px 2px;
-    text-align: center;
-    border: 1px solid #01060c;
-    width: 30px;
-
-    /* The core property for rounding */
-    border-radius: 5px;
-}
-
-.table-wrapper {
-    max-height: 1200px;
-    overflow-y: scroll;
-}
-
-.setting {
-    /*background-color: rgb(73, 52, 20);*/
-    background-color: rgb(241, 237, 231);
-    width: 100%;
-    border: 0px solid black;
-    /*   margin: 7px 20px 20px 20px;*/
-    margin-bottom: 20px;
-    padding: 15px 15px 15px 15px;
-}
-
-.setting tr {
-    padding: 15px 15px 15px 15px;
-}
-
-.setting input[type="text"],
-.setting select {
-
-    text-align: center;
-    background-color: rgb(241, 237, 231);
-
-    width: 100px;
-    border: 0.5px solid #a2a3bd73;
-}
-
+    .mytable tr:nth-child(odd) {
+        background-color: white;
+    }

@@ -1,3 +1,64 @@
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.accept {
+    background: #28a745;
+    color: white;
+}
+
+.reject {
+    background: #dc3545;
+    color: white;
+}
+
+
+.icons {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-color: yellow;
+    cursor: pointer;
+    width: 30px;
+}
+
+
+
+.inp {
+    text-align: right;
+}
+
+
+
+
 body {
     background-color: rgb(39, 56, 56);
 }
@@ -7,9 +68,9 @@ form {
     background-color: white;
 }
 
-h1A {
+.h1A {
     color: red;
-    border: 1px solid  ;
+    border: 1px solid;
 }
 
 p {
@@ -151,48 +212,7 @@ td {
     border-bottom: 2px solid #e0f5f1;
 }
 
-/*
-    .dropdown {
-        position: relative;
-        display: inline-block;
-        border: 1px solid #999;
-        
-    }
 
-    .dropdown-content {
-        display: none;
-        position: absolute;
-        background: white;
-        border: 1px solid #999;
-        padding: 5px;
-        z-index: 1000;
-    }
-
-    .dropdown-content label {
-        display: block;
-        padding: 5px;
-        white-space: nowrap;
-    }
-
-    .dropdown-content label:hover {
-        background: #eee;
-    }
-
-    */
-
-.dropdown {
-    position: relative;
-    display: inline-block;
-    width: 250px;
-    background: transparent;
-}
-
-.dropdown button {
-    width: 100%;
-    cursor: pointer;
-    border: 1px solid #999;
-    text-align: center;
-}
 .divst {
 
     border-width: 0ch;
@@ -201,7 +221,7 @@ td {
 .dropdown-content {
     display: none;
     position: absolute;
-    background-color: gray;
+    /*background-color: gray;*/
     min-width: 100%;
     border: 1px solid #999;
     max-height: 500px;
@@ -211,7 +231,7 @@ td {
 
 .dropdown-content label {
     display: block;
-    padding: 8px;
+    /* padding: 8px;*/
     cursor: pointer;
 
     background-color: white;
@@ -226,19 +246,19 @@ td {
 }
 
 
-/*
 .dropdown {
     position: relative;
     display: inline-block;
+    /*    border: 1px solid #200505;*/
     width: 250px;
 }
 
 .dropdown-button {
     width: 100%;
     padding: 8px;
-    border: 1px solid #ccc;
+    /*border: 1px solid #3f1111;*/
     cursor: pointer;
-    background: white;
+    background: rgb(46, 12, 12);
     text-align: left;
 }
 
@@ -246,9 +266,9 @@ td {
     display: none;
     position: absolute;
     width: 100%;
-    border: 1px solid #ccc;
+    border: 1px solid #200505;
     background: white;
-    max-height: 200px;
+    max-height: 300px;
     overflow-y: auto;
     z-index: 1000;
 }
@@ -262,4 +282,3 @@ td {
 .dropdown-content label:hover {
     background: #f0f0f0;
 }
-    */

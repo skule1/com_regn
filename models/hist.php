@@ -160,7 +160,7 @@ class RegnModelHist extends ListModel
         else {
             $year = date("Y");
             //   $this->leggtil_regnskapsar($year);
-            $query = 'insert into ' . $database . 'qo7sn_regn_regnskapsar set Regnskapsar=' . $year . ';';
+            $query = 'insert into ' . $database . 'qo7sn_regn_regnskapsar set regnskapsar=' . $year . ';';
             $db->setQuery((string) $query);
             try {
                 $db->execute();
@@ -188,7 +188,7 @@ class RegnModelHist extends ListModel
         if ($bunt == "Alle")
             $query = 'select *  from ' . $database . 'qo7sn_regn_hist order by Buntnr,Dato;';
         else
-            $query = 'select *  from ' . $database . 'qo7sn_regn_hist where Buntnr=' . $bunt . ' order by Bilag;';
+            $query = 'select *  from ' . $database . 'qo7sn_regn_hist where buntnr=' . $bunt . ' order by bilag;';
         $db->setQuery((string) $query);
         $messages = $db->loadObjectlist();
         return $messages;
@@ -198,7 +198,7 @@ class RegnModelHist extends ListModel
         $database = $this->get_database();
         $db = $this->getDbo();
         $query = $db->getQuery(true);
-        $query =  'select *  from ' . $database . 'qo7sn_regn_hist where Dato="' . $dato . '" order by Dato';
+        $query =  'select *  from ' . $database . 'qo7sn_regn_hist where dato="' . $dato . '" order by dato';
         $db->setQuery((string) $query);
         $messages = $db->loadObjectlist();
         return $messages;
@@ -224,15 +224,15 @@ class RegnModelHist extends ListModel
         $query = ' SELECT Buntnr,Dato,COUNT(Buntnr) as cnt FROM qo7sn_regn_hist';
         if ($regnskapsar)
             if ($regnskapsar != "Alle") {
-                $query .= ' where  YEAR(Dato)=' . $regnskapsar;
+                $query .= ' where  YEAR(dato)=' . $regnskapsar;
 
                 if ($periode)
                     if ($periode == "Alle")
-                        $query = 'and  MONTH(Dato)=' . $periode;
+                        $query = 'and  MONTH(dato)=' . $periode;
             } else
             if (!$periode)
                 if ($periode != 'Alle')
-                    $query .= ' where  MONTH(Dato)=' . $periode;
+                    $query .= ' where  MONTH(dato)=' . $periode;
         $query .= '  GROUP BY Buntnr ORDER BY Buntnr DESC;';
         $db->setQuery((string) $query);
         $messages = $db->loadObjectList();
@@ -248,9 +248,9 @@ class RegnModelHist extends ListModel
         if ($mode == '0')
             $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder  order by nr ';
         else if ($mode == '1')
-            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder  order by Periodenavn ';
+            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder  order by periodenavn ';
         else
-            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder  and Periodenavn="' . $mode . '";';
+            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder  and periodenavn="' . $mode . '";';
         $db->setQuery((string) $query);
         $messages = $db->loadObjectList();
         return $messages;
@@ -263,7 +263,7 @@ class RegnModelHist extends ListModel
         if ($periodenavn == "Alle")
             $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder order by nr;';
         else
-            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder where Periodenavn="' . $periodenavn . '";';
+            $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder where periodenavn="' . $periodenavn . '";';
         $db->setQuery((string) $query);
         $messages = $db->loadAssoc();
         return $messages;
@@ -286,7 +286,7 @@ class RegnModelHist extends ListModel
         //3600
         if ($periode == "Alle") {
             if ($regnskapsar != 'Alle')
-                $sql = 'select count(*) from ' . $database . 'qo7sn_regn_hist where year(Dato)="' . $regnskapsar .
+                $sql = 'select count(*) from ' . $database . 'qo7sn_regn_hist where year(dato)="' . $regnskapsar .
                     '" order by ' . $sort . ' ;';
             else {
                 $sql = 'select count(*) from ' . $database . 'qo7sn_regn_hist ' .
@@ -297,7 +297,7 @@ class RegnModelHist extends ListModel
                 $sql = 'select count(*) from ' . $database . 'qo7sn_regn_hist where ' .
                     '  MONTH(Dato)="' . $pernr["nr"] . '" order by ' . $sort . ' ;';
             else
-                $sql = 'select count(*) from ' . $database . 'qo7sn_regn_hist where year(Dato)="' . $regnskapsar .
+                $sql = 'select count(*) from ' . $database . 'qo7sn_regn_hist where year(dato)="' . $regnskapsar .
                     '" and MONTH(Dato)="' . $pernr["nr"] . '" order by ' . $sort . ' ;';
         }
         $db->setQuery((string) $sql);

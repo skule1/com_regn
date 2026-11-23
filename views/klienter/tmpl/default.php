@@ -6,21 +6,34 @@
 	<title>Min Registrering</title>
 </head>
 
+<script>
+	function aktiverbtn(btnid, mode) {
+		mode = !mode;
+		console.log("aktiver_btn", btnid, mode);
+		// document.getElementById(btnid).disabled = mode;
+		console.log("aktiver_btn", btnid, mode);
+	}
+</script>
+
+
+
 <?php
+
 //echo phpinfo();
 
 defined('_JEXEC') or die('Restricted access');
 echo '<h1>Klienter</h1>';
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Router\Route;
+// use Joomla\CMS\Router\Route;
+
 //	echo $this->loadTemplate('reg'); 
-$session = Factory::getSession();
+// $session = Factory::getSession();
 //$allSessionData = $session->all();
 
 
 
-$wa = JFactory::getApplication()
+$wa = Factory::getApplication()
 	->getDocument()
 	->getWebAssetManager();
 $wa->useScript('jquery');
@@ -35,12 +48,10 @@ $wa->registerAndUseScript(
 	['defer' => true]
 );
 
-
-
-echo 'default<br>';
-
-
+global $model;
 $model = $this->getModel('klienter');
+//$firma = $model->hent_firma();
+
 $session = Factory::getSession();
 $session->set('startpnt', '-1');
 
@@ -48,153 +59,247 @@ $user = Factory::getUser(); // henter fra joomla bruker tabellen
 $name = $user->name;
 $username = $user->username;
 
-//$firma = $model->firma(); //henter fra firmaregisteret på klientdatabasen
-// if (!$firma)
-// 	$$user->authProvider = $model->opprett_klient($username);  // oppretter firmaregisteret hvis det ikke finnes	
-// else
-// 	// må sjekke om klienten virkelig finnes i klientregistert og database:
-// $klient = $model->hent_klient1($user->authProvider);   // henter klientdata  fra klientdatabase hvis klienten finnes
-// $klienter = $model->klienter();
-// if (!$klient)  // slette databasedef hvis klienten ikke finnes
-// 	$klient = $model->opprett_klient_klient($user);
-// //	$user->authProvider = null;
-// // sjekke om firmaregistert finnes i databasen
-if (isset($_GET['kontoplan'])) {
-	echo $this->loadTemplate('kontoplan');
-	return;
-}
-
-if (isset($_GET['ny'])) {
-	echo $this->loadTemplate('ny');
-	return;
-}
-
-if (isset($_GET['ny'])) {
-	echo 'ny<br>';
-	// $database = $model->get_database();
-	if ($user->authProvider[0] != "r")
-		$user->authProvider = substr($user->authProvider, 1);
-	$model->oppdater_user($user);  // oppdaterer user i joomla og firma i klienten
-
-	// $model = $this->getModel('klienter');
-	$regnskapsar =   $model->ar();
-	$model->oppdater_saldo($regnskapsar);
-	$model->kopier_kto();
-}
-/*
-Xregyyyy - ny klient som ikke har gjennomført registrering, ingen firmainformasjon, ingen mal, ingen database
-$regyyyy - klient som har gjennomført registrering, har firmainform	, men mangler kontoplan
-regyyyy - klient som har gjennomført registrering og initialisering, har mal og database	
 
 
-*/
-
-
-// if ($name)
-// 	echo '<h5>Klient: ' . $user->name . '<br></h5>';
-// else {
-// 	$model->scann_klienter();
-// 	echo '<a href="https://example.com"><button>Go to Example</button></a>';
-// }
 if ($username) {
-	if (($user->authProvider)) { //} && ($firma)) {
-		$session->set('klient', $username);
-		if ($user->authProvider[0] == "r")
-			echo $this->loadTemplate('firma');
-		else if ($user->authProvider[0] == "X")
-			echo $this->loadTemplate('reg');
-		else if ($user->authProvider[0] == "$") // klientinfo oppdatert, fortsetter til kto
-			echo $this->loadTemplate('kto');
-	} else {   // henter regnskapsmal
-		$database = $model->opprett_klient($username);  // opprett ny databasemappe for klient, men ingen oppdatering av user og klienter
-		$database = "X" . $database;  // indikerer at det er en ny klient som må initialiseres	
-		$user->authProvider = $database;
-		$model->oppdater_user($user);  // oppdaterer user i joomla og firma i klienten
-		echo $this->loadTemplate('reg'); // hopper over til registrering
-		// 	$fil = $model->hent_filnavn();
-		// 	if ($fil)
-		// 		$model->hent_mal($database, $fil);
-
-		// 	$session->set('klient', $username);
-		// 	echo $this->loadTemplate('reg');  // dette siftes ut med initialiseringsprosedyre
-		// 	//	echo $this->loadTemplate('reg');  // dette siftes ut med initialiseringsprosedyre
+	if (isset($_GET['file']))
+	// if ($_GET['file'] == 'kontosetup')
+	{
+		$retfile = $_GET['file'];
+		// $firma->kontomal = $retfile;
+		// $model->oppdater_firma($firma);
 	}
-} else {
-	// 	$session->clear('klient');
-	// 	// if ($klienter)
-	// 	// klientrap($klienter);
-	// 	$klienter();
-	// }
-	// // // echo $this->loadTemplat
+
+	$url = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+	// echo $url;
+
+	$input = Factory::getApplication()->input;
+	$layout = $input->getCmd('layout');
+
+	// if ($layout === 'kontoplan') {
+
+	// 	echo $this->loadTemplate('kontoplan');
+	// 	return;
+	// } else{
 
 
+	if (isset($_GET['layout'])) {
+		if ($_GET['layout'] == 'regnskapsmal')
+			echo $this->loadTemplate('regnskapsmal');
+		else if ($_GET['layout'] == 'kontomal')
+			echo $this->loadTemplate('kontomal');
+		else if ($_GET['layout'] == 'kontoplan')
+			echo $this->loadTemplate('kontoplan');
+		else if ($_GET['layout'] == 'kontosetup')
+			echo $this->loadTemplate('kontosetup');
+		else if ($_GET['layout'] == 'rapport')
+			echo $this->loadTemplate('rapport');
 
+		return;
+	}
 
-	// function klienter()
-	// {
+	echo '<h3>Klient: ' . $username . '</h3>';
 
-	//$model = $this->getModel('klienter');
-	$databaser = $model->scann_klientbaser();
-	$model->oppdater_klienter($databaser);
-	$klienter = $model->klienter();
+	$fil = 'fil.txt';
+	$firma = $model->hent_firma();
+	// $kl = kontomaler();
+	if ($firma) {
+		if ($firma->kontomal == '')
+			$kontomal = 'Ikke valgt';
+		else
+			$kontomal = $firma->kontomal;
+		//kontomaler();
+	}
 
+	echo '		<script>
+			aktiverbtn ("bt1", false);
+			aktiverbtn ("bt2", false);
+			aktiverbtn ("bt3", true);
+			aktiverbtn ("bt4", false);
+			aktiverbtn ("bt5", true);
+		</script>';
 ?>
-	<form action="">
+
+	<form action="" method="get">
 		<table>
 			<tr>
-				<td>
-					<button type="button" onclick="button()">Ny klient</button>
-				</td>
+				<!-- <td><input type="button" value="Velg regnskapsmal" onclick="regnskapsmal()"></td>
+			<td><input type="button" value="Velg kontomal" onclick="kontomal()"></td>
+			<td><input type="button" value="Lag kontplan" onclick="lagKontplan()"></td> -->
+
+				<td><input class="txt" type="text" name="" value="Valgt regnskapsmal:"></td>
+				<td><select style="width:200px" name="" id="regnskapsmal" onchange="ny_regnskapsmal()">
+						<?php
+						foreach (liste() as $file) {
+							if ($file != '.' && $file != '..') {
+								echo '<option value="' . $file . '"';
+								if ($firma && $firma->regnskapsmal == $file) {
+									echo ' selected';
+								}
+								echo '>' . $file . '</option>';
+							}
+						} ?>
+					</select></td>
+				<!-- <td><button type="button" disabled style="background-color:blue;   font-weight: bold; color: white; border: none; " id="bt1" onclick="regnskapsmal2()" > Opprett</button></td> -->
+				<td><button type="button" disabled  id="bt0" onclick="regnskapsmal2()" > Opprett</button></td>
+				<td>Velg først en regnskapsmal</td>
 			</tr>
 			<tr>
-				<th>
-					Firma
-				</th>
-				<th>
-					Kontaktperson
-				</th>
-				<th>
-					Telefon
-				</th>
-				<th>
-					E-post
-				</th>
-				<th>
-					Database
-				</th>
-				<th>
-					Brukernavn
-				</th>
-				<th>
-					Passord
-				</th>
-				<th>
-					Kontaktperson
-				</th>
+				<td><input class="txt" type="text" name="" value="Kontomal:"></td>
+				<td><select style="width:200px" name="" id="kontomal" onchange="aktiverkontomalknapp()">   /*onchange aktiviser opprett.knapp*/
+						<?php
+						foreach (kontomaler() as $file) {
+							if ($file != '.' && $file != '..') {
+								echo '<option value="' . $file . '"';
+								if ($firma && $firma->kontomal == $file) {
+									echo ' selected';
+								}
+								echo '>' . $file . '</option>';
+							}
+						} ?>
+					</select></td>
+
+				<td><button type="button" id="bt2" onclick="kontomal1('opprett')"
+				<?php if ((!$firma || $firma->kontomal) ) echo ' disabled'; ?>
+				 >Opprett</button></td>
+				<td><button type="button" id="bt1" onclick="kontomal1('rediger')" 
+					<?php if (!$firma || !$firma->kontomal) echo ' disabled'; ?>		
+				>Rediger</button></td>
 			</tr>
-			</tr>
-			<?php
-			if ($klienter)
-				foreach ($klienter as $klt) {
-					echo '<tr><td><input class="td1" type="text" value="' . $klt->firma
-						. '"</td><td><input class="td1" type="text" value="' . $klt->kontaktperson
-						. '"</td><td><input class="td1" type="text" value="' . $klt->telefon
-						. '"</td><td><input class="td1" type="text" value="' . $klt->epost
-						. '"</td><td><input class="td1" type="text" value="' . $klt->folder_name
-						. '"</td><td><input class="td1" type="text" value="' . $klt->brukernavn
-						. '"</td><td><input class="td1" type="text" value="' . $klt->passord
-						. '"</td></tr>';
-				} ?>
+			 <tr>
+					<td><input class="txt" type="text" name="" value="kontoplan:"></td>
+					<td><input type="text" name="" value="<?php echo $kontoplan ?>"></td>
+					<td><button type="button" id="bt3" onclick="kontoplan()"
+					<?php if (!$firma || !$firma->kontomal) echo ' disabled'; ?>
+					 >Rediger</button></td>
+				</tr>
+			<tr>
+				<td><input class="txt" type="text" name="" value="Rediger rapportmaler:"></td>
+				<td><input type="text" name="" value="<?php echo $kontoplan ?>"></td>
+				<td><button type="button" id="bt4" onclick="red_rapport()" disabled>Rediger</button></td>
 			</tr>
 			<tr>
-				<td></td>
+				<td><input class="txt" type="text" name="" value="Firmaoplysninger:"></td>
+				<td><input type="text" name="" value="Ikke valgt"></td>
+				<td><button type="button" id="bt5" onclick="lagKontplan()" disabled>Rediger</button></td>
 			</tr>
+
 		</table>
-		<div id="ny"></div>
-
-
-
+	</form>
 
 	<?php
-}
+
+
+
+
+
+	// 			//setter status på knapper
+	if ($firma) {
+		if ($firma->regnskapsmal) {
+
 	?>
+			<script>
+				("bt1", true);
+				aktiverbtn("bt2", false);
+			</script>
+		<?php
+
+		}
+		if ($firma->kontomal) {
+
+
+		?>
+			<script>
+				aktiverbtn("bt1", false);
+				aktiverbtn("bt2", true);
+				aktiverbtn("bt3", false);
+			</script>
+	<?php
+		}
+
+		if ($firma->kontomal) {
+
+
+			echo '
+		<script>
+			aktiverbtn ("bt1", false);
+			aktiverbtn ("bt2", false);
+			aktiverbtn ("bt3", true);
+			aktiverbtn ("bt4", true);
+		</script>';
+		}
+	}
+} else {
+	/*
+	if (isset($_GET["id"]))
+		echo '<script>slett_klient("' . $_GET["id"] . '")</script>';
+	*/
+	?>
+
+	<form action="" method="get">
+		<!-- <button type="button" onclick="slett_klient( <?php echo $klient->folder_name; ?>)">Velg funksjon</button> -->
+		<button type="button"
+			onclick='slett_klient("reg100001")'>
+			Velg funksjon
+		</button>
+		<table>
+			<tr>
+				<th width="50px">Velg</th>
+				<th>Firma</th>
+				<th>Telefon</th>
+				<th>E-post</th>
+				<th>Kontaktperson</th>
+				<th>Database</th>
+				<th>Brukernavn</th>
+				<th>Passord</th>
+				<th>Kontomal</th>
+				<th>Ant Poster</th>
+				<th>Ant timer</th>
+			</tr>
+
+		<?php
+		$klienter = $model->klienter();
+		foreach ($klienter as $klient) {
+
+			echo '
+<tr>
+<td><input type="checkbox"  style="width: 50px; text-align: right;" name="chk" id="' . $klient->folder_name . 'chk"></td>
+
+	<td>' . $klient->firma . '</td>
+	<td>' . $klient->telefon . '</td>
+	<td>' . $klient->epost . '</td>
+	<td>' . $klient->kontaktperson . '</td>
+	<td>' . $klient->folder_name . '</td>
+	<td>' . $klient->brukernavn . '</td>
+	<td>' . $klient->passord . '</td>
+	<td>' . $klient->ktomal . '</td>
+	<td>' . $klient->antallhist . '</td>
+</tr>';
+		}
+		echo '
+		</table>
+	</form>';
+	}
+	function kontomaler()
+	{
+		$dir = "C:\\csv\\kontomaler";
+
+		$files = scandir($dir);
+		array_unshift($files, "&lt;Velg mal&gt;");
+		return $files;
+	}
+
+
+
+	function liste()
+	{
+		include 'import.php';   //$importfolder
+
+		//    $dir = "c:/sql/klientmaler";
+		$dir = $importfolder;
+		echo 'importfiler: ' . $importfolder . '|' . $dir . ' <br>';
+		$files = scandir($dir);
+		array_unshift($files,"&lt;Velg mal&gt;");
+		return $files;
+	}
+		?>

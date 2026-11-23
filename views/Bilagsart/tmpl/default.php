@@ -136,18 +136,18 @@ foreach ($bilagsarter as $bilagsart) {
     echo '<td><select name="debet" id="' . $bilagsart->id . '_debet"  onchange="endre(' . $bilagsart->id . ')">';
     echo '<option value=""></option>';
     foreach ($kontoliste as $konto) {
-        echo '<option  value="' . $konto->Ktonr . '"';
-        if ($konto->Ktonr == $bilagsart->debet) echo ' selected ';
-        echo  '>' . $konto->Ktonr . ':' . $konto->Navn . '</option>';
+        echo '<option  value="' . $konto->ktonr . '"';
+        if ($konto->ktonr == $bilagsart->debet) echo ' selected ';
+        echo  '>' . $konto->ktonr . ':' . $konto->navn . '</option>';
     }
     echo '        </select></td>';
     echo '<td><select name="kredit" id="' . $bilagsart->id . '_kredit" onchange="endre(' . $bilagsart->id . ')">';
     echo '<option value=""></option>';
 
     foreach ($kontoliste as $konto) {
-        echo '<option  value="' . $konto->Ktonr . '"';
-        if ($konto->Ktonr == $bilagsart->kredit) echo ' selected ';
-        echo  '>' . $konto->Ktonr . ':' . $konto->Navn . '</option>';
+        echo '<option  value="' . $konto->ktonr . '"';
+        if ($konto->ktonr == $bilagsart->kredit) echo ' selected ';
+        echo  '>' . $konto->ktonr . ':' . $konto->navn . '</option>';
     }
     echo '        </select></td>';
     // echo '<td><input type="text" onchange="endre(' . $bilagsart->id . ')"id="' . $bilagsart->id . '_debet"value="' . $bilagsart->debet . '" size="15" style="text-align:right;border-width:0px;"></td>

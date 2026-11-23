@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_helloworld
@@ -69,13 +70,13 @@ class RegnViewKlienter extends JViewLegacy
 	 * @return  void
 	 */
 	// $res = array(
-//     'brukernavn' => $brukernavn,
-//     'passord' => $passord,
-//     'jsVar' => $base,
-//     'firma' => $firma,
-//     'telefon' => $telefon,
-//     'mal' => $malid
-// );
+	//     'brukernavn' => $brukernavn,
+	//     'passord' => $passord,
+	//     'jsVar' => $base,
+	//     'firma' => $firma,
+	//     'telefon' => $telefon,
+	//     'mal' => $malid
+	// );
 
 
 
@@ -124,5 +125,3 @@ class RegnViewKlienter extends JViewLegacy
 		// 	parent::display($tpl);
 	}
 }
-
-

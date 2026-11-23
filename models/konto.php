@@ -76,11 +76,22 @@ class RegnModelKonto extends ListModel
         }
     }
 
-
-
-
-
-
+    public function rapmal()
+    {
+        $database = $this->get_database();
+        $db = JFactory::getDBO();
+        $query = $db->getQuery(true);
+        $query = $db->getQuery(true);
+        $query = 'select * from ' . $database . 'qo7sn_regn_resmal  order by nr;';
+        $db->setQuery($query);
+        try {
+            $res = $db->loadObjectList();
+            return $res;
+        } catch (Exception $e) {
+            echo 'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
+            return false;
+        }
+    }
 
     public function lagre()
     {
@@ -111,7 +122,7 @@ class RegnModelKonto extends ListModel
         $query = $db->getQuery(true);
 
         $path = JPATH_ROOT . '/konto.csv';
-        $kontoer = $this->kontoer();
+        $kontoer = $this->kontoer('');
 
         $linje = "";
         echo "<br>";
@@ -150,7 +161,6 @@ class RegnModelKonto extends ListModel
         }
     }
 
-
     public function __construct($config = array())
     {
         parent::__construct($config);
@@ -186,7 +196,6 @@ class RegnModelKonto extends ListModel
 
         return $message1;
     }
-
 
     function bilagsposter($ktonr, $regnskapsar, $periode, $antall, $search1, $search2, $kategori)
     {
@@ -299,14 +308,34 @@ class RegnModelKonto extends ListModel
         return (object) ['debet' => $debet, 'kredit' => $kredit, 'cnt' => $cnt];
     }
 
-
-    public function kontoer()
+    function poster($ktonr, $regnskapsar, $periode, $sort, $retning)
     {
+
         $database = $this->get_database();
         $db = JFactory::getDBO();
+
         $query = $db->getQuery(true);
-        //       $query = 'select * from "'.database.'"#__regn_kto where Ktonr=' . $_GET["ktonr"] . ' order by Ktonr';
-        $query = 'select * from ' . $database . 'qo7sn_regn_kto  order by Ktonr';
+        $query = 'select * from ' . $database . 'qo7sn_regn_perioder where periodenavn="' . $periode . '"';
+
+        $db->setQuery((string) $query);
+        try {
+            $periodenr = $db->loadResult();
+        } catch (Exception $e) {
+            echo 'Error periodenavn: ' . $e->getMessage() . '<br>';
+        }
+
+
+
+        $query = $db->getQuery(true);
+        $query = 'select * from ' . $database . 'qo7sn_regn_hist where (debet="' . $ktonr . '"  or kredit="' . $ktonr . '")';
+        if (substr($regnskapsar, 0, 4) !== "Alle")
+            $query .= ' and  year(dato)="' . $regnskapsar . '"';
+        if (substr($periode, 0, 4) !== "Alle")
+            $query .= ' and month(dato)="' . $periodenr . '"';
+        $query .= ' order by ' . $sort;
+        if ($retning == "opp")
+            $query .= ' desc ';
+        $query .= ';';
         $db->setQuery((string) $query);
         try {
             $res = $db->loadObjectList();
@@ -315,6 +344,26 @@ class RegnModelKonto extends ListModel
             echo 'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
         }
     }
+
+    public function kontoer($mode)
+    {
+        $database = $this->get_database();
+        $db = JFactory::getDBO();
+        $query = $db->getQuery(true);
+        if ($mode == '')
+            $query = 'select * from ' . $database . 'qo7sn_regn_kto  order by Ktonr';
+        else
+            $query = 'select * from ' . $database . 'qo7sn_regn_kto where resbal="' . $mode . '"  order by Ktonr';
+
+        $db->setQuery((string) $query);
+        try {
+            $res = $db->loadObjectList();
+            return $res;
+        } catch (Exception $e) {
+            echo 'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
+        }
+    }
+
     public function firma()
     {
         $database = $this->get_database();
@@ -329,7 +378,6 @@ class RegnModelKonto extends ListModel
             echo 'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
         }
     }
-
 
     public function perioder()
     {
@@ -361,18 +409,21 @@ class RegnModelKonto extends ListModel
         }
     }
 
-    public function saldoliste()
+    public function saldoliste($ar, $mode)
     {
         $database = $this->get_database();
         $db = JFactory::getDBO();
 
         $query = $db->getQuery(true);
-        $query = 'select ar,periode,kto,belop,navn from ' . $database . '#__regn_saldo a '
-            . ' INNER join ' . $database . '#__regn_regnskapsar b '
-            . ' INNER JOIN ' . $database . '#__regn_kto c  '
-            . ' INNER JOIN  ' . $database . '#__regn_perioder d '
+        $query = 'select ar,periode,kto,belop,navn,a.saldo,budsjett,hittil,budsjett_hittil from ' . $database . 'qo7sn_regn_saldo a '
+            . ' INNER join ' . $database . 'qo7sn_regn_regnskapsar b '
+            . ' INNER JOIN ' . $database . 'qo7sn_regn_kto c  '
+            . ' INNER JOIN  ' . $database . 'qo7sn_regn_perioder d '
             . ' ON a.periode=d.nr and  a.ar=b.regnskapsar AND   a.kto =c.Ktonr '
-            . ' ORDER BY b.regnskapsar,c.Ktonr,d.nr ;';
+            . ' where a.ar=' . $ar;
+        if (($mode == "B") or ($mode == "R"))
+            $query .= ' and a.resbal="' . $mode . '"';
+        $query .= ' ORDER BY b.regnskapsar,c.Ktonr,d.nr ;';
 
         $db->setQuery((string) $query);
         try {
@@ -411,4 +462,54 @@ class RegnModelKonto extends ListModel
             echo 'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
         }
     }
+
+
+    public function updateFirma1($firma)
+    {
+        $database = $this->get_database();
+        $db = JFactory::getDBO();
+
+        $db->updateObject(
+            $database . 'qo7sn_regn_firma',
+            $firma,
+            1
+
+        );
+
+        return true;
+    }
+
+
+
+
+public function updateFirma($firma)
+{
+    $db = $this->getDatabase();
+
+    try {
+        $db->updateObject(
+            'qo7sn_regn_firma',
+            $firma,
+            'id'
+        );
+
+        return true;
+
+    } catch (\RuntimeException $e) {
+
+        $this->setError($e->getMessage());
+
+        return false;
+    }
+}
+
+
+
+
+
+
+
+
+
+
 }

@@ -1,0 +1,60 @@
+
+
+  tabler {
+    background-color: #f2f2f2;
+    border: 0px solid black;
+  }
+
+  thr {
+    background-color: #fa9797ff;
+    /* border: 1px solid black;*/
+  }
+
+  ::-webkit-textfield-decoration-container {
+    padding-right: 10px;
+
+
+  }
+
+  .dropdown {
+    position: relative;
+    display: inline-block;
+    width: 250px;
+    background: yellow; /*transparent;*/
+  }
+
+  .dropdown button {
+    width: 100%;
+    cursor: pointer;
+    border: 1px solid #999;
+    text-align: center;
+  }
+
+  .divst {
+
+    border-width: 0ch;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: gray;
+    min-width: 100%;
+    border: 1px solid #999;
+    max-height: 500px;
+    overflow-y: auto;
+    z-index: 1;
+  }
+
+  .dropdown-content label {
+    display: block;
+    padding: 8px;
+    cursor: pointer;
+
+    background-color: white;
+  }
+
+  .dropdown-content label:hover {
+    background: #f1f1f1;
+  }
+

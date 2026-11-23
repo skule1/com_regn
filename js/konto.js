@@ -1,224 +1,92 @@
 
 
-// alert('konto.js er lastet inn');
-
-function altemp(template) {
-  console.log('altemp ' + template);
-  const url = "index.php?option=com_regn&view=konto&layout=default_" + template + " &ktonr=" + document.getElementById("kto").value;
-  console.log('url ', url);
-  window.location.href = url;
-}
-
-// function ktoselect3() {
-//   const selectedKto = document.getElementById("kto").value;
-//   console.log('Selected Kto: ' + selectedKto);
-//   // Lag en URL for å sende den valgte Ktonr til serveren
-//   const url = "index.php?option=com_regn&view=konto&layout=default_bevegelser&ktonr=" + selectedKto;
-//   console.log('URL for redirection: ' + url);
-//   // Omdiriger til den nye URL-en
-//   window.location.href = url;
-// }
-
-// function arselect1() {
-//   const arselect = document.getElementById("arselect").value;
-//   // alert('Selected Ar: ' + arselect);
-//   console.log('Selected Ar: ' + arselect);
-//   // Lag en URL for å sende den valgte Ktonr til serveren
-//   const url = "index.php?option=com_regn&view=konto&layout=default&arselect=" + document.getElementById("arselect").value + "&regnskapsar=" + arselect;
-//   console.log('URL for redirection: ' + url);
-//   // Omdiriger til den nye URL-en
-//   window.location.href = url;
-// }
+//alert('konto.js er lastet inn');
 
 
-async function lny() {
-  let ny = document.getElementById("ny2").value;
-  console.log("Lagre ny kontotype: ", ny);
+
+async function utfor(ar) {
+  const faktor = document.getElementById("utfor1").value;
 
   await jQuery.ajax({
     type: "POST",
-    url: "/index.php?option=com_regn&task=konto.lagre",
+
+    url: "/index.php?option=com_regn&task=konto.oppdater_budsjett",
     data: ({
-      kontotype: ny
+      faktor: faktor,
+      ar: ar
     }),
     cache: false,
     success: function (tekst) {
       document.getElementById("kontotype").value = ny;
       document.getElementById("ny2").hidden = true;
+      const url = "index.php?option=com_regn&view=konto&regnar=" + ar;
+      console.log('url ', url);
+      console.log("regnar1", ar);
+      window.location.href = url;
 
     },
 
 
 
   })
-  //url.searchParams.set("sort", "name");
 
+  const utfor = document.getElementById("funkvalg1").value;
+  console.log("utfor", utfor);
 }
 
 
 
-
-
-
-
-async function lnyA() {
-  let ny = document.getElementById("ny2").value;
-  console.log("Lagre ny kontotype: ", ny);
-
-  if (ny) {
-    await $.ajax({
-      //    url: "index.php?option=com_regn&task=konto.lagrenykontotype",
-      url: "/index.php?option=com_regn&task=konto.lagre",
-      method: "POST",
-      data: {
-        kontotype: ny
-      },
-      success: function (response) {
-        console.log("Server response:", response);
-        // Oppdater kontotyper i dropdown etter lagring
-        // location.reload(); // Last inn siden på nytt for å oppdatere dropdown
-      },
-      error: function (xhr, status, error) {
-        console.error("Error saving new kontotype:", error);
-      }
-    });
-  }
+function funkgruppe1() {
+  const gruppe = document.getElementById("funkgruppe").value;
+  const url = "index.php?option=com_regn&view=konto&gruppe=" + gruppe;
+  console.log('url ', url);
+  console.log("funkgruppe", gruppe);
+  window.location.href = url;
 }
 
 
+function funkvariabel() {
+  const fvar = document.getElementById("funkvar").value;
+  const url = "index.php?option=com_regn&view=konto&variabel=" + fvar;
+  console.log('url ', funkvariabel);
+  console.log("funkgruppe", fvar);
+  window.location.href = url;
+}
+
+function funkvalg() {
+  console.log("funkvalg");
+  document.getElementById("utfor1").hidden = false;
+  document.getElementById("utfor2").hidden = false;
+
+}
+
+function regnar1(ny) {
+
+  const ar = document.getElementById("regnar").value;
+  const url = "index.php?option=com_regn&view=konto&regnar=" + ar;
+  console.log('url ', url);
+  console.log("regnar1", ar);
+  window.location.href = url;
 
 
-
-
-
-
-
-
-function arselect2() {
-  console.log('arselect2 ');
-  const url = new URL(window.location);
-  url.searchParams.set("regnskapsar", document.getElementById("ar").value);
-  //url.searchParams.set("sort", "name");
-
-  window.history.replaceState({}, "", url);
-  window.location.reload();
 }
 
 
-
-function sok12() {
-  var search = document.getElementById("search").value;
-  var kategori = document.getElementById("kategori").value;
-  console.log("søk1: " + search + ", Kategori: " + kategori); // Log the search parameters for debugging
-  jQuery.ajax({
+async function redfelt(kto,periode,ar) {
+  console.log("redfelt", kto,periode,ar,kto+String(periode));
+  const felt = document.getElementById(kto+String(periode)).value;
+  console.log("redfelt", felt);
+  await jQuery.ajax({
     type: "POST",
-    url: "/index.php?option=com_regn&task=konto.sok",
+    url: "/index.php?option=com_regn&task=konto.oppdater_budsjettfelt",
     data: ({
-      sok: search,
-      kategori: kategori
+      ar:ar,
+      kto: kto,
+      periode:periode,
+      felt: felt
     }),
     cache: false,
     success: function (tekst) {
-      console.log("success", tekst);
-
-    },
-
-
-
+    }
   })
-  //url.searchParams.set("sort", "name");
-
-}
-
-function select2() {
-  const kto = document.getElementById('kto').value;
-  const ar = document.getElementById('ar').value;
-  const periode = document.getElementById('periode').value;
-  const antall = document.getElementById('antall').value;
-  console.log("select2", kto, ar, periode, antall);
-  // window.location = `http://localhost/index.php/konto?view=Konto&layout=bevegelser&ktonr=${kto}&regnskapsar=${ar}&periode=${periode}&antall=${antall}`;
- window.location = `http://localhost/index.php/konto?ktonr=${kto}&regnskapsar=${ar}&periode=${periode}&antall=${antall}`;  
-}
-
-
-function ktoselect2() {
-
-
-  const kto = document.getElementById('kto').value;
-  const ar = document.getElementById('ar').value;
-  const periode = document.getElementById('periode').value;
-  const antall = document.getElementById('antall').value;
-  console.log("ktoselect2", kto, ar, periode, antall);
-  window.location = `http://localhost/index.php/konto?view=Konto&layout=bevegelser&ktonr=${kto}&regnskapsar=${ar}&periode=${periode}&antall=${antall}`;
-
-
-
-
-
-  // const ktonr = document.getElementById("kto").value;
-  // console.log('ktoselect2 ', ktonr);
-  // const url = new URL(window.location);
-  // url.searchParams.set("ktonr", document.getElementById("kto").value);
-  // //url.searchParams.set("sort", "name");
-
-  // window.history.replaceState({}, "", url);
-  // window.location.reload();
-}
-
-
-
-function perselect2() {
-  console.log('perselect2 ');
-  const url = new URL(window.location);
-  url.searchParams.set("periode", document.getElementById("periode").value);
-
-  //url.searchParams.set("sort", "name");
-  window.history.replaceState({}, "", url);
-  window.location.reload();
-
-}
-
-function antallselect() {
-  console.log('antallselect ');
-  const url = new URL(window.location);
-  url.searchParams.set("antall", document.getElementById("antall").value);
-
-  //url.searchParams.set("sort", "name");
-  window.history.replaceState({}, "", url);
-  window.location.reload();
-
-}
-
-
-function sok1() {
-  var search = document.getElementById("search").value;
-  var kategori = document.getElementById("kategori").value;
-  if (kategori === "belop intervall") {
-    document.getElementById("til").hidden = false;
-    document.getElementById("til1").hidden = false;
-    document.getElementById("fra").hidden = false;
-    document.getElementById("fra1").hidden = false;
-    document.getElementById("kategori").value = "belop intervall";
-  }
-  // else {
-  //   document.getElementById("til").hidden = true;
-  //   document.getElementById("til1").hidden = true;
-  //   document.getElementById("fra").hidden = true;
-  //   document.getElementById("fra1").hidden = true;
-  // }
-  // document.getElementById("til").hidden = false;
-  // document.getElementById("til1").hidden = false;
-  // document.getElementById("fra").hidden = false;
-  // document.getElementById("fra1").hidden = false;  
-
-
-
-  console.log("søk1: " + search + ", Kategori: " + kategori); // Log the search parameters for debugging
-  const url = new URL(window.location);
-  url.searchParams.set("search", document.getElementById("search").value);
-  url.searchParams.set("kategori", document.getElementById("kategori").value);
-  //url.searchParams.set("sort", "name");
-  window.history.replaceState({}, "", url);
-  window.location.reload();
-
 }

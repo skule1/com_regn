@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Chrome4",
+      "request": "launch",
+      "type": "chrome",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}"
+    },
+       {
+      "name": "Listen for XDebug",
+      "type": "php",
+      "request": "launch",
+      "port": 9004
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug PHP + Browser JS",
+      "configurations": [
+        "Listen for XDebug",
+        "Launch Chrome"
+      ]
+    }
+  ]
+}

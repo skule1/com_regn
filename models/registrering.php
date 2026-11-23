@@ -1,4 +1,5 @@
 <?php
+// namespace Regn\Component\Regn\Site\Model;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Model\ListModel;
@@ -88,32 +89,32 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
 
         $messages = $db->loadObject();
         if ($messages)
-            $histbuntnr = $messages->Buntnr;
+            $histbuntnr = $messages->buntnr;
         else
             $histbuntnr = 0;
 
         $query = $db->getQuery(true);
-        $query = 'select * from ' . $database . 'qo7sn_regn_hist where YEAR(Dato)=' . $ar . ' order by Bilag desc limit 1;';
+        $query = 'select * from ' . $database . 'qo7sn_regn_hist where YEAR(dato)=' . $ar . ' order by bilag desc limit 1;';
         $db->setQuery((string) $query);
         $messages = $db->loadObject();
         if ($messages)
-            $histbilag = $messages->Bilag;
+            $histbilag = $messages->bilag;
         else
             $histbilag = 0;
 
 
         $query = $db->getQuery(true);
-        $query = 'select * from ' . $database . 'qo7sn_regn_trans order by Ref desc limit 1;';
+        $query = 'select * from ' . $database . 'qo7sn_regn_trans order by ref desc limit 1;';
         $db->setQuery((string) $query);
         $messages = $db->loadObject();
         if ($messages)
-            $transref = $messages->Ref;
+            $transref = $messages->ref;
         else
             $transref = 0;
 
 
         $query = $db->getQuery(true);
-        $query = 'select * from ' . $database . 'qo7sn_regn_trans order by Ref desc limit 1;';
+        $query = 'select * from ' . $database . 'qo7sn_regn_trans order by ref desc limit 1;';
         $db->setQuery((string) $query);
         $messages = $db->loadObject();
         if ($messages)
@@ -127,7 +128,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         $db->setQuery((string) $query);
         $messages = $db->loadObject();
         if ($messages)
-            $transbuntnr = $messages->Buntnr;
+            $transbuntnr = $messages->buntnr;
         else
             $transbuntnr = 0;
 
@@ -174,7 +175,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         $database = $this->get_database();
         $db = $this->getDbo();
         $query = $db->getQuery(true);
-        $query = 'select * from ' . $database . 'qo7sn_regn_trans order by Ref desc limit 1;';
+        $query = 'select * from ' . $database . 'qo7sn_regn_trans order by ref desc limit 1;';
         $db->setQuery((string) $query);
         $message1 = $db->loadObject();
         if (!$message1) {
@@ -186,7 +187,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
                 $ar = $firma->regnskapsar;
             }
             $query = $db->getQuery(true);
-            $query = 'select Dato from ' . $database . 'qo7sn_regn_hist where YEAR(Dato)=' . $ar . ' order by Ref desc limit 1;';
+            $query = 'select * from ' . $database . 'qo7sn_regn_hist where YEAR(dato)=' . $ar . ' order by ref desc limit 1;';
             $db->setQuery((string) $query);
             $message1 = $db->loadObject();
         }
@@ -202,8 +203,8 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
     //     $query = 'select *  from qo7sn_regn_firma;';
     //     $db->setQuery((string) $query);
     //     $message = $db->loadObject();
-    //     // return 'GGGGGGGGGGGGG';//$message->Ref;
-    //     // echo 'GGGGGGGGGGGGG';//$message->Ref;
+    //     // return 'GGGGGGGGGGGGG';//$message->ref;
+    //     // echo 'GGGGGGGGGGGGG';//$message->ref;
     //     // //      return json_encode($message);
     //    return $message;
     // }
@@ -223,11 +224,11 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
     //         $transbilag = 0;
 
     //     $query = $db->getQuery(true);
-    //     $query = 'select *  from qo7sn_regn_hist order by Bilag desc limit 1;';
+    //     $query = 'select *  from qo7sn_regn_hist order by bilag desc limit 1;';
     //     $db->setQuery((string) $query);
     //     $res = $db->loadObject();
     //     if ($res)
-    //         $histbilag = $db->loadObject()->Bilag;
+    //         $histbilag = $db->loadObject()->bilag;
     //     else
     //         $histbilag = 0;
 
@@ -238,11 +239,11 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
 
 
     //     $query = $db->getQuery(true);
-    //     $query = 'select *  from qo7sn_regn_trans order by Ref desc limit 1;';  //Buntnr
+    //     $query = 'select *  from qo7sn_regn_trans order by ref desc limit 1;';  //Buntnr
     //     $db->setQuery((string) $query);
-    //     $res = $db->loadObject()->Ref;
+    //     $res = $db->loadObject()->ref;
     //     if ($res)
-    //         $transref = $db->loadObject()->Ref;
+    //         $transref = $db->loadObject()->ref;
     //     else
     //         $transref = 0;
 
@@ -296,7 +297,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
     {
         // $db = $this->getDbo();
         // $query = $db->getQuery(true);
-        // $query = 'select ref as ref from qo7sn_regn_hist where YEAR(Dato) ='.$regnskapsar.' order by Ref desc limit 1;';
+        // $query = 'select ref as ref from qo7sn_regn_hist where YEAR(dato) ='.$regnskapsar.' order by ref desc limit 1;';
         // $db->setQuery((string) $query);
         // try {
         //     return $db->loadObject(); // Returns 
@@ -310,7 +311,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
 
 
 
-        // $query = 'select *  from qo7sn_regn_trans order by Ref;';
+        // $query = 'select *  from qo7sn_regn_trans order by ref;';
         // $db->setQuery((string) $query);
         // try {
         //     $liste = $db->loadObjectlist(); // Returns 
@@ -324,7 +325,7 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         $database = $this->get_database();
         $db = $this->getDbo();
         $query = $db->getQuery(true);
-        $query = 'select * from ' . $database . 'qo7sn_regn_trans order by Ref;';
+        $query = 'select * from ' . $database . 'qo7sn_regn_trans order by ref;';
         $db->setQuery((string) $query);
 
         try {
@@ -376,9 +377,9 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         try {
             $firma = $db->loadObject(); // Returns 
             $firma->regnskapsar = $ar;
-            $konfig = json_decode($firma->konfig);
-            $konfig->ar = $ar;
-            $firma->konfig = json_encode($konfig);
+            // $konfig = json_decode($firma->konfig);
+            // $konfig->ar = $ar;
+            // $firma->konfig = json_encode($konfig);
 
             $query = 'update ' . $database . 'qo7sn_regn_firma set regnskapsar="' . $ar . '" , konfig=\'' . $firma->konfig . '\';';
             try {
@@ -497,11 +498,6 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         //$result->free_result();
     }
 
-    function f_oppdater()
-    {
-
-        echo 'f_oppdater<br>';
-    }
 
     public function perioder($mode)
     {
@@ -527,6 +523,17 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_perioder where Periodenavn="' . $periodenavn . '";';
         $db->setQuery((string) $query);
         $messages = $db->loadAssoc();
+        return $messages;
+    }
+
+    function hent_bilagsart($art)
+    {
+        $database = $this->get_database();
+        $db = $this->getDbo();
+        $query = $db->getQuery(true);
+        $query = ' SELECT * FROM ' . $database . 'qo7sn_regn_bilagsarter;';
+        $db->setQuery((string) $query);
+        $messages = $db->loadObjectList();
         return $messages;
     }
 }

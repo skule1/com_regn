@@ -1,225 +1,206 @@
-<?php
-  $db = JFactory::getDBO();
-  $conf = new JConfig();
-  $database = $conf->db;
-  $hash = $conf->dbprefix;
-  echo '<br><h3>Kontoliste ' . $mode1 . '</h3>';
-  //echo 'kontoliste startet<br>';
-
-  //if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-
-  // if (isset($_GET['mode']))
-  //  $mode1 = $_GET['mode'];
-  //echo 'mode1: '.$mode1.'<br>';
-
-  //   if ($mode == 'Resultat')
-  //  Kontoliste($mode) ;
-
-
-  //$mode1='';
-
-  ?>
-
-  <form method="get" action="<?php echo $_SERVER['PHP_SELF']; ?>">
-    Rapport:
-
-    <select id="dropdown2" name="mode" style="height:30px;" onchange="selectOption()">
-      <!--option value="Resultat">Resultat</option>
-    <option value="Balanse">Balanse</option>
-    <option value="Kontantflyt">Kontantflyt</option-->
-      <?php
-      echo
-        //'<option>Velg rapport</option>
-    
-
-        '<option  value="">Velg rapport</option>
-
-
-    <option  value="Resultat"';
-      if ($mode1 == "Resultat")
-        echo ' selected';
-      echo '>Resultat</option>
-
-    <option  value="Balanse"';
-      if ($mode1 == "Balanse")
-        echo ' selected';
-      echo '>Balanse</option>
- 
-    <option  values="Kontantflyt"';
-      if ($mode1 == "Kontantflyt")
-        echo ' selected';
-      echo '>Kontantflyt</option>
-
-    <option values="Dekningsbidrag"';
-      if ($mode1 == "Dekningsbidrag")
-        echo ' selected';
-      echo '>Dekningsbidrag</option>
-
-    <option values="Driftsresultatet"';
-      if ($mode1 == "Driftsresultatet")
-        echo ' selected';
-      echo '>Driftsresultatet</option>
-
-    <option values="Avanse"';
-      if ($mode1 == "Avanse")
-        echo ' selected';
-      echo '>Avanse</option>
-    
-     </select>
-   
-     <br><br>
-       </form>';
-
-
-      ?>
-
-      <div id="rr"></div>
-
-      <?php
-      //   function tt()
-//{ 
-      /*
-          if (isset($_GET['Send'])) { //check if form was submitted
-            $input = $_GET['1']; //get input text
-            //echo "Success! You entered: " . $input . '<br>';
-          }
-    */
-      //$link=databaseconnect();
-      //$sql = 'SELECT * FROM  '.$hash.'regn_hist limit 10';
-      //$sql = 'SELECT * FROM  #__regn_hist limit 10';
-    
-      $query = $db->getQuery(true);
-      $query = 'select * from #__regn_firma';
-      $db->setQuery((string) $query);
-      $row = $db->loadAssoc();
-      ;
-      $regnskapsar = $row['regnskapsar'];
-
-      //echo 'loadobjct: '.$row['regnskapsar'].'<br>';
-      // const myObj = JSON.parse($row['konfig']);
-      //$myJSON = json_decode($myObj);  
-      //echo 'Regnskapsar: '.$myJSON.'<br>';
-    
-      $query = $db->getQuery(true);
-      $query
-        ->select('*')
-        ->from('#__regn_kto')
-        ->setLimit('20');
-      $query = 'select * from #__regn_kto where ResBal="' . $mode1 . '" order by Ktonr;';
-      //echo '$query1: '.$query.'<br>';
-      $db->setQuery((string) $query);
-
-
-
-
-
-
-
-      $hh = $GLOBALS["aa"];
-      $GLOBALS["aa"] = 'aaaaaaaaaaaaaaaaaaaa';
-
-      $regnskap = '
-      <form action="" method="get" name="reg">
-        <table id="e" border="0" cellspacing="1" cellpadding="1">
-          <tr>
-            <th style="text-align:right ; border-width:0px;" width="100">
-              Ktonr
-            </th>
-            <th scope="col" style="text-align:right;  border-width:0px;" width="260">
-              Navn
-            </th>
-            <th width="10" style="text-align:right; border-width:0px;">
-              Linje
-            </th>
-            <th width="10" style="text-align:right; border-width:0px;">
-              ResBal
-            </th>';
-
-
-      $messages = $db->loadObjectList();
-      $query = 'select * from qo7sn_regn_resmal where BR="' . $mode1 . '" order by nr;';
-      //   $query = 'select * from qo7sn_regn_resmal where BR="R" order by nr;';
-      //  echo '$query2: ' . $query . '<br>';
-    
-      $db->setQuery((string) $query);
-      $messages1 = $db->loadObjectList();
-      echo '<table id="e" border="0" cellspacing="0" cellpadding="0">';
-      if ($messages) {
-        foreach ($messages as $message) {
-          $gg1 = '
-          <tr>
-            <td align="right"><input type="text" onmousedown="logg(' . $message->Ktonr . ',' . $regnskapsar . ')" name="<?php echo $message->Ktonr ?>" id="<?php echo $message->Ktonr ?>" style="width:50px; border-width:0px;" value="<?php echo $message->Ktonr ?>" </td>
-            <td align="left" style="padding: 0px 0px 0px 10px;"><input type="text" onchange="oppdater_kto(' . $message->Ktonr . ')" id="2<?php echo $message->Ktonr ?>" name=<?php echo $message->Navn ?>" style="width:300px; border-width:0px;" value="<?php echo $message->Navn ?>"></td>
-            <td class="dropdown">
-              <select style=" border-width:0px; background-color:white" name="nr" id="3<?php echo $message->Ktonr ?>" onchange="oppdater_kto(' . $message->Ktonr . ')" value="' . $message->rapportlinje . ')">';
-          if ($messages1)
-            foreach ($messages1 as $message1) {
-              $gg1 = $gg1 . ' <option value="' . $message1->nr . '"';
-              if ($message1->nr == $message->rapportlinje)
-                $gg1 = $gg1 . ' selected';  //and $messages1->BR==$message->ResBal
-              $gg1 = $gg1 . '>' . $message1->nr . ' ' . $message1->tekst . '</option>';
-            }
-          ;
-          ?>;
-          $gg1=$gg1.'</select')">
-          </td>';
-
-          echo $gg.$gg1;
-          <!--td >
-                     <select style=" border-width:0px;" name="kat" >
-                     <option value="B">Balanse</option>  
-                     <option value="R">Resultat</option>
-                     <option value="L">Likviditet</option>
-                          </select>
-             </td>
-               
-       <!--td align ="right" style="padding: 0px 0px 0px 10px;"><input type="text" name="3" id="3" style="width:30px; border-width:0px;" onmousedown = "selectOption()" value="<?php echo $message->rapportlinje ?>"</td>
-        <td align ="center" style="padding: 0px 0px 0px 10px;"><input type="text" name="4" id="4" style="width:30x; border-width:0px;" onmousedown ="test()" value="<?php echo $message->ResBal ?>"</td-->
-          </tr>
-          <?php
-        }
-      }
-      /*
-          echo '</table></form';
-
-
-
-
-
-
-
-
-  if ($result = mysqli_query($link, $sql)) {
-      if (mysqli_num_rows($result) > 0) {
-          while ($row = mysqli_fetch_array($result)) {
-              echo "<tr>";
-              echo "<td>" . $row['ref'] . "</td>";
-              echo "<td>" . $row['Bilagsart'] . "</td>";
-              echo "<td>" . $row['Bilag'] . "</td>";
-              echo "<td>" . $row['Dato'] . "</td>";
-              echo "<td>" . $row['debet'] . "</td>";
-              echo "<td>" . $row['kredit'] . "</td>";
-              echo "<td>" . $row['belop'] . "</td>";
-              echo "<td>" . $row['Tekst'] . "</td>";
-              echo "</tr>";
-          }
-      }
+<style>
+  .table-container {
+    width: 100%;
+    height: 650px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #888;
   }
-  */
-      ?>
-      <td> <input type="text" align="left" name="1" id="1" style=" width:50px;" onchange="neste(1)" />
-      </td>
-      <td> <input type="text" name="2" id="2" style="width:100px;" onchange="neste(2)" /></td>
-      <td><input type="text" id="3" style=" width:100px;" onchange="neste(3)"> </td>
-      <td><input type="text" id="4" style=" width:100px;" onchange="neste(4)"> </td>
-      <td><input type="text" id="5" style=" width:100px;"> </td>
-      </tr>
-      <tr>
-        <td colspan="5" align="right"><input type="Submit" name="Send" id="ok" value="Submit" style="width:100px;"
-            onclick="this.disabled=0" ; />
-        </td>
-      </tr>
-      </table>
-  </form>
 
+  table.mytable {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  input {
+    background-color: transparent;
+  }
+
+  .mytable th {
+    position: sticky;
+    top: 0;
+    background-color: #24476b;
+    color: white;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #aaa;
+    z-index: 2;
+  }
+
+  .mytable td {
+    padding: 1px;
+    border: 1px solid #ccc;
+    background-color: transparent;
+  }
+
+  .mytable tr:nth-child(even) {
+    background-color: #e8e8e8;
+
+  }
+
+  .mytable tr:nth-child(odd) {
+    background-color: white;
+  }
+
+  select {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-color: transparent;
+  }
+</style>
+
+
+
+
+
+
+
+
+
+<?php
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Factory;
+
+$wa = Factory::getApplication()
+  ->getDocument()
+  ->getWebAssetManager();
+$wa->useScript('jquery');
+$wa->registerAndUseStyle(
+  'com_regn.style',
+  'components/com_regn/css/felles.css'
+);
+
+$wa->registerAndUseScript(
+  'com_regn.script',
+  'components/com_regn/js/konto.js',
+  [],
+  ['defer' => true]
+);
+if (isset($_GET["linje"]))
+  $tabheight = $_GET["linje"];
+else
+     $tabheight = 30;
+
+
+
+$session = JFactory::getSession();
+$session->set('startpnt', '-1');
+
+$value = $session->get('klient');
+$model = $this->getModel('konto');
+$kontoer = $model->kontoer('R');
+$firma = $model->firma();
+$regnskapsars = $model->regnskapsars();
+$perioder = $model->perioder();
+$periode = $firma->periode;
+$rapmal = $model->rapmal();
+
+?>
+<form action="">
+  <table>
+    <tr>
+      <td style="width: 200px;">Rapport:<select name="" id="">
+          <option value="R">Resultat</option>
+          <option value="B">Balanse</option>
+          <option value="L">Likvid</option>
+        </select>
+      </td>
+      <td style="width: 150px;">Linjer:<input onchange="oppdat()" type="text" name="" id="linjer" value=" <?php echo  $tabheight; ?>"></td>
+    </tr>
+  </table>
+</form>
+
+<form action="" id="hovedform">
+  <div class="table-container"
+    style="height: <?= $tabheight * 32 ?>px;">
+    <table class="mytable" ;">
+      <tr>
+        <th>ktonr</th>
+        <th>navn</th>
+        <th>rapportlinje</th>
+        <th>resbal</th>
+        <th>avdeling</th>
+        <th>prosjekt</th>
+        <th>rapport1</th>
+        <th>rapport2</th>
+        <th>rapport3</th>
+        <!-- <th>likvid</th>
+   <th>option_dll</th>
+   <th>importfilformat</th>
+   <th>synlig</th>
+   <th>skannet</th>
+   <th>kontotype</th>
+   <th>ktomal</th>
+   <th>konfig</th> -->
+      </tr>
+      <?php
+
+
+
+
+      foreach ($kontoer as $konto) {
+
+
+        echo '<tr> <td><input type="text" id="' . $konto->ktonr . 'ktonr" value="' . $konto->ktonr . '"></td>
+      <td><input type="text"  style="  text-align: left;width:300px;" id="' . $konto->ktonr . 'navn" value="' . $konto->navn . '" onchange="oppdater()"></td>';
+
+        echo '   <td><select name="" id="" style="  text-align: left;width:150px;">';
+        foreach ($rapmal as $rap) {
+          echo ' <option value="' . $rap->nr . '"';
+
+          if ($konto->rapportlinje == $rap->nr)
+            echo ' selected ';
+          echo '>' . $rap->nr . '  ' . $rap->tekst . '</option>';
+        }
+        echo '  </select></td>';
+
+        echo '   <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->resbal . '" onchange="oppdater()"></td>  
+      <td><input type="text"      id="' . $konto->ktonr . 'navn" value="' . $konto->avdeling . '" onchange="oppdater()"></td>
+          <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->prosjekt . '" onchange="oppdater()"></td>
+          <td><input type="text"  id="' . $konto->ktonr . 'navn" value="' . $konto->rapport1 . '" onchange="oppdater()"></td></tr>';
+        //  echo '      <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->rapport2 . '" onchange="oppdater()"></td>
+        //        <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->rapport3 . '" onchange="oppdater()"></td>
+        //         <td><input type="text"  id="' . $konto->ktonr . 'navn" value="' . $konto->likvid . '" onchange="oppdater()"></td>
+        //         <td><input type="text"  id="' . $konto->ktonr . 'navn" value="' . $konto->option_directory . '" onchange="oppdater()"></td>
+        //         <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->option_dll . '" onchange="oppdater()"></td>
+        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->importfilformat . '" onchange="oppdater()"></td></tr>
+        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->nettbank . '" onchange="oppdater()"></td></tr>
+        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->synlig . '" onchange="oppdater()"></td></tr>
+        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->skannet . '" onchange="oppdater()"></td></tr>
+        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->kontotype . '" onchange="oppdater()"></td></tr>
+        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->ktomal . '" onchange="oppdater()"></td></tr>
+        //        <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->konfig . '" onchange="oppdater()"></td></tr>';
+      }
+
+      echo ' </table>
+    </div>
+</form>';
+
+      ?>
+      <style>
+        input {
+          width: 50px;
+          ;
+          text-align: right;
+        }
+      </style>
+
+      <script>
+        function oppdat() {
+
+          console.log("oppdat");
+          // Update a form field
+          const lin = document.getElementById("linjer").value;
+          document.getElementById("linjer").value = lin;
+
+          let url = window.location.href;
+          url += "&linje="+lin;
+          console.log("url:",url);
+          // alert(url);
+         window.location.href = url;
+          // Submit the form
+          // document.getElementById("hovedform").submit();
+        }
+      </script>

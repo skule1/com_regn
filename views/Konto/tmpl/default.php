@@ -31,7 +31,14 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
 
 use Joomla\CMS\Factory;
 
-
+// $wa = JFactory::getApplication()
+//     ->getDocument()
+//     ->getWebAssetManager();
+// $wa->useScript('jquery');
+// $wa->registerAndUseStyle(
+//     'com_regn.style',
+//     'components/com_regn/css/registrering.css'
+// );
 
 $wa = Factory::getApplication()
   ->getDocument()
@@ -39,7 +46,7 @@ $wa = Factory::getApplication()
 $wa->useScript('jquery');
 $wa->registerAndUseStyle(
   'com_regn.style',
-  'components/com_regn/css/konto.css'
+  'components/com_regn/css/registrering.css'
 );
 
 $wa->registerAndUseScript(
@@ -49,8 +56,10 @@ $wa->registerAndUseScript(
   ['defer' => true]
 );
 
+// echo $this->loadTemplate('kontoliste');
 
-
+if (isset($_GET["linje"]))
+    echo $this->loadTemplate('kontoliste');
 ?>
 
 
@@ -118,11 +127,14 @@ $wa->registerAndUseScript(
     document.getElementById("defaultTab").click();
   };
 </script>
+
+
+
 <form method="post" action="submit.php">
 
   <div class="tab">
     <button type="button" class="tablink" id="defaultTab"
-      onclick="openTab(event,'personal')">
+      onclick="openTab(event,'bevegelser')">
       Bevegelser
     </button>
 
@@ -132,7 +144,7 @@ $wa->registerAndUseScript(
     </button>
 
     <button type="button" class="tablink"
-      onclick="openTab(event,'preferences')">
+      onclick="openTab(event,'budsjett')">
       Budsjett
     </button>
 
@@ -141,21 +153,13 @@ $wa->registerAndUseScript(
       Eksport
     </button>
 
- <button class="tablink" onclick="openTab(event, 'bevegelser')">Bevegelser</button>
-  <button class="tablink" onclick="openTab(event, 'sok')">Søk</button>
-  <button class="tablink" onclick="openTab(event, 'Kontoliste')">Rapportlinjer</button>
-  <button class="tablink" onclick="openTab(event, 'Kontoinfo')">Kontoinfo</button>
-  <button class="tablink" onclick="openTab(event, 'Saldoliste')">Saldoliste</button>
-  <button class="tablink" onclick="openTab(event, 'Sporring')">Kunder</button>
-  <button class="tablink" onclick="openTab(event, 'Rapporter')">Leverandører</button>
-
-
-
-
-
-
-
-
+    <button class="tablink" onclick="openTab(event, 'bevegelser')">Bevegelser</button>
+    <button class="tablink" onclick="openTab(event, 'sok')">Søk</button>
+    <button class="tablink" onclick="openTab(event, 'Kontoliste')">Rapportlinjer</button>
+    <button class="tablink" onclick="openTab(event, 'Kontoinfo')">Kontoinfo</button>
+    <button class="tablink" onclick="openTab(event, 'Saldoliste')">Saldoliste</button>
+    <button class="tablink" onclick="openTab(event, 'Sporring')">Kunder</button>
+    <button class="tablink" onclick="openTab(event, 'Rapporter')">Leverandører</button>
 
   </div>
 
@@ -164,10 +168,23 @@ $wa->registerAndUseScript(
 </form>
 
 
-<div id="personal" class="tabcontent">
-<?php	echo $this->loadTemplate('bevegelser'); ?>
+<div id="bevegelser" class="tabcontent">
+  <?php echo $this->loadTemplate('bevegelser'); ?>
 </div>
 
 <div id="kontoliste" class="tabcontent">
-<?php	echo $this->loadTemplate('kontoliste'); ?>
+  <?php
+  echo $this->loadTemplate('kontoliste');
+  ?>
+
 </div>
+<div id="budsjett" class="tabcontent">
+  <?php echo $this->loadTemplate('budsjett'); ?>
+</div>
+
+
+
+
+
+
+

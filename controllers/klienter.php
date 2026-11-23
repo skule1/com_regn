@@ -2,11 +2,13 @@
 defined('_JEXEC') or die;
 
 
-use Joomla\CMS\Factory;
+// namespace Joomla\Component\Regn\Components\Controller;
+
+defined('_JEXEC') or die;
+
 use Joomla\CMS\MVC\Controller\BaseController;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Response\JsonResponse;
-
-
 
 
 
@@ -15,6 +17,7 @@ class RegnControllerKlienter extends BaseController
 
     function get_database()
     {
+        $db = Factory::getDbo();
         $user = JFactory::getUser();
         $username = $user->username;
         $database = $user->authProvider;
@@ -25,6 +28,54 @@ class RegnControllerKlienter extends BaseController
         }
         return $database;
     }
+
+    function oppdat_ktomal()
+    {
+        $user = JFactory::getUser();
+        $username = $user->username;
+        $database = $user->authProvider;
+        $db = Factory::getDbo();
+        $input = Factory::getApplication()->input;
+        $klasse = $input->getString('klasse', '');
+        $funksjon = $input->getString('funksjon', '');
+        $sql = 'select * from ' . $database . '.qo7sn_regn_ktomal where';
+        if ($funksjon == "Valgte") $sql .= ' chk="1"';
+        elseif ($funksjon == "Nye poster") $sql .= ' chk="$" ';
+
+        if ($klasse != "Alle")
+            $sql .= ' and ';
+
+        $klasse = trim($klasse);
+
+        if ($klasse === "Balanse") {
+            $sql .= 'ktype = "ktonr < 4000';
+        } elseif ($klasse == "Resultat") {
+            $sql .= 'ktype = " ktonr >= 4000';
+        } elseif ($klasse != "Alle")
+            $sql .= $klasse;
+        $sql .= ';';
+        $db->setQuery((string) $sql);
+        try {
+            $ref = $db->loadObjectList();
+            echo  json_encode($ref);
+            JFactory::getApplication()->close();
+            // return json_encode($ref);
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+
+
+
+        // $sql = $db->getQuery(true);
+        // $sql = 'select Ref from ' . $database . '.qo7sn_regn_trans order by Ref desc limit 1;';
+        // $db->setQuery((string) $sql);
+        // try {
+        //     $ref = $db->loadResult();
+        // } catch (Exception $e) {
+        //     echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        // }
+    }
+
 
     function postnummer()
     {
@@ -419,7 +470,8 @@ class RegnControllerKlienter extends BaseController
         JFactory::getApplication()->close();
     }
 
-    function xchk1A($user){
+    function xchk1A($user)
+    {
         echo 'xchk controller';
     }
 
@@ -435,8 +487,324 @@ class RegnControllerKlienter extends BaseController
         $db->setQuery((string) $sql);
         try {
             $ret = $db->execute(true);
+            echo $chk;
+            JFactory::getApplication()->close();
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+    }
+
+    function check_achk()
+    {
+        $db = Factory::getDbo();
+        $database = $this->get_database();
+        $input = Factory::getApplication()->input;
+        $chk = $input->get('chk', 0);
+        $sql = $db->getQuery(true);
+        $sql = 'SELECT IF(COUNT(*) = SUM(chk = 1), 1, 0) AS result FROM ' . $database . 'qo7sn_regn_ktomal;';
+        $db->setQuery((string) $sql);
+        try {
+            $ref = $db->loadResult();
             echo $ret;
             JFactory::getApplication()->close();
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+    }
+    function lag_konti()
+    {
+        $database = $this->get_database();
+        $model = $this->getModel('klienter');
+
+        // sletter gamle kto backup
+        $db = Factory::getDbo();
+        $sql = $db->getQuery(true);
+        $sql = ' DROP TABLE IF EXISTS ' . $database . 'qo7sn_regn_kto_bk';
+        $db->setQuery((string) $sql);
+        try {
+            $res = $db->execute(true);
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+
+        // lager kopi av kto til kto_bk
+        $sql = $db->getQuery(true);
+        $sql = 'CREATE table  ' . $database . 'qo7sn_regn_kto_bk AS SELECT * FROM  ' .  $database . 'qo7sn_regn_kto;';
+        $db->setQuery((string) $sql);
+        try {
+            $res = $db->execute(true);
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+
+
+        //slett ktoregisteret
+        // tøm ktoregisteret
+        $db = Factory::getDbo();
+        $sql = $db->getQuery(true);
+        $sql = ' DROP TABLE  ' . $database . 'qo7sn_regn_kto';
+        $db->setQuery((string) $sql);
+        try {
+            $res = $db->execute(true);
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+
+
+        // lopier fra ktoplan
+        // tøm ktoregisteret
+        $db = Factory::getDbo();
+        $sql = $db->getQuery(true);
+        $sql = 'CREATE TABLE  ' . $database . 'qo7sn_regn_kto LIKE  ' . $database . 'qo7sn_regn_kontoplan';
+        $db->setQuery((string) $sql);
+        try {
+            $res = $db->execute(true);
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+        $sql = $db->getQuery(true);
+        $sql = 'INSERT INTO  ' . $database . 'qo7sn_regn_kto  SELECT * FROM  ' . $database . 'qo7sn_regn_kontoplan';
+        $db->setQuery((string) $sql);
+        try {
+            $res = $db->execute(true);
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+
+
+        // // tøm ktoregisteret
+        // $db = Factory::getDbo();
+        // $sql = $db->getQuery(true);
+        // $sql = ' TRUNCATE TABLE  ' . $database . 'qo7sn_regn_kto';
+        // $db->setQuery((string) $sql);
+        // try {
+        //     $res = $db->execute(true);
+        // } catch (Exception $e) {
+        //     echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        // }
+
+        // // liste av kontomal
+        // $sql = $db->getQuery(true);
+        // $sql = 'select * from ' . $database . 'qo7sn_regn_ktomal;';
+        // $db->setQuery((string) $sql);
+        // try {
+        //     $kontomal = $db->loadObjectList();
+        // } catch (Exception $e) {
+        //     echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        // };
+
+        // foreach ($kontomal as $ktom)
+        //     if ($ktom->chk) {
+        //         $sql = $db->getQuery(true);
+        //         if (!$ktom->saldo) $ktom->saldo = 0;
+        //         $sql = 'insert into ' . $database . 'qo7sn_regn_kto set konfig="' . $ktom->konfig . '",  saldo =' . $ktom->saldo . ',  Ktonr ="'
+        //             . $ktom->Konto . '" ,  Navn ="' . $ktom->Kontonavn . '", Kontotype ="' . $ktom->Kontotype . '";';
+        //         $db->setQuery((string) $sql);
+        //         try {
+        //             $kontomal = $db->execute(true);
+        //         } catch (Exception $e) {
+        //             echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        //         };
+        //     }
+
+        // $firma = $model->hent_firma();
+        // $firma["kontoplan"] = $firma["kontomal"];
+        // $model->oppdater_firma($firma);
+    }
+
+    function oppdater_ktomal()
+    {
+        $db = Factory::getDbo();
+        $database = $this->get_database();
+        $input = Factory::getApplication()->input;
+        $chk = $input->get('chk', 0);
+        $kto = $input->get('kto', 0);
+        $ktoid = $input->get('ktoid', 0);
+        $navn = $input->get('navn', 0);
+        $ktotype = $input->get('ktotype', 0);
+        $config = $input->get('config', 0);
+        $br = $input->get('br', 0);
+        $saldo = $input->get('saldo', 0);
+        $sql = $db->getQuery(true);
+        $sql = 'update  ' . $database . 'qo7sn_regn_ktomal set '
+            . ' ktoid="' . $ktoid . '",'
+            . ' chk="' . $chk . '",'
+            . ' kto="' . $kto . '",'
+            . ' ktoid="' . $ktoid . '",'
+            . ' br="' . $br . '",'
+            . ' navn="' . $navn . '",'
+            . ' ktotype="' . $ktotype . '",'
+            . ' config="' . $config . '",'
+            . ' saldo="' . $saldo . '"'
+            . ' where ktoid="' . $ktoid . '";';
+        $db->setQuery((string) $sql);
+        // echo 'sql: ' . $sql . '<br>';
+
+        try {
+            $res = $db->execute();
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+    }
+
+    function velg_ktotype()
+    {
+        $db = Factory::getDbo();
+        $database = $this->get_database();
+        $input = Factory::getApplication()->input;
+        $ktonr = $input->get('ktonr', 0);
+        $navn = $input->get('navn', 0);
+        $type = $input->get('type', 0);
+        $resbal = $input->get('resbal', 0);
+        $rap1 = $input->get('rap1', 0);
+        $rap2 = $input->get('rap2', 0);
+        $rap3 = $input->get('rap3', 0);
+        $sql = $db->getQuery(true);
+        $sql = 'update  ' . $database . 'qo7sn_regn_kto set '
+            . ' ktonr="' . $ktonr . '",'
+            . ' navn="' . $navn . '",'
+            . ' type="' . $type . '",'
+            . ' resbal="' . $resbal . '",';
+        if ($rap1 != "valg")
+            $sql .= ' rapport1="' . $rap1 . '",';
+        if ($rap2 != "valg")
+            $sql .= ' rapport2="' . $rap2 . '",';
+        if ($rap3 != "valg")
+            $sql .= ' rapport3="' . $rap3 . '"';
+        if (substr($sql, -1) == ",")
+            $sql = substr($sql, 0, -1);
+        $sql .= ' where ktonr="' . $ktonr . '";';
+        $db->setQuery((string) $sql);
+        // echo 'sql: ' . $sql . '<br>';
+
+        try {
+            $res = $db->execute();
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+    }
+
+
+    function achk1()
+    {
+        $db = Factory::getDbo();
+        $database = $this->get_database();
+        $input = Factory::getApplication()->input;
+        $chk = $input->get('chk', 0);
+        $sql = $db->getQuery(true);
+        $sql = 'update ' . $database . 'qo7sn_regn_ktomal set chk=' . $chk . ';';
+        $db->setQuery((string) $sql);
+        try {
+            $ret = $db->execute(true);
+            echo $ret;
+            JFactory::getApplication()->close();
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+    }
+
+
+    function maloppdat()
+    {
+        $db = Factory::getDbo();
+        $database = $this->get_database();
+        $input = Factory::getApplication()->input;
+        $regnmalmaster = $input->get('regnmal', 0);
+        $ktomalmaster = $input->get('ktomal', 0);
+        $sql = $db->getQuery(true);
+        $sql = 'update qo7sn_regn_klienter set regnmalmaster=' . $regnmalmaster . ',ktomalmaster=' . $ktomalmaster . ';';
+        $db->setQuery((string) $sql);
+        try {
+            $ret = $db->execute(true);
+            echo $ret;
+            JFactory::getApplication()->close();
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+    }
+
+
+    function slettoo($id)
+    {
+        echo 'slettklient ' . $id;
+    }
+
+    function slettk($id)
+    {
+        echo 'test';
+    }
+    function slett_klient()
+    {
+        $db = Factory::getDbo();
+        $input = Factory::getApplication()->input;
+        $id = $input->get('id', 0);
+
+        // $id = Factory::getApplication()->id;
+        $sql = $db->getQuery(true);
+        $sql = 'drop database ' . $id;
+        $db->setQuery((string) $sql);
+        try {
+            $ret = $db->execute(true);
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+
+        $sql = $db->getQuery(true);
+        $sql = 'update qo7sn_users set authProvider="" where authProvider="' . $id . '";';
+        $db->setQuery((string) $sql);
+        try {
+            $ret = $db->execute(true);
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+
+        $sql = $db->getQuery(true);
+        $sql = 'delete from  qo7sn_regn_klienter where folder_name="' . $id . '";';
+        $db->setQuery((string) $sql);
+        try {
+            $ret = $db->execute(true);
+            JFactory::getApplication()->close();
+        } catch (Exception $e) {
+            echo 'Error fetching database: ' . $e->getMessage() . '<br>';
+        }
+    }
+
+    function genkto()
+    {
+        $db = Factory::getDbo();
+        $input = Factory::getApplication()->input;
+        $ktonr = $input->get('ktonr', 0);
+        $ktonavn = $input->get('ktonavn', 0);
+        $ktotype = $input->get('ktotype', 0);
+        $ktoklasse = $input->get('ktoklasse', 0);
+        $saldo = $input->get('saldo', 0);
+        $felt = [];
+        $felt["ktonr"] = $ktonr;
+        $felt["ktonavn"] = $ktonavn;
+        $felt["ktotype"] = $ktotype;
+        $felt["ktoklasse"] = $ktoklasse;
+        $felt["saldo"] = $saldo;
+        $ret = json_encode($felt);
+    }
+
+    function chk()
+    {
+        $db = Factory::getDbo();
+        $database = $this->get_database();
+        $input = Factory::getApplication()->input;
+        $chk = $input->get('chk', 0);
+        $ktonr = $input->get('ktonr', 0);
+        $navn = $input->get('navn', 0);
+        $ktotype = $input->get('ktotype', 0);
+        $saldo = $input->get('saldo', 0);
+        $sql = $db->getQuery(true);
+        $sql = 'update ' . $database . 'qo7sn_regn_ktomal  set chk=' . $chk . ', ktonavn="' . $navn . '", ktotype="' . $ktotype . '"';
+        if ($saldo != "")
+            $sql .= ', saldo=' . $saldo;
+        $sql .= ' where ktonr="' . $ktonr . '";';
+        $db->setQuery((string) $sql);
+        try {
+            $ret = $db->execute(true);
         } catch (Exception $e) {
             echo 'Error fetching database: ' . $e->getMessage() . '<br>';
         }

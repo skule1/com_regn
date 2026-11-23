@@ -37,7 +37,7 @@ class RegnModelBilagsart extends ListModel
         // Select all fields from your table
         // $query->select('*')
         //     ->from($db->quoteName('csv'));
-        $query = 'select * from ' . $database . 'qo7sn_regn_trans ORDER BY Ref DESC limit 1;';
+        $query = 'select * from ' . $database . 'qo7sn_regn_trans ORDER BY ref DESC limit 1;';
 
         $db->setQuery((string) $query);
         $message1 = $db->loadObject();
@@ -54,8 +54,8 @@ class RegnModelBilagsart extends ListModel
         $query = 'select *  from ' . $database . 'qo7sn_regn_firma;';
         $db->setQuery((string) $query);
         $message = $db->loadObject();
-        // return 'GGGGGGGGGGGGG';//$message->Ref;
-        // echo 'GGGGGGGGGGGGG';//$message->Ref;
+        // return 'GGGGGGGGGGGGG';//$message->ref;
+        // echo 'GGGGGGGGGGGGG';//$message->ref;
         // //      return json_encode($message);
         return $message;
     }
@@ -117,7 +117,7 @@ class RegnModelBilagsart extends ListModel
         $database = $this->get_database();
         $db = $this->getDbo();
         $query = $db->getQuery(true);
-        $query = 'select *  from ' . $database . 'qo7sn_regn_kto order by Ktonr;';
+        $query = 'select *  from ' . $database . 'qo7sn_regn_kto order by ktonr;';
         $db->setQuery((string) $query);
         $message = $db->loadObjectlist();
         return $message;
