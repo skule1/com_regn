@@ -54,9 +54,24 @@ function funkvariabel() {
 }
 
 function funkvalg() {
-  console.log("funkvalg");
-  document.getElementById("utfor1").hidden = false;
-  document.getElementById("utfor2").hidden = false;
+
+  const variabel = document.getElementById("funkbudsj").value;
+  console.log("funkvalg", variabel);
+  if (variabel == 'fjorar') {
+    document.getElementById("utfor1").hidden = false;
+    document.getElementById("utfor2").hidden = false;
+  }
+  else if (variabel == 'fordel') {
+    document.getElementById("utfor1").hidden = true;
+    document.getElementById("utfor2").hidden = true;
+    document.querySelectorAll("button[id^='bt']")
+      .forEach(button => {
+        button.hidden = false;
+
+      });
+
+
+  }
 
 }
 
@@ -72,21 +87,43 @@ function regnar1(ny) {
 }
 
 
-async function redfelt(kto,periode,ar) {
-  console.log("redfelt", kto,periode,ar,kto+String(periode));
-  const felt = document.getElementById(kto+String(periode)).value;
+async function redfelt(kto, periode, ar) {
+  console.log("redfelt", kto, periode, ar, kto + String(periode));
+  const felt = document.getElementById(kto + String(periode)).value;
   console.log("redfelt", felt);
   await jQuery.ajax({
     type: "POST",
     url: "/index.php?option=com_regn&task=konto.oppdater_budsjettfelt",
     data: ({
-      ar:ar,
+      ar: ar,
       kto: kto,
-      periode:periode,
+      periode: periode,
       felt: felt
     }),
     cache: false,
     success: function (tekst) {
     }
   })
+}
+
+
+async function fordel1(kto, ar) {
+  console.log("fordel", kto, "bt" + kto, "sum" + kto);
+  let sum = document.getElementById("sum" + kto).value;
+  await jQuery.ajax({
+    type: "POST",
+    url: "/index.php?option=com_regn&task=konto.oppdater_ktobudsjettfelt",
+    data: ({
+      kto: kto,
+      sum: sum,
+      ar: ar
+    }),
+    cache: false,
+    success: function (tekst) {
+    }
+  })
+
+  // for (let i = 1; i < 13; i++) {
+  //   document.getElementById(kto+String(i)).value = sum / 12;
+  // }
 }

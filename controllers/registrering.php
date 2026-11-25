@@ -20,6 +20,30 @@ class RegnControllerRegistrering extends BaseController
      * @param string $to     ISO 4217 target currency code (e.g., 'EUR').
      * @return float|false   The converted amount or false on failure.
      */
+
+
+    function convertToNok(float $amount, string $from): float
+    {
+        $from = strtoupper($from);
+        if ($from === 'NOK') {
+            return round($amount, 2);
+        }
+
+        $url = "https://api.frankfurter.dev/v1/latest?base={$from}&symbols=NOK";
+
+        $ctx = stream_context_create(['http' => ['timeout' => 5]]);
+        $json = @file_get_contents($url, false, $ctx);
+        if ($json === false) {
+            throw new RuntimeException('Could not fetch exchange rate');
+        }
+
+        $data = json_decode($json, true);
+        if (!isset($data['rates']['NOK'])) {
+            throw new RuntimeException('NOK rate not found');
+        }
+
+        return round($amount * $data['rates']['NOK'], 2);
+    }
     function convertCurrency()
     {
 
@@ -29,36 +53,39 @@ class RegnControllerRegistrering extends BaseController
         $from = $input->get('inn', 0);
         $to = "NOK";
 
+
+        $ret=$this->convertToNok($amount,  $from);
+
         // Using open.er-api.com (free, no API key required for standard usage)
-        $url = "https://open.er-api.com/v6/latest/{$from}";
+        //$url = "https://open.er-api.com/v6/latest/{$from}";
 
-        $ch = curl_init();
-        curl_setopt_array($ch, [
-            CURLOPT_URL            => $url,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT        => 10,
-            CURLOPT_FOLLOWLOCATION => true,
-        ]);
+        // $ch = curl_init();
+        // curl_setopt_array($ch, [
+        //     CURLOPT_URL            => $url,
+        //     CURLOPT_RETURNTRANSFER => true,
+        //     CURLOPT_TIMEOUT        => 10,
+        //     CURLOPT_FOLLOWLOCATION => true,
+        // ]);
 
-        $response = curl_exec($ch);
-        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
+        // $response = curl_exec($ch);
+        // $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        // curl_close($ch);
 
-        if ($httpCode !== 200 || !$response) {
-            return false;
-        }
+        // if ($httpCode !== 200 || !$response) {
+        //     return false;
+        // }
 
-        $data = json_decode($response, true);
+        // $data = json_decode($response, true);
 
-        // Verify API success status and check if target rate exists
-        if (!isset($data['result']) || $data['result'] !== 'success' || !isset($data['rates'][$to])) {
-            return false;
-        }
+        // // Verify API success status and check if target rate exists
+        // if (!isset($data['result']) || $data['result'] !== 'success' || !isset($data['rates'][$to])) {
+        //     return false;
+        // }
 
         $retobj = [];
         $retobj["innbelop"] = $amount;
-        $rate = $data['rates'][$to];
-        $ret = (float)$amount * $rate;
+        // $rate = $data['rates'][$to];
+        // $ret = (float)$amount * $rate;
         //   $ret=json_encode($amount * $rate);
         $retobj["belop"] = $ret;
         $retobj["valuta"] = $from;

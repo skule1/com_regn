@@ -495,14 +495,6 @@ async function updatefield(event, a) {
     // document.getElementById("ktobelop" + b).value = valuta;
   }
 
-
-
-
-
-
-
-
-
   // let valuta = document.getElementById("ktovaluta" + a).value;
   let art = document.getElementById("ktobilagsart" + a).value;
   let dato = document.getElementById("ktodato" + a).value;

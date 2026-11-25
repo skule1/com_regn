@@ -377,9 +377,9 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         try {
             $firma = $db->loadObject(); // Returns 
             $firma->regnskapsar = $ar;
-            // $konfig = json_decode($firma->konfig);
-            // $konfig->ar = $ar;
-            // $firma->konfig = json_encode($konfig);
+            $konfig = json_decode($firma->konfig);
+            $konfig->ar = $ar;
+            $firma->konfig = json_encode($konfig);
 
             $query = 'update ' . $database . 'qo7sn_regn_firma set regnskapsar="' . $ar . '" , konfig=\'' . $firma->konfig . '\';';
             try {
@@ -536,4 +536,28 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
         $messages = $db->loadObjectList();
         return $messages;
     }
+
+    
+function convertToNok(float $amount, string $from): float
+{
+    $from = strtoupper($from);
+    if ($from === 'NOK') {
+        return round($amount, 2);
+    }
+
+    $url = "https://api.frankfurter.dev/v1/latest?base={$from}&symbols=NOK";
+
+    $ctx = stream_context_create(['http' => ['timeout' => 5]]);
+    $json = @file_get_contents($url, false, $ctx);
+    if ($json === false) {
+        throw new RuntimeException('Could not fetch exchange rate');
+    }
+
+    $data = json_decode($json, true);
+    if (!isset($data['rates']['NOK'])) {
+        throw new RuntimeException('NOK rate not found');
+    }
+
+    return round($amount * $data['rates']['NOK'], 2);
+}
 }

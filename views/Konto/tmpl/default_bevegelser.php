@@ -40,8 +40,13 @@ $regnskapsar = $firma->regnskapsar;
 $konfig = json_decode($firma->konfig);
 $retning = "ned";
 $sortering = "dato";
-$ktovalg = 2011;  //forrige ktovalg
-
+//$ktovalg = 2011;  //forrige ktovalg
+if ($konfig->kto)
+  $ktovalg = $konfig->kto;
+else {
+  $ktovalg = $kontoer[0];
+  $konfig->kto;
+}
 if (isset($_GET["kto"]))
   $ktovalg = $_GET["kto"];
 if (isset($_GET["ar"]))
@@ -53,12 +58,10 @@ if (isset($_GET["sort"]))
 if (isset($_GET["retn"]))
   $retning = $_GET["retn"];
 
-
-
 // $poster = $model->poster($konfig->kto, $konfig->ar, $konfig->periode, $konfig->sort, $konfig->retn);
-$ktovalg = $konfig->kto;
-$regnskapsar = $regnskapsar = $konfig->ar;
-$periode = $periode = $konfig->periode;
+
+$regnskapsar = $firma->regnskapsar;
+$periode = $firma->periode;
 $sortering = $sortering = $konfig->sort;
 $retning = $retning = $konfig->retn;
 
