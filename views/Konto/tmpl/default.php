@@ -30,6 +30,9 @@ https://docs.joomla.org/Special:MyLanguage/Selecting_data_using_JDatabase
 
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\HTML\HTMLHelper;
+
 
 // $wa = JFactory::getApplication()
 //     ->getDocument()
@@ -59,7 +62,7 @@ $wa->registerAndUseScript(
 // echo $this->loadTemplate('kontoliste');
 
 if (isset($_GET["linje"]))
-    echo $this->loadTemplate('kontoliste');
+  echo $this->loadTemplate('kontoliste');
 ?>
 
 
@@ -105,86 +108,93 @@ if (isset($_GET["linje"]))
   } */
 </style>
 
-<script>
+<php
+  echo 'ttt<br>' ;
+  <script>
   function openTab(evt, tabName) {
-    var i, tabcontent, tablinks;
+  var i, tabcontent, tablinks;
 
-    tabcontent = document.getElementsByClassName("tabcontent");
-    for (i = 0; i < tabcontent.length; i++) {
-      tabcontent[i].style.display = "none";
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display="none" ;
     }
 
-    tablinks = document.getElementsByClassName("tablink");
-    for (i = 0; i < tablinks.length; i++) {
-      tablinks[i].classList.remove("active");
+    tablinks=document.getElementsByClassName("tablink");
+    for (i=0; i < tablinks.length; i++) {
+    tablinks[i].classList.remove("active");
     }
 
-    document.getElementById(tabName).style.display = "block";
+    document.getElementById(tabName).style.display="block" ;
     evt.currentTarget.classList.add("active");
-  }
+    }
 
-  window.onload = function() {
+    window.onload=function() {
     document.getElementById("defaultTab").click();
-  };
-</script>
+    };
+    </script>
+    <?php
+    if (isset($_GET["funk"])) {
+      if ($_GET["funk"] == "budsjett") {
+        echo $this->loadTemplate('budsjett');
+      }
+      return;
+    }
+
+
+    ?>
+
+    <form method="post" action="submit.php">
+
+      <div class="tab">
+
+        <button type="button" class="tablink" id="defaultTab"
+          onclick="openTab(event,'bevegelser')">
+          Bevegelser
+        </button>
+
+        <button type="button" class="tablink"
+          onclick="openTab(event,'kontoliste')">
+          kontoliste
+        </button>
+
+        <button type="button" class="tablink"
+          onclick="openTab(event,'budsjett')">
+          Budsjett
+        </button>
+
+        <button type="button" class="tablink"
+          onclick="openTab(event,'export')">
+          Eksport
+        </button>
+
+     
+        <button class="tablink" onclick="openTab(event, 'sok')">Søk</button>
+        <button class="tablink" onclick="openTab(event, 'Kontoliste')">Rapportlinjer</button>
+        <button class="tablink" onclick="openTab(event, 'Kontoinfo')">Kontoinfo</button>
+        <button class="tablink" onclick="openTab(event, 'Saldoliste')">Saldoliste</button>
+        <button class="tablink" onclick="openTab(event, 'Sporring')">Kunder</button>
+        <button class="tablink" onclick="openTab(event, 'Rapporter')">Leverandører</button>
+
+      </div>
 
 
 
-<form method="post" action="submit.php">
-
-  <div class="tab">
-    <button type="button" class="tablink" id="defaultTab"
-      onclick="openTab(event,'bevegelser')">
-      Bevegelser
-    </button>
-
-    <button type="button" class="tablink"
-      onclick="openTab(event,'kontoliste')">
-      kontoliste
-    </button>
-
-    <button type="button" class="tablink"
-      onclick="openTab(event,'budsjett')">
-      Budsjett
-    </button>
-
-    <button type="button" class="tablink"
-      onclick="openTab(event,'preferences')">
-      Eksport
-    </button>
-
-    <button class="tablink" onclick="openTab(event, 'bevegelser')">Bevegelser</button>
-    <button class="tablink" onclick="openTab(event, 'sok')">Søk</button>
-    <button class="tablink" onclick="openTab(event, 'Kontoliste')">Rapportlinjer</button>
-    <button class="tablink" onclick="openTab(event, 'Kontoinfo')">Kontoinfo</button>
-    <button class="tablink" onclick="openTab(event, 'Saldoliste')">Saldoliste</button>
-    <button class="tablink" onclick="openTab(event, 'Sporring')">Kunder</button>
-    <button class="tablink" onclick="openTab(event, 'Rapporter')">Leverandører</button>
-
-  </div>
+    </form>
 
 
+    <div id="bevegelser" class="tabcontent">
+      <?php
+      echo $this->loadTemplate('bevegelser');
+      ?>
 
-</form>
+    </div>
 
+    <div id="kontoliste" class="tabcontent">
+      <?php
+      echo $this->loadTemplate('kontoliste');
+      ?>
 
-<div id="bevegelser" class="tabcontent">
-  <?php echo $this->loadTemplate('bevegelser'); ?>
-</div>
-
-<div id="kontoliste" class="tabcontent">
-  <?php
-  echo $this->loadTemplate('kontoliste');
-  ?>
-
-</div>
-<div id="budsjett" class="tabcontent">
-  <?php echo $this->loadTemplate('budsjett'); ?>
-</div>
-
-
-
-
-
-
-
+    </div>
+    <div id="budsjett" class="tabcontent">
+      <?php echo $this->loadTemplate('budsjett'); ?>
+    </div>

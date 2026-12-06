@@ -1,4 +1,4 @@
-
+// alert("saldoliste.js");
 cons = true;
 cons1 = true;
 
@@ -8,7 +8,11 @@ function f_valg() {
   document.getElementById("myForm").submit();
 }
 
-
+function gen_saldo(ar) {
+  console.log("gen_saldo", ar);
+  // alert("Genererer saldo for år: " + ar);
+   window.location.href = "/index.php?option=com_regn&view=saldoliste&gen=generer&ar=" + ar;
+}
 
 
 function toggleDropdown10ea() {

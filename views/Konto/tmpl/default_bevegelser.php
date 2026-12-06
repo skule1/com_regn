@@ -47,10 +47,18 @@ else {
   $ktovalg = $kontoer[0];
   $konfig->kto;
 }
-if (isset($_GET["kto"]))
+if (isset($_GET["kto"])) {
   $ktovalg = $_GET["kto"];
-if (isset($_GET["ar"]))
+  $konfig->kto =  $ktovalg;
+  $firma->konfig = $konfig;
+  $model->updateFirma1($firma);
+};
+if (isset($_GET["ar"])) {
   $regnskapsar = $_GET["ar"];
+  $konfig->regnskapsar =  $regnskapsar;
+  $firma->konfig = $konfig;
+  $model->updateFirma1($firma);
+};
 if (isset($_GET["periode"]))
   $periode = $_GET["periode"];
 if (isset($_GET["sort"]))
@@ -60,10 +68,10 @@ if (isset($_GET["retn"]))
 
 // $poster = $model->poster($konfig->kto, $konfig->ar, $konfig->periode, $konfig->sort, $konfig->retn);
 
-$regnskapsar = $firma->regnskapsar;
-$periode = $firma->periode;
-$sortering = $sortering = $konfig->sort;
-$retning = $retning = $konfig->retn;
+// $regnskapsar = $firma->regnskapsar;
+// $periode = $firma->periode;
+// $sortering = $sortering = $konfig->sort;
+// $retning = $retning = $konfig->retn;
 
 $poster = $model->poster($ktovalg, $regnskapsar, $periode, $sortering, $retning);
 
@@ -125,7 +133,13 @@ $kreditsum = 0;
 
       <?php
       echo '<td > <input text-align:left; type="button" style="border:none;background-color:transparent;"   value="🖨" onclick="enable_text(0)"/>';
-      echo ' <input type="button" text-align:left;  style="border:none;background-color:transparent;" value="⚙" onclick="enable_text(1)"/></td>';
+      // echo ' <input type="button" text-align:left;  style="border:none;background-color:transparent;" value="⚙" onclick="enable_text(1)"/></td>';
+      echo '<select name="print" id="print" onchange="enable_text(2)">';
+      echo '<option  >⚙</option>';
+      echo '<option value="1">Import</option>';
+      echo '<option value="2">Eksport</option>';
+      echo '</select></td>';
+
       ?>
     </tr>
     </tr>
@@ -135,19 +149,19 @@ $kreditsum = 0;
   <div class="outer-wrappper">
     <div class="table-wrapper">
       <table class="content-table">
-
-        <tr>
-          <th>Ref</th>
-          <th>Art</th>
-          <th>Bilag</th>
-          <th>Dato</th>
-          <th>Debet</th>
-          <th>Kredit</th>
-          <th>Beløp</th>
-          <th style="  text-align: left;">Tekst</th>
-          <th style="  text-align: left;">Kontoinfo</th>
-        </tr>
-
+        <thead>
+          <tr>
+            <th>Ref</th>
+            <th>Art</th>
+            <th>Bilag</th>
+            <th>Dato</th>
+            <th>Debet</th>
+            <th>Kredit</th>
+            <th>Beløp</th>
+            <th style="  text-align: left;">Tekst</th>
+            <th style="  text-align: left;">Kontoinfo</th>
+          </tr>
+        </thead>
         <?php
         foreach ($poster as $post) {
           $date1  = new DateTime($post->dato);
@@ -178,7 +192,7 @@ $kreditsum = 0;
 
         ?>
         <script>
-          function oppdatering1() {
+          function oppdatering66() {
 
             var kto = document.getElementById('kto').value;
             var ar = document.getElementById('ar').value;

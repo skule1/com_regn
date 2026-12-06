@@ -115,64 +115,63 @@ $ar = $regnskapsar;
 // $saldo2 = $result["$ar|$per|$kto"];
 
 $firma->konfig = json_encode($konfig);
-$model->updateFirma($firma);
+$model->updateFirma1($firma);
 ?>
 <form>
   <table>
-    <tr>
-      <option value=""></option>
-      Regnskapsår:
-      <select name="" id="regnar" class="sel" style=" width:80px" onchange="regnar1()">
-        <option value="">&lt;Velg regnskapsår&gt;</option>
-        <?php
-        foreach ($regnskapsars as $ar) {
-          echo '<option value="' . $ar . '"';
-          if ($ar == $regnskapsar)
-            echo ' selected ';
-          echo '>' . $ar . '</option>';
-        }
-        ?>
+    <option value=""></option>
+    Regnskapsår:
+    <select name="" id="regnar" class="sel" style=" width:80px" onchange="regnar1()">
+      <option value="">&lt;Velg regnskapsår&gt;</option>
+      <?php
+      foreach ($regnskapsars as $ar) {
+        echo '<option value="' . $ar . '"';
+        if ($ar == $regnskapsar)
+          echo ' selected ';
+        echo '>' . $ar . '</option>';
+      }
+      ?>
 
-      </select>
-      Kontogruppe:
-      <select name="" id="funkgruppe" class="sel" style=" width:130px" onchange="funkgruppe1()">
-        <option value="x">&lt;Velg gruppe&gt;</option>
-        <option value="B"
-          <?php if ($gruppe == 'B') echo ' selected' ?>>Balanser</option>
-        <option value="R"
-          <?php if ($gruppe == 'R') echo ' selected' ?>>Resulat</option>
-        <option value="L"
-          <?php if ($gruppe == 'L') echo ' selected' ?>>Likvid</option>
-      </select>
+    </select>
+    Kontogruppe:
+    <select name="" id="funkgruppe" class="sel" style=" width:130px" onchange="funkgruppe1()">
+      <option value="x">&lt;Velg gruppe&gt;</option>
+      <option value="B"
+        <?php if ($gruppe == 'B') echo ' selected' ?>>Balanser</option>
+      <option value="R"
+        <?php if ($gruppe == 'R') echo ' selected' ?>>Resulat</option>
+      <option value="L"
+        <?php if ($gruppe == 'L') echo ' selected' ?>>Likvid</option>
+    </select>
 
-      Variabel:
-      <select name="" id="funkvar" class="sel" style=" width:130px"" onchange=" funkvariabel()">
-        <option value="">&lt;Velg variabel&gt;</option>
-        <option value="budsjett"
-          <?php if ($variabel == 'budsjett') echo ' selected' ?>>Budsjett</option>
-        <option value="belop"
-          <?php if ($variabel == 'belop') echo ' selected' ?>>Beløp</option>
-        <option value="diff"
-          <?php if ($variabel == 'diff') echo ' selected' ?>>Diff</option>
-      </select>
+    Variabel:
+    <select name="" id="funkvar" class="sel" style=" width:130px"" onchange=" funkvariabel()">
+      <option value="">&lt;Velg variabel&gt;</option>
+      <option value="budsjett"
+        <?php if ($variabel == 'budsjett') echo ' selected' ?>>Budsjett</option>
+      <option value="belop"
+        <?php if ($variabel == 'belop') echo ' selected' ?>>Beløp</option>
+      <option value="diff"
+        <?php if ($variabel == 'diff') echo ' selected' ?>>Diff</option>
+    </select>
 
-      Budsjetteringsfunksjon:
-      <select name="" id="funkbudsj" class="sel" style="  width:130px" onchange="funkvalg()">
-        <option value="">&lt;Velg funksjon&gt;</option>
-        <option value="fjorar">kopi fjorår</option>
-        <option value="fordel">Fordel årssum</option>
-      </select>
-      <input type="text" name="" id="utfor1" style="width:120px" placeholder=" +/- % økning" hidden>
-      <button id="utfor2"+ style=" color: white;   background-color:blue;  padding: 5px" onclick="utfor(<?php echo $regnskapsar; ?>)" hidden>Utfor</button>
+    Budsjetteringsfunksjon:
+    <select name="" id="funkbudsj" class="sel" style="  width:130px" onchange="funkvalg()">
+      <option value="">&lt;Velg funksjon&gt;</option>
+      <option value="fjorar">kopi fjorår</option>
+      <option value="fordel">Fordel årssum</option>
+    </select>
+    <input type="text" name="" id="utfor1" style="width:120px" placeholder=" +/- % økning" hidden>
+    <button id="utfor2" + style=" color: white;   background-color:blue;  padding: 5px" onclick="utfor(<?php echo $regnskapsar; ?>)" hidden>Utfor</button>
 
     </tr>
-  </table><br>
+  </table>
 </form>
+
 <form action="" id="hovedform">
   <div class="table-container"
     style="height: <?= $tabheight * 32 ?>px;">
-    <table class="mytable" ;">
-
+    <table class="mytable" ;"><tr>
       <th>Konto</th>
       <th>Navn</th>
       <th>Saldo</th>
@@ -195,30 +194,30 @@ $model->updateFirma($firma);
 
       <?php
       $forrigekto = $saldoliste[0];
-      $forrigekto->kto=0;
+      $forrigekto->kto = 0;
       $img = '';
-      $sum=0;
+      $sum = 0;
       foreach ($saldoliste as $konto) {
         if ($forrigekto->kto != $konto->kto) {
           if ($img != '') {
             $img .= '</td><td style="text-align:right;    color: blue;">'
-            .'<input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="sum' . $forrigekto->kto .'"   value="' . number_format($sum, 0, ',', '.')  . '">  '
-            .'</td><td><button hidden id="bt'. $forrigekto->kto .'" onclick="fordel1('. $forrigekto->kto .','.$regnskapsar.')" >Oppdater</button></tr>';
+              . '<input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="sum' . $forrigekto->kto . '"   value="' . number_format($sum, 0, ',', '.')  . '">  '
+              . '</td><td><button hidden id="bt' . $forrigekto->kto . '" onclick="fordel1(' . $forrigekto->kto . ',' . $regnskapsar . ')" >Oppdater</button></tr>';
             echo $img;
           }
           $forrigekto = $konto;
           $sum = 0;
 
-          $img = '<tr><td>' . $konto->kto . '</td><td style=" width:300px;text-align:left;padding-left:10px;">' . substr($konto->navn, 0, 20).'</td><td>';
-              //$img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  value="' . number_format($konto->budsjett, 0, ',', '.')  . '">  ';
-     
+          $img = '<tr><td>' . $konto->kto . '</td><td style=" width:300px;text-align:left;padding-left:10px;">' . substr($konto->navn, 0, 20) . '</td><td>';
+          //$img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  value="' . number_format($konto->budsjett, 0, ',', '.')  . '">  ';
+
         }
-        $sum +=$konto->budsjett;
-        if (($konto->budsjett != 0) or ($visnull)) 
-        //   $img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  value="' . number_format($konto->budsjett, 0, ',', '.')  . '">  ';
-        // else
-        //   $img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  >  ';
-        $img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  value="' . number_format($konto->budsjett, 0, ',', '.')  . '">  ';
+        $sum += $konto->budsjett;
+        if (($konto->budsjett != 0) or ($visnull))
+          //   $img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  value="' . number_format($konto->budsjett, 0, ',', '.')  . '">  ';
+          // else
+          //   $img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  >  ';
+          $img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  value="' . number_format($konto->budsjett, 0, ',', '.')  . '">  ';
         else
           $img .= '</td><td><input type="text"    oninput="this.value = this.value.replace(/[^0-9.-]/g, \'\')"  name=""  id="' . $konto->kto . $konto->periode . '" onchange="redfelt(' . $konto->kto . ',' . $konto->periode . ',' . $konto->ar . ')"  >  ';
       }

@@ -1,16 +1,13 @@
-
-
 //alert('konto.js er lastet inn');
 
 
 
 async function utfor(ar) {
   const faktor = document.getElementById("utfor1").value;
-
+  console.log("utfor");
   await jQuery.ajax({
     type: "POST",
-
-    url: "/index.php?option=com_regn&task=konto.oppdater_budsjett",
+    url: "index.php?option=com_regn&task=konto.oppdater_budsjett",
     data: ({
       faktor: faktor,
       ar: ar
@@ -30,24 +27,31 @@ async function utfor(ar) {
 
   })
 
-  const utfor = document.getElementById("funkvalg1").value;
-  console.log("utfor", utfor);
+  // const utfor = document.getElementById("funkvalg1").value;
+  // console.log("utfor", utfor);
 }
 
 
 
 function funkgruppe1() {
   const gruppe = document.getElementById("funkgruppe").value;
-  const url = "index.php?option=com_regn&view=konto&gruppe=" + gruppe;
+  const url = "index.php?option=com_regn&view=konto&funk=budsjett&gruppe=" + gruppe;
   console.log('url ', url);
   console.log("funkgruppe", gruppe);
+  window.location.href = url;
+}
+
+function rapportvalg1() {
+  const rap = document.getElementById("rapportvalg").value;
+  console.log("rapportvalg", rap);
+  const url = "index.php?option=com_regn&view=konto&funk=konto&rap=" + rap;
   window.location.href = url;
 }
 
 
 function funkvariabel() {
   const fvar = document.getElementById("funkvar").value;
-  const url = "index.php?option=com_regn&view=konto&variabel=" + fvar;
+  const url = "index.php?option=com_regn&view=konto&funk=budsjett&variabel=" + fvar;
   console.log('url ', funkvariabel);
   console.log("funkgruppe", fvar);
   window.location.href = url;
@@ -126,4 +130,25 @@ async function fordel1(kto, ar) {
   // for (let i = 1; i < 13; i++) {
   //   document.getElementById(kto+String(i)).value = sum / 12;
   // }
+}
+
+function oppdatering() {
+
+  var kto = document.getElementById('kto').value;
+  var ar = document.getElementById('ar').value;
+  var periode = document.getElementById('periode').value;
+  var sort = document.getElementById('sort').value;
+  var retn = document.getElementById('retn').value;
+
+  console.log("oppdatering", kto, ar, periode, sort, retn)
+
+  var params = new URLSearchParams({
+    kto: kto,
+    ar: ar,
+    periode: periode,
+    sort: sort,
+    retn: retn
+  });
+  console.log(params.toString());
+  window.location.search = params.toString();
 }

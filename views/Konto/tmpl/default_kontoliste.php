@@ -78,10 +78,17 @@ $wa->registerAndUseScript(
   [],
   ['defer' => true]
 );
+
 if (isset($_GET["linje"]))
   $tabheight = $_GET["linje"];
 else
-     $tabheight = 30;
+  $tabheight = 30;
+
+
+if (isset($_GET["rap"]))
+  $rapporvalg = $_GET["rap"];
+else
+  $rapporvalg = "R";
 
 
 
@@ -90,7 +97,7 @@ $session->set('startpnt', '-1');
 
 $value = $session->get('klient');
 $model = $this->getModel('konto');
-$kontoer = $model->kontoer('R');
+$kontoer = $model->kontoer($rapporvalg);
 $firma = $model->firma();
 $regnskapsars = $model->regnskapsars();
 $perioder = $model->perioder();
@@ -101,10 +108,19 @@ $rapmal = $model->rapmal();
 <form action="">
   <table>
     <tr>
-      <td style="width: 200px;">Rapport:<select name="" id="">
-          <option value="R">Resultat</option>
-          <option value="B">Balanse</option>
-          <option value="L">Likvid</option>
+      <td style="width: 200px;">Rapport:<select name="" id="rapportvalg" onchange="rapportvalg1()">
+          <option value="R"
+         <?php  if ($rapporvalg == "Resultat") echo "selected"; ?>         
+          >Resultat</option>
+          <option value="B"
+          <?php  if ($rapporvalg == "Balanse") echo "selected"; ?>
+          >Balanse</option>
+          <option value="L"
+          <?php  if ($rapporvalg == "Likvid") echo "selected"; ?>
+          >Likvid</option>
+         <option value="A"
+         <?php  if ($rapporvalg == "Alle") echo "selected"; ?>
+         >Alle</option>
         </select>
       </td>
       <td style="width: 150px;">Linjer:<input onchange="oppdat()" type="text" name="" id="linjer" value=" <?php echo  $tabheight; ?>"></td>
@@ -126,6 +142,8 @@ $rapmal = $model->rapmal();
         <th>rapport1</th>
         <th>rapport2</th>
         <th>rapport3</th>
+        <th style="width: 300px;">Import</th>
+        <th>Eksport</th>
         <!-- <th>likvid</th>
    <th>option_dll</th>
    <th>importfilformat</th>
@@ -141,6 +159,15 @@ $rapmal = $model->rapmal();
 
 
       foreach ($kontoer as $konto) {
+        // $konfig = $konto->konfig;
+        // if ($konfig == null) {
+        //   $konfigobj = [];
+        //   $konfigobj['module'] = 'dd';
+        //   $konfig = json_encode($konfigobj);
+        //   $konto->konfig = $konfig;
+        // } else {
+        //   $module = $konfig->module;
+        // };
 
 
         echo '<tr> <td><input type="text" id="' . $konto->ktonr . 'ktonr" value="' . $konto->ktonr . '"></td>
@@ -159,7 +186,7 @@ $rapmal = $model->rapmal();
         echo '   <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->resbal . '" onchange="oppdater()"></td>  
       <td><input type="text"      id="' . $konto->ktonr . 'navn" value="' . $konto->avdeling . '" onchange="oppdater()"></td>
           <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->prosjekt . '" onchange="oppdater()"></td>
-          <td><input type="text"  id="' . $konto->ktonr . 'navn" value="' . $konto->rapport1 . '" onchange="oppdater()"></td></tr>';
+          <td><input type="text"  id="' . $konto->ktonr . 'navn" value="' . $konto->rapport1 . '" onchange="oppdater()"></td>';
         //  echo '      <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->rapport2 . '" onchange="oppdater()"></td>
         //        <td><input type="text" id="' . $konto->ktonr . 'navn" value="' . $konto->rapport3 . '" onchange="oppdater()"></td>
         //         <td><input type="text"  id="' . $konto->ktonr . 'navn" value="' . $konto->likvid . '" onchange="oppdater()"></td>
@@ -168,10 +195,20 @@ $rapmal = $model->rapmal();
         //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->importfilformat . '" onchange="oppdater()"></td></tr>
         //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->nettbank . '" onchange="oppdater()"></td></tr>
         //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->synlig . '" onchange="oppdater()"></td></tr>
-        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->skannet . '" onchange="oppdater()"></td></tr>
-        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->kontotype . '" onchange="oppdater()"></td></tr>
-        //         <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->ktomal . '" onchange="oppdater()"></td></tr>
-        //        <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->konfig . '" onchange="oppdater()"></td></tr>';
+        echo '     <td><input type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->skannet . '" onchange="oppdater()"></td>
+                <td style="text-align: left;"><input  style="text-align: left;" type="text"id="' . $konto->ktonr . 'navn"value="' . $konto->kontotype . '" onchange="oppdater()"></td>';
+
+        if ($konto->konfig) {
+          $konfig = json_decode($konto->konfig);
+          if ($konfig->module) {
+               echo '<td style="text-align: left;">  <input style="width: 300px;" type="file" name="textfile" accept=".txt,text/plain"  value="V"   ></td>';
+            }
+          } else {
+            echo '<td>td>';
+          };
+        
+ 
+        echo '  <td><button type="button" onclick="oppdat()">export</button></td></tr>';
       }
 
       echo ' </table>
@@ -196,10 +233,10 @@ $rapmal = $model->rapmal();
           document.getElementById("linjer").value = lin;
 
           let url = window.location.href;
-          url += "&linje="+lin;
-          console.log("url:",url);
+          url += "&linje=" + lin;
+          console.log("url:", url);
           // alert(url);
-         window.location.href = url;
+          window.location.href = url;
           // Submit the form
           // document.getElementById("hovedform").submit();
         }

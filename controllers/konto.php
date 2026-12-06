@@ -5,7 +5,9 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Response\JsonResponse;
 
- ROUND(a.budsjett, -2)class RegnControllerKonto extends BaseController
+class RegnControllerKonto extends BaseController
+
+
 {
     function get_database()
     {

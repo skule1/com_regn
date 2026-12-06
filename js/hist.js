@@ -164,6 +164,9 @@ async function f_sort() {
         success: function (tekst) {
             console.log('sort tekst: ' + tekst);
             document.getElementById("myForm").submit();
+            
+            // document.getElementById("myForm").requestSubmit();
+            //  form.submit();
         }
     })
 

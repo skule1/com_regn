@@ -468,48 +468,78 @@ class RegnModelKonto extends ListModel
     {
         $database = $this->get_database();
         $db = JFactory::getDBO();
+        $query = $db->getQuery(true);
+        $query = 'update ' . $database . 'qo7sn_regn_firma set konfig=\'' . json_encode($firma->konfig) . '\';';
+        $db->setQuery((string) $query);
+        try {
+            $ret = $db->execute();
+            return $ret;
+        } catch (Exception $e) {
+            echo 'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
+        }
 
-        $db->updateObject(
-            $database . 'qo7sn_regn_firma',
-            $firma,
-            1
 
-        );
 
-        return true;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // $obj = (object) $firma;
+        // // $db->setQuery((string) $query);
+        // try {
+        //     $ret =      $db->updateObject('qo7sn_regn_firma', $obj, 'id', true);
+
+        //     return $ret;
+        // } catch (Exception $e) {
+        //     echo 'Error insert trans i historikk: ' . $e->getMessage() . '<br>';
+        // }
+        // // $db->updateObject(
+        // //     $database . 'qo7sn_regn_firma',
+        // //     $firma,
+        // //     1
+
+        // // );
+
+        // return true;
     }
 
 
 
 
-public function updateFirma($firma)
-{
-    $db = $this->getDatabase();
+    public function updateFirma($firma)
+    {
+        $db = $this->getDatabase();
+        $database = $this->get_database();
+        try {
 
-    try {
-        $db->updateObject(
-            'qo7sn_regn_firma',
-            $firma,
-            'id'
-        );
 
-        return true;
 
-    } catch (\RuntimeException $e) {
+            $db->updateObject(
+                'qo7sn_regn_firma',
+                $firma,
+                'id',
+                true
+            );
 
-        $this->setError($e->getMessage());
+            return true;
+        } catch (\RuntimeException $e) {
 
-        return false;
+            $this->setError($e->getMessage());
+
+            return false;
+        }
     }
-}
-
-
-
-
-
-
-
-
-
-
 }

@@ -141,7 +141,9 @@ class RegnControllerHist extends BaseController
         $query = 'update ' . $database . 'qo7sn_regn_firma set periode="' . $id_periode  . '",regnskapsar="' . $id_valg_ar . '", konfig=\'' . $konfig1 . '\';';
         $db->setQuery((string) $query);
         try {
-            return $db->Execute(); // Returns 
+             $db->Execute(); // Returns 
+            echo "pass";
+            JFactory::getApplication()->close();             
         } catch (RuntimeException $e) {
             return []; // Handle database errors gracefully
         }

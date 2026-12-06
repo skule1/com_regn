@@ -29,6 +29,92 @@ include 'fc.php';
     color: #ffffff;
     padding: 7px 7px 7px 20px;
   } */
+
+
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+  }
+
+  /* The scrollable area */
+  .table-wrap {
+    max-height: 350px;
+    /* change height here */
+    overflow-y: auto;
+    border: 1px solid #ccc;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    /* keeps borders on sticky header */
+    border-spacing: 0;
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e3e3e3;
+  }
+
+  /* Fixed heading */
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #2c3e50;
+    color: #fff;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f9f9f9;
+  }
+
+  tbody tr:hover {
+    background: #eef5ff;
+  }
+
+  input[type="number"] {
+    width: 70px;
+  }
+
+  .actions {
+    margin-top: 12px;
+    text-align: right;
+  }
+
+  button {
+    padding: 8px 18px;
+    background: #2c3e50;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #3d566e;
+  }
+
+  .result {
+    margin-top: 14px;
+    padding: 10px;
+    background: #e8f6ea;
+    border: 1px solid #b7dfbd;
+  }
 </style>
 
 
@@ -39,7 +125,7 @@ include 'fc.php';
 <?php
 
 use Joomla\CMS\Factory;
-
+use Joomla\CMS\Helper\ModuleHelper;
 /** @var \Joomla\CMS\WebAsset\WebAssetManager $wa */
 
 
@@ -70,6 +156,19 @@ if ($name)
 
 
 
+
+if (isset($_GET['gen'])) {
+  $gen = $_GET['gen'];
+  if (isset($_GET['ar']))
+    $arstall = $_GET['ar'];
+$module = ModuleHelper::getModule('mod_regnsaldo');
+echo ModuleHelper::renderModule($module, ['style' => 'html5']);
+
+}
+
+
+
+
 use Joomla\CMS\Filter\InputFilter;
 
 $app   = Factory::getApplication();
@@ -84,6 +183,7 @@ $cmd    = $input->getCmd('task', '');
 $words  = $input->get('search', '', 'STRING');
 $flag   = $input->getBool('debug', false);
 $list   = $input->getArray(); // whole request as array
+
 
 
 
@@ -267,6 +367,7 @@ $nf->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 0);
       </div>
     </div>
 
+    <button type="button" onclick="gen_saldo(<?php echo $regnskapsar; ?>)">Generer regnskapsår</button>
     <?php
 
 
@@ -277,141 +378,145 @@ $nf->setAttribute(\NumberFormatter::MAX_FRACTION_DIGITS, 0);
     //echo 'årstall2: '.$arstall.'<br>';
     ?>
     <form>
-      <!-- <div class="outer-wrappperr">
-        <div class="table-wrapper"> -->
+      <!-- <div class=" outer-wrappperr">
+      <div class="table-wrapper"> -->
       <!-- <table class="content-table  border=" 1"> -->
       <!-- <div class="outer-wrappperr"> -->
 
-      <div class="outer-wrappperr">
+      <!-- <div class="outer-wrappperr">
       <div class="table-wrapper"> 
-                <table class="content-table1">
+                <table class="content-table1"> -->
 
       <!-- <div class="table-container">
         <table class="mytable"> -->
 
-          
-        <div class="table-wrapper">
-          <table class="content-table">
-          <!-- <div class="table-wrapper"> -->
-          <thread>
-            <?php
-            $options = array();
-            //echo '<table id="e" border="0" cellspacing="1" cellpadding="1">';
-            if ($saldoliste) {
-            ?>
-              <tr>
-                <!--th width="50" scope="col">ar</th-->
-                <th width="50" style="text-align:right" scope="col">kto <div class="resizer"></div>
-                </th>
-                <th width="400" style="text-align:left" scope="col">Navn<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Saldo<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Jan<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Feb<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Mar<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Apr<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Mai<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Jun<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Jul<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Aug<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Sep<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Okt<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Nov<div class="resizer"></div>
-                </th>
-                <th width="100" style="text-align:right" scope="col">Des<div class="resizer"></div>
-                </th>
-                <th width="120" style="text-align:right" scope="col">Konf</th>
-              </tr>
-          </thread>
-        <?php
+      <div class="container"></div>
+      <!--         
+        <form method="post" action="">
+        <div class="table-wrap"></div>
+         <table> -->
+      <div class="table-wrapper">
+        <table class="content-table">
+          <div class="table-wrapper">
+            <thread>
+              <?php
               $options = array();
-              $nylinje = false;
-              $forrigekto = '';
               //echo '<table id="e" border="0" cellspacing="1" cellpadding="1">';
+              if ($saldoliste) {
+              ?><thead>
+                  <tr>
+                    <!--th width="50" scope="col">ar</th-->
+                    <th width="50" style="text-align:right" scope="col">kto <div class="resizer"></div>
+                    </th>
+                    <th width="400" style="text-align:left" scope="col">Navn<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Saldo<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Jan<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Feb<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Mar<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Apr<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Mai<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Jun<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Jul<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Aug<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Sep<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Okt<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Nov<div class="resizer"></div>
+                    </th>
+                    <th width="100" style="text-align:right" scope="col">Des<div class="resizer"></div>
+                    </th>
+                    <th width="120" style="text-align:right" scope="col">Konf</th>
+                  </tr>
+                </thead>
+              <?php
+                $options = array();
+                $nylinje = false;
+                $forrigekto = '';
+                //echo '<table id="e" border="0" cellspacing="1" cellpadding="1">';
 
 
-              /* Leser saldoliste og skriver ut rader i tabell 
+                /* Leser saldoliste og skriver ut rader i tabell 
         Dersom perioden ikke finnes, skrives en tom celle  */
 
-              $i = 0;
-              $sum = 0;
+                $i = 0;
+                $sum = 0;
+                $img1 = '';
+                $startsaldo = $saldoliste[0];
+                $k = 0;
+                // $img = '';
+                //$kto = $startsaldo->kto;
+                $forrige_kto = 0; //$kto;
+                //echo '<tr><td>' . $startsaldo->kto . '</td><td style="width=300px;">' . substr($startsaldo->navn, 0, 20) . '</td><td>' . $startsaldo->saldo . '</td><td>';
+                $sum = 0;
+                foreach ($saldoliste as $saldo) {
+                  //         $img .= '<td>' . $saldo->kto . '</td><td style="width=300px; text-align: left;">' . substr($saldo->navn, 0, 20) . '</td><td style="text-align: right;"  ></td><td style="text-align: right;"  >' . $saldo->saldo . '</td><td style="text-align: right;" >';
+                  if ($forrige_kto != $saldo->kto) {
 
-              $startsaldo = $saldoliste[0];
-              $k = 0;
-              // $img = '';
-              //$kto = $startsaldo->kto;
-              $forrige_kto = 0; //$kto;
-              //echo '<tr><td>' . $startsaldo->kto . '</td><td style="width=300px;">' . substr($startsaldo->navn, 0, 20) . '</td><td>' . $startsaldo->saldo . '</td><td>';
-              $sum = 0;
-              foreach ($saldoliste as $saldo) {
-                //         $img .= '<td>' . $saldo->kto . '</td><td style="width=300px; text-align: left;">' . substr($saldo->navn, 0, 20) . '</td><td style="text-align: right;"  ></td><td style="text-align: right;"  >' . $saldo->saldo . '</td><td style="text-align: right;" >';
-                if ($forrige_kto != $saldo->kto) {
+                    if ($bobj->setsaldo->nullpost == "true" or $sum > 0)
+                      // if ($bobj->setsaldo->nullpost == "true")
+                      echo $img1;
+                    $sum = 0;
+                    $img1 = '</td></tr><tr><td>' . $saldo->kto . '</td><td style="width=300px;">' . substr($saldo->navn, 0, 20) . '</td><td style="text-align: right;"  >';
+                    if ($saldo->saldo != 0 or $bobj->setsaldo->nullbelop == "true")
+                      $img1 .= number_format($saldo->saldo, 0, ',', '.');
+                    else
+                      $img1 .= '';
+                    $img1 .= '</td><td  style="text-align: right;"> ';
+                    if ($saldo->belop != 0 or $bobj->setsaldo->nullbelop == "true")
+                      // if ($bobj->setsaldo->nullbelop == "true")
+                      $img1 .= number_format($saldo->belop, 0, ',', '.');
+                    else
+                      $img1 .= '';
+                    $img1 .= '</td><td  style="text-align: right;"> ';
+                    $forrige_kto = $saldo->kto;
+                    //   $sum =  abs($saldo->belop) + abs($saldo->saldo);
+                    $sum .= abs(floatval(abs($saldo->belop))) + abs(floatval(abs($saldo->saldo)));
+                  } else {  // ny linje
+                    if ($saldo->belop != 0 or $bobj->setsaldo->nullbelop == "true")
+                      // if ($bobj->setsaldo->nullbelop == "true")
+                      $img1 .= number_format($saldo->belop, 0, ',', '.');
+                    else
+                      $img1 .= '';
+                    $img1 .= '</td><td  style="text-align: right;">';
+                    $sum .= abs(floatval($saldo->belop));
+                    // lagre forrige linje, sette visningsstatus  
+                    // if (($bobj->setsaldo->nullpost == "true") or ($sum > 0))
+                    // //   echo $img;
+                    // $sum = 0;
+                    // $img = '</tr><tr><td>' . $saldo->kto . '</td><td style="width=300px; text-align: left;">' . substr($saldo->navn, 0, 20);
+                    // $img .= '</td><td style="text-align: right;"  >';
+                    // if ($saldo->saldo != 0)
+                    //   $img .=  number_format($saldo->saldo, 0, ',', '.');
+                    // $forrige_kto = $saldo->kto;
+                    // $k = 0;
+                  }
 
-                  if ($bobj->setsaldo->nullpost == "true" or $sum > 0)
-                    // if ($bobj->setsaldo->nullpost == "true")
-                    echo $img1;
-                  $sum = 0;
-                  $img1 = '</td></tr><tr><td>' . $saldo->kto . '</td><td style="width=300px;">' . substr($saldo->navn, 0, 20) . '</td><td style="text-align: right;"  >';
-                  if ($saldo->saldo != 0 or $bobj->setsaldo->nullbelop == "true")
-                    $img1 .= number_format($saldo->saldo, 0, ',', '.');
-                  else
-                    $img1 .= '';
-                  $img1 .= '</td><td  style="text-align: right;"> ';
-                  if ($saldo->belop != 0 or $bobj->setsaldo->nullbelop == "true")
-                    // if ($bobj->setsaldo->nullbelop == "true")
-                    $img1 .= number_format($saldo->belop, 0, ',', '.');
-                  else
-                    $img1 .= '';
-                  $img1 .= '</td><td  style="text-align: right;"> ';
-                  $forrige_kto = $saldo->kto;
-                  //   $sum =  abs($saldo->belop) + abs($saldo->saldo);
-                  $sum .= abs(floatval(abs($saldo->belop))) + abs(floatval(abs($saldo->saldo)));
-                } else {  // ny linje
-                  if ($saldo->belop != 0 or $bobj->setsaldo->nullbelop == "true")
-                    // if ($bobj->setsaldo->nullbelop == "true")
-                    $img1 .= number_format($saldo->belop, 0, ',', '.');
-                  else
-                    $img1 .= '';
-                  $img1 .= '</td><td  style="text-align: right;">';
-                  $sum .= abs(floatval($saldo->belop));
-                  // lagre forrige linje, sette visningsstatus  
-                  // if (($bobj->setsaldo->nullpost == "true") or ($sum > 0))
-                  // //   echo $img;
-                  // $sum = 0;
-                  // $img = '</tr><tr><td>' . $saldo->kto . '</td><td style="width=300px; text-align: left;">' . substr($saldo->navn, 0, 20);
-                  // $img .= '</td><td style="text-align: right;"  >';
-                  // if ($saldo->saldo != 0)
-                  //   $img .=  number_format($saldo->saldo, 0, ',', '.');
-                  // $forrige_kto = $saldo->kto;
-                  // $k = 0;
+                  // $k = $saldo->periode;
+                  // // if (($saldo->periode == 0) and ($k == 0))
+                  // //   $img .= '</td><td>' . number_format($saldo->saldo, 0, ',', '.');
+
+                  // while ($saldo->periode >= $k++)
+                  //   if (($saldo->belop != 0) or  ($bobj->setsaldo->nullbelop == "true"))
+                  //     $img .= '</td><td>' . number_format($saldo->belop, 0, ',', '.');
+                  //   else
+                  //     $img .= '</td><td>';
+                  // $sum = $sum + abs($saldo->belop) + abs($saldo->saldo);
+                  // echo '</td></tr>'.$img;
                 }
+              } ?>
 
-                // $k = $saldo->periode;
-                // // if (($saldo->periode == 0) and ($k == 0))
-                // //   $img .= '</td><td>' . number_format($saldo->saldo, 0, ',', '.');
-
-                // while ($saldo->periode >= $k++)
-                //   if (($saldo->belop != 0) or  ($bobj->setsaldo->nullbelop == "true"))
-                //     $img .= '</td><td>' . number_format($saldo->belop, 0, ',', '.');
-                //   else
-                //     $img .= '</td><td>';
-                // $sum = $sum + abs($saldo->belop) + abs($saldo->saldo);
-                // echo '</td></tr>'.$img;
-              }
-            } ?>
- 
-      </div>
+          </div>
       </div>
       </table>
 

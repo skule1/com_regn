@@ -44,6 +44,62 @@
 
 
 
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
+
+    .container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 16px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    }
+
+    /* The scrollable area */
+    .table-wrap {
+        max-height: 350px;          /* change height here */
+        overflow-y: auto;
+        border: 1px solid #ccc;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;  /* keeps borders on sticky header */
+        border-spacing: 0;
+    }
+
+    th, td {
+        padding: 8px 10px;
+        text-align: left;
+        border-bottom: 1px solid #e3e3e3;
+    }
+
+    /* Fixed heading */
+    thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #2c3e50;
+        color: #fff;
+    }
+
+    tbody tr:nth-child(even) { background: #f9f9f9; }
+    tbody tr:hover           { background: #eef5ff; }
+
+    input[type="number"] { width: 70px; }
+
+    .actions { margin-top: 12px; text-align: right; }
+    button {
+        padding: 8px 18px;
+        background: #2c3e50;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button:hover { background: #3d566e; }
+
+    .result { margin-top: 14px; padding: 10px; background: #e8f6ea; border: 1px solid #b7dfbd; 
 
 
 
@@ -411,15 +467,21 @@
         $datovalg = "nei";
 
 
-
+$tabheight =40;
     ?>
+<!-- 
+<form id="myForm" name="myForm" action="" id="hovedform">
+  <div class="table-container" style="height: <?= $tabheight * 32 ?>px;">
+    <table class="mytable" ;"><tr></tr> -->
 
 
+        <form  id="myForm" method="post" action="">
+        <div class="table-wrap">
+  
 
 
-
-    <form id="myForm" name="myForm" action="" method="GET">
-        <table class="setting">
+    <!-- <form id="myForm" name="myForm" action="" method="GET"> -->
+        <!-- <table class="setting"> -->
             <tr>
                 <td colspan="7">
                     Regnskapsår:
