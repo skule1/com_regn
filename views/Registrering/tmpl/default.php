@@ -848,13 +848,3 @@ echo '<br><br>'.$hh;;
 
     ?>
 
-    <script src="http://code.jquery.com/jquery-3.1.1.min.js"></script>
-    <script type="text/javascript">
-        function updatefieldB(a) {
-            console.log("updatefield");
-            alert("updatefield");
-    </script>
-
-    <!-- <script>
-        const sistepost = <?php echo $sistepost; ?>;
-    </script>; -->

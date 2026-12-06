@@ -54,7 +54,7 @@ class RegnControllerRegistrering extends BaseController
         $to = "NOK";
 
 
-        $ret=$this->convertToNok($amount,  $from);
+        $ret = $this->convertToNok($amount,  $from);
 
         // Using open.er-api.com (free, no API key required for standard usage)
         //$url = "https://open.er-api.com/v6/latest/{$from}";

@@ -417,7 +417,7 @@ async function btnA(a) {
 function btn(event, a) {  // a er ref-nr
   let number = a;
   let text1 = number.toString();
-  console.log("tostring", text1);
+  console.log("btn", a, text1);
 
   let b = a;
 
@@ -489,23 +489,20 @@ async function updatefield(event, a) {
 
   let belop = document.getElementById("ktobelop" + a).value;
 
-  if (document.getElementById("ktovaluta" + b)) {
-    console.log(" change exist");
-    let valuta = document.getElementById("ktovaluta" + b).value;
-    // document.getElementById("ktobelop" + b).value = valuta;
-  }
-
   // let valuta = document.getElementById("ktovaluta" + a).value;
   let art = document.getElementById("ktobilagsart" + a).value;
   let dato = document.getElementById("ktodato" + a).value;
   let debet = document.getElementById("ktodebet" + a).value;
   let kredit = document.getElementById("ktokredit" + a).value;
-
   let tekst = document.getElementById("ktotekst" + a).value;
+  // let val = document.getElementById("ktovaluta" + a).value;
 
+
+  //alert("updatefield: " + a + " belop: " + belop + " art: " + art + " dato: " + dato + " debet: " + debet + " kredit: " + kredit + " tekst: " + tekst); // + " valuta: " + valuta);
 
   if (document.getElementById("ktovaluta" + a)) {
     let logo = belop.substring(0, 3);
+
     // let valuta = document.getElementById("ktovaluta" + a).value;
 
 
@@ -527,7 +524,7 @@ async function updatefield(event, a) {
       let val1 = logo + belop.substring(3);
       belop = belop.substring(3);
       console.log(val1);
-
+      alert("val1: " + val1 + " belop: " + belop);
       svar = await $.ajax({
         type: "POST",
         url: "index.php?option=com_regn&task=registrering.convertCurrency",
@@ -556,8 +553,12 @@ async function updatefield(event, a) {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
-  belop = nokpenger.format(belop);
-  belop = belop.replace(/,/g, ".");
+    belop = belop.replace(/,/g, ".");
+  //alert("penger" + belop + ' : ' + Number(belop).toFixed(2));
+  belop = Number(belop).toFixed(2);// nokpenger.format(belop);
+
+
+
   let sv = document.getElementById("ktobelop" + a).value;
   if (document.getElementById("ktovaluta" + a))
     document.getElementById("ktovaluta" + a).value = sv;
@@ -566,7 +567,7 @@ async function updatefield(event, a) {
 
 
   // if (cons1)
-  console.log("updatefield", a, art, dato, debet, kredit, belop, tekst), valuta;
+  console.log("updatefield", a, art, dato, debet, kredit, belop, tekst);//, valuta;
   await $.ajax({
     type: "POST",
     url: "index.php?option=com_regn&task=registrering.oppdater_kto",
@@ -583,7 +584,7 @@ async function updatefield(event, a) {
     cache: false,
     success: function (tekst) {
       // console.log(tekst);
-      window.location.reload();
+      // window.location.reload();
     },
   });
 }
@@ -603,7 +604,7 @@ function slett() {
 async function hent_ktoer() {
   // async function hent_art(art) {
   if (cons) console.log("hent_artSS", art);
-  // return 'ooooooooooooooooooooooooooo';
+
   await $.ajax({
     type: "POST",
     url: "index.php?option=com_regn&task=registrering.kontoer",
@@ -820,6 +821,11 @@ async function finn_kto(event, i) {
   }
   let eventkey = event.key;
   if (cons) console.log("finn_kto ", eventkey, "|", i);
+  if (event.key == "ArrowDown") {
+    hent_kto(document.getElementById(id_debet).value);
+  }
+
+
 
   if (event.key == "Enter" && i == 1) {
     if (cons) console.log("siste post");
@@ -981,24 +987,26 @@ async function datokonv(event) {
       // if (kredit != '')
       //     hent_kkto(0);
 
-      if (debet)
-        if (!debet == '') {
-          await finn_kto(0);
-          document.getElementById(id_debet).focus();
-        }
-      if (kredit)
-        if ("kredit==''")
-          hent_kkto(0);
+      // if (debet)
 
       if (debet == '') {
         await finn_kto(0);
         document.getElementById(id_debet).focus();
         return;
       }
-      else if (!kredit == '')
-        document.getElementById(id_kredit).focus();
-      else
-        document.getElementById(id_belop).focus();
+      else {
+        await finn_kto(0);
+        document.getElementById(id_debet).focus();
+      }
+      if (kredit)
+        if ("kredit==''")
+          hent_kkto(0);
+
+
+        else if (!kredit == '')
+          document.getElementById(id_kredit).focus();
+        else
+          document.getElementById(id_belop).focus();
 
       return;
     }
@@ -1677,31 +1685,7 @@ function getMessage(p) {
   }
 }
 
-function UpdateRecordA(event, ref, bilagsnr, buntnr) {
-  //   if (cons) console.log("updateRecord " + ref + " :" + bilagsnr + " :" + buntnr + " :" + mode);
-  console.log("UpdateRecord: ", event.key, ref, bilagsnr, buntnr);
-}
 
-// function dd() {
-
-//     // const ref = document.getElementById(id_ref).value;
-//     // const bilagsnr = document.getElementById("bilagsnr");
-//     // const bilagsnr = document.getElementById("buntnr");
-//     if (event.key == "Enter")
-
-//         // function runAjax() {
-//         fetch("your-api-endpoint")
-//             .then(response => response.json())
-//             .then(data => {
-//                 if (cons) console.log("AJAX finished:", data);
-
-//                 // show popup only after AJAX is done
-//                 document.getElementById("popup").style.display = "flex";
-//             })
-//             .catch(error => {
-//                 console.error("AJAX error:", error);
-//             });
-// }
 
 function funk(tekst) {
   let obj = JSON.parse(tekst);
@@ -1876,7 +1860,7 @@ async function hent_kto(arg) {
       let kk = "";
 
       obj2 = JSON.parse(tekst);
-      if (obj2["Ktonr"]) kk = "11";
+      if (obj2["ktonr"]) kk = "11";
       else if (obj2["kto"]) kk = "22";
 
       if (cons) console.log("hent_kto: ", obj2);
@@ -1957,7 +1941,7 @@ async function hent_kto(arg) {
               'id="kk" value="' +
               obj2.Navn +
               '" onclick="hent_kto(' +
-              obj2.Ktonr +
+              obj2.ktonr +
               ')" ></td></tr>' +
               '<tr><td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">Periode </td>' +
               '<td style="text-align:right; border-width:0px;  padding: 0px 10px 0px 0px;">' +
@@ -1998,7 +1982,7 @@ async function hent_kto(arg) {
           //      if (cons) console.log('KKTO RET: ', gg);
 
           gg = gg + "</table>";
-          document.getElementById(id_debet).value = obj2.Ktonr;
+          document.getElementById(id_debet).value = number.toString(obj2.ktonr);
         }
 
         document.getElementById("db").innerHTML = gg;
@@ -2225,6 +2209,12 @@ async function UpdateRecord(event, ref, bilagsnr, buntnr, mode, bypass) {
   if (event.key != "Enter")
     // var ref = document.getElementById("ref").value
     return;
+  else if (event.key == "Enter") {
+    vv = document.getElementById(id_tekst).value;
+    if (cons) console.log("UpdateRecord vv etter enter: |" + vv + "| ref: " + ref);
+    if (vv == ' ')
+      document.getElementById(6).value = sistepost.tekst.trim();
+  }
 
   const eventkey = event.key;
   // if (cons) console.log("UpdateRecord |" + vv + "| event key:|" + event.key + "| ref:|" + ref + "|");
